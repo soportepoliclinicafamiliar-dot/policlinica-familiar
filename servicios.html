@@ -11,7 +11,7 @@
 
     1. Este archivo vive DENTRO de index.html (por eso no lleva menu ni footer).
     2. Reutiliza los nombres de archivos de nosotros.html y del repositorio
-       para no duplicar imagenes en GitHub.
+       para no duplicar imagenes en GitHub (incluye policlinicacoex.jpeg).
     3. Cada tarjeta incluye "Ver Detalles" y "Ver Imágenes", y dentro del
        modal tambien puedes abrir el carrusel de instalaciones.
     ==========================================================================
@@ -90,6 +90,13 @@
         }
         .service-card:hover .icon-stage {
             transform: scale(1.02);
+        }
+
+        /* Fondo fotografico para Consulta Externa con velo para legibilidad */
+        .bg-coex-foto {
+            background-image: linear-gradient(135deg, rgba(7, 41, 46, 0.72), rgba(31, 122, 94, 0.65)), url("policlinicacoex.jpeg");
+            background-size: cover;
+            background-position: center;
         }
 
         .card-actions {
@@ -348,9 +355,9 @@
 
                 <!-- TARJETA 1: CONSULTA EXTERNA -->
                 <article class="service-card" style="--c-accent:#34B78F;">
-                    <div class="icon-stage bg-emerald-50/70 border border-emerald-100">
-                        <i class="fa-solid fa-stethoscope text-3xl text-[#1F7A5E]"></i>
-                        <span class="font-extrabold text-sm text-[#1F7A5E]">Consulta Externa</span>
+                    <div class="icon-stage bg-coex-foto border border-emerald-200/60">
+                        <i class="fa-solid fa-stethoscope text-3xl text-white drop-shadow"></i>
+                        <span class="font-extrabold text-sm text-white drop-shadow">Consulta Externa</span>
                     </div>
                     <span class="text-[10px] font-bold uppercase tracking-widest text-[#1F7A5E] bg-emerald-50 px-3 py-1 rounded-full mb-2">
                         9 Especialidades
@@ -524,6 +531,7 @@
                 etiqueta: 'Galería · Consulta Externa',
                 titulo: 'Instalaciones de Consulta Externa',
                 items: [
+                    { titulo: 'Fachada y Acceso a Clínicas', foto: 'policlinicacoex.jpeg', icono: 'fa-building', desc: 'Fachada principal del área de clínicas y consulta externa.' },
                     { titulo: 'Lobby y Recepción Principal', foto: 'inst-lobby-recepcion.jpg', icono: 'fa-concierge-bell', desc: 'Recepción principal, orientación y registro para pacientes.' },
                     { titulo: 'Enfermería, Farmacia y Caja', foto: 'inst-enfermeria-farmacia-caja.jpg', icono: 'fa-notes-medical', desc: 'Área integrada para pagos en caja, controles de enfermería y farmacia.' },
                     { titulo: 'Ingreso a Consulta Externa (Clínicas 1 a 5)', foto: 'inst-consulta-externa.jpg', icono: 'fa-stethoscope', desc: 'Clínicas 1 a 5 de consulta externa. Edita aquí el nombre y especialidad de cada clínica.' },
