@@ -16,17 +16,11 @@
        - SECCION 4: Personal Administrativo
        - SECCION 5: Personal Operativo
 
-    3. TODAS LAS TARJETAS TIENEN ESPACIO PARA FOTOGRAFIA:
-       - Guarda la foto en la misma carpeta del proyecto y pon su nombre en
-         src="nombre-foto.jpg" dentro de .photo-box.
-       - Si aun no subes la foto de alguien, se muestra automaticamente un
-         icono de respaldo para que no quede un cuadro roto.
-
-    4. ¿COMO DIRIGIR EL BOTON "VER SERVICIOS" A LA ESPECIALIDAD CORRECTA?
-       - Usa onclick="return irAModulo('nombre-del-modulo.html')"
-       - Ejemplos: ginecologia.html, obstetricia.html, pediatria.html,
-         general.html, interna.html, traumatologia.html, cirugia.html,
-         nutricion.html, psicologia.html, odontologia.html.
+    3. FOTOGRAFIAS SIN RECORTES:
+       - .photo-box usa object-fit: contain para que la imagen se adapte al
+         cuadro sin cortar caras ni textos.
+       - Si prefieres que rellene todo el cuadro en alguna foto, agrega la
+         clase "photo-cover" a ese .photo-box.
     ==========================================================================
     -->
     <title>Equipo y Personal | Policlínica Familiar</title>
@@ -96,7 +90,8 @@
 
         .photo-box {
             width: 100%;
-            height: 150px;
+            aspect-ratio: 4 / 3;
+            min-height: 190px;
             border-radius: 1rem;
             overflow: hidden;
             margin-bottom: 1rem;
@@ -104,11 +99,21 @@
             align-items: center;
             justify-content: center;
             position: relative;
+            padding: 0.35rem;
         }
         .photo-box img {
             width: 100%;
             height: 100%;
+            object-fit: contain;
+            object-position: center top;
+            border-radius: 0.7rem;
+        }
+        .photo-box.photo-cover {
+            padding: 0;
+        }
+        .photo-box.photo-cover img {
             object-fit: cover;
+            border-radius: 0;
         }
 
         .criteria-list {
@@ -227,7 +232,7 @@
 
                 <article class="staff-card" style="--c-accent:#29A8C4;">
                     <div class="photo-box bg-[#E8F6FA] border border-cyan-100">
-                        <img src="Dra.galvez.jpg" alt="Dra. / Dr. Pediatría"
+                        <img src="Dra.galvez.jpg" alt="Dra. Midler Galvez"
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="hidden flex-col items-center justify-center text-[#1B7A90]">
                             <i class="fa-solid fa-user-doctor text-4xl mb-1"></i>
