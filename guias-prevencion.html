@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--
+    ==========================================================================
+    MODULO: GUIAS-PREVENCION.HTML (GUIAS DE PREVENCION - VERSION EMBEBIBLE)
+    ==========================================================================
+    GUIA RAPIDA PARA EDITAR SIN SABER PROGRAMACION:
+
+    1. Este archivo vive DENTRO de Index.html (por eso no lleva menu ni footer).
+    2. ¿COMO USAR IMAGENES, PDF O ARCHIVOS WORD / POWERPOINT (PPT)?
+       - En const GUIAS_DATA (SECCION 4), cada guia tiene:
+         * tipo: "imagen"   -> para .jpg, .png, .webp, etc. (se muestra a ancho
+                             completo para leer bien y deslizar hacia abajo).
+         * tipo: "pdf"      -> para archivos .pdf (visor embebido + boton abrir).
+         * tipo: "oficina"  -> para .doc, .docx, .ppt, .pptx, .xls, .xlsx
+                             (visor web si el enlace es publico + boton abrir).
+         * archivo: "nombre-o-url-del-archivo"
+    3. ¿COMO EVITAR QUE CADUQUE LA IMAGEN DE FACEBOOK?
+       - Los enlaces scontent.fbcdn.net suelen expirar. Guarda la imagen en tu
+         repositorio (ej. guia-prevencion-1.jpg) y pon ese nombre en "archivo".
+    ==========================================================================
+    -->
+    <title>Guías de Prevención | Policlínica Familiar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --tiffany: #34B78F;
+            --menta: #91CEAA;
+            --petroleo: #008E9F;
+            --petroleo-dark: #07292E;
+            --naranja: #F49020;
+        }
+
+        * { -webkit-tap-highlight-color: transparent; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+            margin: 0;
+        }
+        h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; }
+
+        .hero-box {
+            background: linear-gradient(135deg, #07292E 0%, #008E9F 55%, #34B78F 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-box::before {
+            content: "";
+            position: absolute;
+            top: -85px;
+            right: -85px;
+            width: 270px;
+            height: 270px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(145, 206, 170, 0.22) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .guide-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-top: 5px solid var(--c-accent, #34B78F);
+            border-radius: 1.5rem;
+            padding: 1.45rem;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 6px 22px -14px rgba(7, 41, 46, 0.16);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.3s ease,
+                        border-color 0.3s ease;
+        }
+        .guide-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--c-accent, #34B78F);
+            box-shadow: 0 22px 38px -18px rgba(7, 41, 46, 0.24);
+        }
+
+        .guide-thumb {
+            width: 100%;
+            height: 220px;
+            border-radius: 1rem;
+            overflow: hidden;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .guide-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.35s ease;
+        }
+        .guide-card:hover .guide-thumb img {
+            transform: scale(1.04);
+        }
+
+        .btn-guide {
+            margin-top: auto;
+            width: 100%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            padding: 0.72rem 1rem;
+            border-radius: 0.85rem;
+            background-color: var(--c-accent, #34B78F);
+            color: #ffffff;
+            font-size: 0.76rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.25s ease, transform 0.2s ease;
+        }
+        .btn-guide:hover {
+            background-color: #07292E;
+            transform: translateY(-2px);
+        }
+
+        /* Modal adaptativo con desplazamiento tactil suave */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(7, 41, 46, 0.72);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.28s ease;
+        }
+        @media (min-width: 640px) {
+            .modal-backdrop { padding: 1.25rem; }
+        }
+        .modal-backdrop.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-panel {
+            background: #ffffff;
+            border-radius: 1.5rem;
+            width: 100%;
+            max-width: 56rem;
+            max-height: 92vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 35px 80px -20px rgba(7, 41, 46, 0.6);
+            transform: scale(0.96) translateY(12px);
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .modal-backdrop.active .modal-panel {
+            transform: scale(1) translateY(0);
+        }
+        .modal-scroll-area {
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            touch-action: pan-y pinch-zoom;
+        }
+        .doc-image-full {
+            width: 100%;
+            max-width: 44rem;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px -12px rgba(7, 41, 46, 0.22);
+            touch-action: pinch-zoom pan-y;
+        }
+        .doc-frame {
+            width: 100%;
+            height: 68vh;
+            min-height: 360px;
+            border: 1px solid #e2e8f0;
+            border-radius: 1rem;
+            background: #ffffff;
+        }
+        .g-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+        .g-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.65rem;
+            background: #f8fafc;
+            border: 1px solid #eef2f6;
+            padding: 0.65rem 0.9rem;
+            border-radius: 0.85rem;
+            font-size: 0.86rem;
+            color: #334155;
+            line-height: 1.5;
+        }
+        .g-item i {
+            color: #34B78F;
+            margin-top: 0.25rem;
+            font-size: 0.75rem;
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-6 lg:p-10">
+
+    <main class="max-w-6xl mx-auto space-y-8">
+
+        <!-- SECCION 1: ENCABEZADO -->
+        <section class="hero-box rounded-3xl p-7 sm:p-10 text-white shadow-lg">
+            <div class="relative z-10 max-w-3xl">
+                <span class="inline-flex items-center gap-2 bg-white/15 border border-white/25 backdrop-blur px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest">
+                    <i class="fa-solid fa-heart-circle-check text-[#91CEAA]"></i> Prevención Primaria
+                </span>
+                <h1 class="text-3xl sm:text-4xl font-extrabold mt-4 tracking-tight leading-tight">
+                    Guías de Prevención
+                </h1>
+                <p class="text-[#E9F8F2] text-sm sm:text-base mt-2 leading-relaxed">
+                    Orientación práctica, infografías, PDF y documentos preventivos para cuidar la salud antes de que aparezcan complicaciones.
+                </p>
+            </div>
+        </section>
+
+        <!-- SECCION 2: TARJETAS DE GUIAS DE PREVENCION -->
+        <section class="space-y-5">
+            <div>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-[#07292E]">Guías Disponibles</h2>
+                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+                    Abre cualquier guía para verla en tamaño legible, deslizar hacia abajo y hacer zoom en teléfono.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- GUIA 1: CON IMAGEN DE REFERENCIA -->
+                <article class="guide-card" style="--c-accent:#34B78F;">
+                    <div class="guide-thumb" onclick="abrirGuia('guia1')">
+                        <img src="https://scontent.fgua13-1.fna.fbcdn.net/v/t39.30808-6/560535818_1301381815117438_2306864560732328421_n.jpg?stp=dst-jpg_tt6&cstp=mx800x2000&ctp=s800x2000&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=OSAFIaJJnAAQ7kNvwHew2pI&_nc_oc=AdogPVW8tasAtRd1pro2NKEnL1XxracOmv0nuF0sj6XAtiL1Q5NeqYWSVgYBePtfsw5DBwQhIqRVOOGdkjEZt2-7&_nc_zt=23&_nc_ht=scontent.fgua13-1.fna&_nc_gid=DOoZz_GeG_6bYRZm0q0UOg&_nc_ss=7b3a8&oh=00_AQXrhHR-S5PExehXKXnQtI6zFUgijjh_TH2IhABq2iAEFA&oe=6B2A5038"
+                             alt="Guía de Prevención - Policlínica Familiar"
+                             onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');">
+                        <div class="hidden flex-col items-center justify-center gap-2 p-4 text-[#1F7A5E] text-center">
+                            <i class="fa-solid fa-shield-heart text-4xl"></i>
+                            <span class="text-xs font-extrabold uppercase tracking-wider">Guía de Prevención</span>
+                            <span class="text-[11px] text-slate-500">Guarda la imagen local en el repositorio.</span>
+                        </div>
+                    </div>
+
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#1F7A5E] bg-[#E9F8F2] px-3 py-1 rounded-full self-start mb-2">
+                        Imagen / Infografía
+                    </span>
+                    <h3 class="font-extrabold text-lg text-[#07292E]">Prevención y Bienestar Familiar</h3>
+                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">
+                        Guía visual de referencia con pasos preventivos. Se abre a ancho completo para leer cómodamente y hacer zoom.
+                    </p>
+
+                    <button type="button" onclick="abrirGuia('guia1')" class="btn-guide">
+                        <i class="fa-solid fa-up-right-and-down-left-from-center"></i> Abrir Guía
+                    </button>
+                </article>
+
+                <!-- GUIA 2: EJEMPLO PARA PDF -->
+                <article class="guide-card" style="--c-accent:#008E9F;">
+                    <div class="guide-thumb" onclick="abrirGuia('guia2')">
+                        <img src="guia-prevencion-pdf.jpg" alt="Guía preventiva en PDF"
+                             onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');">
+                        <div class="flex flex-col items-center justify-center gap-2 p-4 text-[#006D7A] text-center">
+                            <i class="fa-solid fa-file-pdf text-4xl text-[#B22625]"></i>
+                            <span class="text-xs font-extrabold uppercase tracking-wider">Documento PDF</span>
+                            <span class="text-[11px] text-slate-500">Soporte para archivos .pdf</span>
+                        </div>
+                    </div>
+
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#006D7A] bg-[#E5F4F6] px-3 py-1 rounded-full self-start mb-2">
+                        PDF
+                    </span>
+                    <h3 class="font-extrabold text-lg text-[#07292E]">Guía Preventiva en PDF</h3>
+                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">
+                        Plantilla preparada para mostrar archivos PDF en visor ajustable o abrirlos/descargarlos en otra pestaña.
+                    </p>
+
+                    <button type="button" onclick="abrirGuia('guia2')" class="btn-guide">
+                        <i class="fa-solid fa-file-pdf"></i> Abrir Guía PDF
+                    </button>
+                </article>
+
+                <!-- GUIA 3: EJEMPLO PARA WORD / POWERPOINT (PPT / PPTX / DOC / DOCX) -->
+                <article class="guide-card" style="--c-accent:#F49020;">
+                    <div class="guide-thumb" onclick="abrirGuia('guia3')">
+                        <img src="guia-prevencion-oficina.jpg" alt="Presentación o documento Word/PPT"
+                             onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');">
+                        <div class="flex flex-col items-center justify-center gap-2 p-4 text-[#C56A0E] text-center">
+                            <div class="flex items-center gap-3 text-3xl">
+                                <i class="fa-solid fa-file-powerpoint text-[#F49020]"></i>
+                                <i class="fa-solid fa-file-word text-[#008E9F]"></i>
+                            </div>
+                            <span class="text-xs font-extrabold uppercase tracking-wider">PPT / Word / Otros</span>
+                            <span class="text-[11px] text-slate-500">Soporte para presentaciones y textos</span>
+                        </div>
+                    </div>
+
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#C56A0E] bg-[#FEF3E6] px-3 py-1 rounded-full self-start mb-2">
+                        PPT / Word / Otros
+                    </span>
+                    <h3 class="font-extrabold text-lg text-[#07292E]">Guía en Presentación o Documento</h3>
+                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">
+                        Preparada para archivos PPT, PPTX, DOC o DOCX con vista previa cuando están en línea y descarga/apertura directa.
+                    </p>
+
+                    <button type="button" onclick="abrirGuia('guia3')" class="btn-guide">
+                        <i class="fa-solid fa-folder-open"></i> Abrir Documento
+                    </button>
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- SECCION 3: VENTANA MODAL ADAPTABLE -->
+    <div id="guideModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="gModalTitle">
+        <div class="modal-panel">
+            <div class="bg-[#07292E] text-white px-5 py-4 flex items-center justify-between gap-3 shrink-0">
+                <div class="min-w-0">
+                    <span id="gModalTag" class="text-[10px] font-bold uppercase tracking-widest text-[#91CEAA] block">Guía de Prevención</span>
+                    <h2 id="gModalTitle" class="text-base sm:text-xl font-extrabold mt-0.5 truncate">Título</h2>
+                </div>
+                <button type="button" onclick="cerrarGuia()" aria-label="Cerrar"
+                        class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center transition-colors shrink-0">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="gModalBody" class="modal-scroll-area p-4 sm:p-6 space-y-4 bg-slate-50/70"></div>
+        </div>
+    </div>
+
+    <!-- SECCION 4: CONFIGURACION EDITABLE DE GUIAS -->
+    <script>
+        const GUIAS_DATA = {
+            guia1: {
+                tag: 'Imagen / Infografía',
+                titulo: 'Prevención y Bienestar Familiar',
+                tipo: 'imagen',
+                archivo: 'https://scontent.fgua13-1.fna.fbcdn.net/v/t39.30808-6/560535818_1301381815117438_2306864560732328421_n.jpg?stp=dst-jpg_tt6&cstp=mx800x2000&ctp=s800x2000&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=OSAFIaJJnAAQ7kNvwHew2pI&_nc_oc=AdogPVW8tasAtRd1pro2NKEnL1XxracOmv0nuF0sj6XAtiL1Q5NeqYWSVgYBePtfsw5DBwQhIqRVOOGdkjEZt2-7&_nc_zt=23&_nc_ht=scontent.fgua13-1.fna&_nc_gid=DOoZz_GeG_6bYRZm0q0UOg&_nc_ss=7b3a8&oh=00_AQXrhHR-S5PExehXKXnQtI6zFUgijjh_TH2IhABq2iAEFA&oe=6B2A5038',
+                resumen: 'La prevención primaria permite cuidar tu salud antes de que aparezcan molestias mayores. Desliza hacia abajo para ver la guía completa y haz zoom si lo necesitas en tu teléfono.',
+                puntos: [
+                    'Realiza controles preventivos periódicos aunque te sientas bien.',
+                    'Acude a evaluación médica oportuna ante cambios o síntomas persistentes.',
+                    'Sigue el plan educativo y médico indicado para evitar recaídas.'
+                ]
+            },
+            guia2: {
+                tag: 'Documento PDF',
+                titulo: 'Guía Preventiva en PDF',
+                tipo: 'pdf',
+                archivo: 'guia-prevencion.pdf',
+                resumen: 'Coloca el nombre o enlace de tu archivo PDF en la propiedad "archivo" de esta guía. Si tu teléfono o navegador no muestra el visor integrado, usa el botón para abrirlo directamente.',
+                puntos: [
+                    'Ideal para folletos médicos, esquemas preventivos o instructivos en PDF.',
+                    'Permite desplazarte verticalmente y abrir en pestaña nueva.'
+                ]
+            },
+            guia3: {
+                tag: 'PPT / Word / Otros',
+                titulo: 'Guía en Presentación o Documento',
+                tipo: 'oficina',
+                archivo: 'guia-prevencion.pptx',
+                resumen: 'Cuando el archivo PPT, PPTX, DOC o DOCX está alojado en un enlace público de internet, puede verse en visor web; si está guardado de forma local en tu carpeta, usa el botón para abrirlo o descargarlo.',
+                puntos: [
+                    'Compatible con enlaces a presentaciones (.ppt, .pptx), documentos (.doc, .docx) y hojas (.xls, .xlsx).',
+                    'Incluye acceso directo para abrir o descargar el archivo en cualquier dispositivo.'
+                ]
+            }
+        };
+
+        const gModal = document.getElementById('guideModal');
+
+        function esUrlPublica(ruta) {
+            return /^https?:\/\//i.test(ruta) && !/^(localhost|127\.0\.0\.1)/i.test(ruta);
+        }
+
+        function construirVisorHtml(g) {
+            const listaHtml = (g.puntos && g.puntos.length)
+                ? `<ul class="g-list">${g.puntos.map(p => `<li class="g-item"><i class="fa-solid fa-check"></i><span>${p}</span></li>`).join('')}</ul>`
+                : '';
+
+            const botonExterno = g.archivo
+                ? `<div class="pt-1">
+                       <a href="${g.archivo}" target="_blank" rel="noopener noreferrer"
+                          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#07292E] hover:bg-[#008E9F] text-white px-5 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider transition-colors">
+                           <i class="fa-solid fa-arrow-up-right-from-square"></i> Abrir / Descargar Archivo
+                       </a>
+                   </div>`
+                : '';
+
+            if (g.tipo === 'imagen') {
+                return `
+                    <p class="text-sm text-slate-600 leading-relaxed bg-white p-4 rounded-2xl border border-slate-200/80">${g.resumen || ''}</p>
+                    <div class="bg-white p-2 sm:p-4 rounded-2xl border border-slate-200/80">
+                        <img src="${g.archivo}" alt="${g.titulo}" class="doc-image-full"
+                             onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');">
+                        <div class="hidden flex-col items-center justify-center py-10 px-4 text-center text-slate-500 gap-2">
+                            <i class="fa-solid fa-circle-exclamation text-3xl text-[#F49020]"></i>
+                            <p class="text-sm font-semibold">No se pudo cargar la imagen. Verifica el nombre o enlace del archivo.</p>
+                        </div>
+                    </div>
+                    ${listaHtml}
+                    ${botonExterno}
+                `;
+            }
+
+            if (g.tipo === 'pdf') {
+                return `
+                    <p class="text-sm text-slate-600 leading-relaxed bg-white p-4 rounded-2xl border border-slate-200/80">${g.resumen || ''}</p>
+                    <iframe src="${g.archivo}" class="doc-frame" title="${g.titulo}"></iframe>
+                    ${listaHtml}
+                    ${botonExterno}
+                `;
+            }
+
+            // Archivos de oficina: PPT, PPTX, DOC, DOCX, XLS, XLSX, etc.
+            const visorOficina = esUrlPublica(g.archivo)
+                ? `<iframe src="https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(g.archivo)}" class="doc-frame" title="${g.titulo}"></iframe>`
+                : `<div class="bg-white border border-slate-200 rounded-2xl p-5 text-sm text-slate-600 space-y-2">
+                       <p class="font-bold text-[#07292E]"><i class="fa-solid fa-file-lines text-[#F49020] mr-1.5"></i> Vista previa de archivo de oficina</p>
+                       <p class="text-xs sm:text-sm leading-relaxed">Los archivos locales o en carpeta (.ppt, .pptx, .doc, .docx) se abren mejor directamente desde el dispositivo o al publicar el enlace en una URL pública.</p>
+                   </div>`;
+
+            return `
+                <p class="text-sm text-slate-600 leading-relaxed bg-white p-4 rounded-2xl border border-slate-200/80">${g.resumen || ''}</p>
+                ${visorOficina}
+                ${listaHtml}
+                ${botonExterno}
+            `;
+        }
+
+        function abrirGuia(clave) {
+            const g = GUIAS_DATA[clave];
+            if (!g) return;
+
+            document.getElementById('gModalTag').textContent = g.tag;
+            document.getElementById('gModalTitle').textContent = g.titulo;
+            document.getElementById('gModalBody').innerHTML = construirVisorHtml(g);
+
+            gModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function cerrarGuia() {
+            gModal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        gModal.addEventListener('click', (e) => {
+            if (e.target === gModal) cerrarGuia();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && gModal.classList.contains('active')) cerrarGuia();
+        });
+    </script>
+</body>
+</html>
