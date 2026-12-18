@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--
+    ==========================================================================
+    MODULO: PROMOCIONES.HTML (CAMPAÑAS Y OFERTAS - VERSION EMBEBIBLE)
+    ==========================================================================
+    GUIA RAPIDA PARA EDITAR SIN SABER PROGRAMACION:
+
+    1. Este modulo es exclusivo para promociones y campañas (separado de
+       guías de prevención y cuidados).
+    2. En const PROMOCIONES_DATA:
+       - origen: "archivo" o "drive" -> muestra la imagen directamente en la
+         tarjeta y en el modal ampliado.
+       - origen: "facebook", "instagram" o "tiktok" -> muestra una tarjeta
+         de enlace externo hacia la publicación (opcionalmente con miniatura
+         si la tienes en "imagen").
+    ==========================================================================
+    -->
+    <title>Promociones | Policlínica Familiar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --tiffany: #34B78F;
+            --menta: #91CEAA;
+            --petroleo: #008E9F;
+            --petroleo-dark: #07292E;
+            --naranja: #F49020;
+        }
+
+        * { -webkit-tap-highlight-color: transparent; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+            margin: 0;
+        }
+        h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; }
+
+        .hero-box {
+            background: linear-gradient(135deg, #07292E 0%, #008E9F 55%, #F49020 120%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .promo-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-top: 5px solid var(--p-accent, #F49020);
+            border-radius: 1.5rem;
+            padding: 1.35rem;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 6px 22px -14px rgba(7, 41, 46, 0.16);
+            transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+        }
+        .promo-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--p-accent, #F49020);
+            box-shadow: 0 22px 38px -18px rgba(7, 41, 46, 0.24);
+        }
+
+        .promo-thumb {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            border-radius: 1rem;
+            overflow: hidden;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.35rem;
+            cursor: pointer;
+        }
+        .promo-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 0.7rem;
+        }
+
+        .btn-promo {
+            margin-top: auto;
+            width: 100%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            padding: 0.72rem 1rem;
+            border-radius: 0.85rem;
+            background-color: var(--p-accent, #F49020);
+            color: #ffffff;
+            font-size: 0.76rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.22s ease, transform 0.2s ease;
+        }
+        .btn-promo:hover {
+            background-color: #07292E;
+            transform: translateY(-2px);
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(7, 41, 46, 0.75);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+        .modal-backdrop.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-panel {
+            background: #ffffff;
+            border-radius: 1.5rem;
+            width: 100%;
+            max-width: 56rem;
+            max-height: 92vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 35px 80px -20px rgba(7, 41, 46, 0.65);
+        }
+        .modal-scroll {
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            touch-action: pan-y pinch-zoom;
+        }
+        .promo-full-img {
+            width: 100%;
+            max-width: 46rem;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            border-radius: 1rem;
+            touch-action: pinch-zoom pan-y;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-6 lg:p-10">
+
+    <main class="max-w-6xl mx-auto space-y-8">
+
+        <section class="hero-box rounded-3xl p-7 sm:p-10 text-white shadow-lg">
+            <div class="relative z-10 max-w-3xl">
+                <span class="inline-flex items-center gap-2 bg-white/15 border border-white/25 px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest">
+                    <i class="fa-solid fa-tags text-[#91CEAA]"></i> Campañas y Ofertas
+                </span>
+                <h1 class="text-3xl sm:text-4xl font-extrabold mt-4 tracking-tight leading-tight">
+                    Promociones Vigentes
+                </h1>
+                <p class="text-[#E9F8F2] text-sm sm:text-base mt-2 leading-relaxed">
+                    Espacio exclusivo para artes promocionales, paquetes médicos y publicaciones compartidas desde Google Drive, Facebook, Instagram o TikTok.
+                </p>
+            </div>
+        </section>
+
+        <section class="space-y-5">
+            <div id="promo-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+
+    </main>
+
+    <!-- MODAL AMPLIADO -->
+    <div id="promoModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pModalTitle">
+        <div class="modal-panel">
+            <div class="bg-[#07292E] text-white px-5 py-4 flex items-center justify-between gap-3 shrink-0">
+                <div class="min-w-0">
+                    <span id="pModalBadge" class="text-[10px] font-bold uppercase tracking-widest text-[#91CEAA] block">Promoción</span>
+                    <h2 id="pModalTitle" class="text-base sm:text-xl font-extrabold mt-0.5 truncate">Título</h2>
+                </div>
+                <button type="button" onclick="cerrarPromoModal()" aria-label="Cerrar"
+                        class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center transition-colors shrink-0">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="pModalBody" class="modal-scroll p-4 sm:p-6 space-y-4 bg-slate-50/70"></div>
+        </div>
+    </div>
+
+    <script>
+        const PROMOCIONES_DATA = [
+            {
+                id: 'promo-drive',
+                origen: 'drive',
+                accent: '#F49020',
+                badge: 'Google Drive',
+                titulo: 'Paquete Preventivo Familiar',
+                descripcion: 'Imagen cargada desde enlace directo de Google Drive (formato thumbnail/uc).',
+                imagen: '',
+                enlace: 'https://drive.google.com/'
+            },
+            {
+                id: 'promo-fb',
+                origen: 'facebook',
+                accent: '#1877F2',
+                badge: 'Facebook',
+                titulo: 'Campaña en Facebook',
+                descripcion: 'Publicación promocional alojada en la página oficial de Facebook.',
+                imagen: '',
+                enlace: 'https://www.facebook.com/profile.php?id=100057368952818'
+            },
+            {
+                id: 'promo-ig',
+                origen: 'instagram',
+                accent: '#E1306C',
+                badge: 'Instagram',
+                titulo: 'Campaña en Instagram',
+                descripcion: 'Publicación o historia promocional compartida en el perfil oficial de Instagram.',
+                imagen: '',
+                enlace: 'https://www.instagram.com/hospital_policlinica_familiar/'
+            },
+            {
+                id: 'promo-tt',
+                origen: 'tiktok',
+                accent: '#07292E',
+                badge: 'TikTok',
+                titulo: 'Promoción en TikTok',
+                descripcion: 'Video o arte promocional compartido en el perfil oficial de TikTok.',
+                imagen: '',
+                enlace: 'https://www.tiktok.com/@policlinicafamiliar?_r=1&_t=ZS-9CJvvMwO8TC'
+            }
+        ];
+
+        function iconoOrigen(origen) {
+            if (origen === 'facebook') return 'fa-brands fa-facebook-f text-[#1877F2]';
+            if (origen === 'instagram') return 'fa-brands fa-instagram text-[#E1306C]';
+            if (origen === 'tiktok') return 'fa-brands fa-tiktok text-[#07292E]';
+            if (origen === 'drive') return 'fa-brands fa-google-drive text-[#F49020]';
+            return 'fa-solid fa-image text-[#34B78F]';
+        }
+
+        function esRedExterna(origen) {
+            return origen === 'facebook' || origen === 'instagram' || origen === 'tiktok';
+        }
+
+        function renderPromociones() {
+            const grid = document.getElementById('promo-grid');
+            grid.innerHTML = PROMOCIONES_DATA.map((item, idx) => {
+                const tieneImagen = Boolean(item.imagen && item.imagen.trim());
+                const thumbHtml = tieneImagen
+                    ? `<img src="${item.imagen}" alt="${item.titulo}" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');">
+                       <div class="hidden flex-col items-center justify-center gap-2 text-slate-500 p-4 text-center">
+                           <i class="${iconoOrigen(item.origen)} text-3xl"></i>
+                           <span class="text-xs font-bold">${item.badge}</span>
+                       </div>`
+                    : `<div class="flex flex-col items-center justify-center gap-2 text-slate-500 p-4 text-center">
+                           <i class="${iconoOrigen(item.origen)} text-4xl"></i>
+                           <span class="text-xs font-extrabold uppercase tracking-wider text-[#07292E]">Enlace de ${item.badge}</span>
+                           <span class="text-[11px] text-slate-400">Agrega imagen o abre el enlace</span>
+                       </div>`;
+
+                const botonHtml = esRedExterna(item.origen) && !tieneImagen
+                    ? `<a href="${item.enlace}" target="_blank" rel="noopener noreferrer" class="btn-promo">
+                           <i class="fa-solid fa-arrow-up-right-from-square"></i> Ver en ${item.badge}
+                       </a>`
+                    : `<button type="button" onclick="abrirPromoModal(${idx})" class="btn-promo">
+                           <i class="fa-solid fa-up-right-and-down-left-from-center"></i> Ver Promoción
+                       </button>`;
+
+                return `
+                    <article class="promo-card" style="--p-accent:${item.accent};">
+                        <div class="promo-thumb" onclick="${tieneImagen ? `abrirPromoModal(${idx})` : `window.open('${item.enlace}','_blank','noopener,noreferrer')`}">
+                            ${thumbHtml}
+                        </div>
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-[#07292E] bg-slate-100 px-3 py-1 rounded-full self-start mb-2">
+                            ${item.badge}
+                        </span>
+                        <h3 class="font-extrabold text-lg text-[#07292E]">${item.titulo}</h3>
+                        <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">${item.descripcion}</p>
+                        ${botonHtml}
+                    </article>
+                `;
+            }).join('');
+        }
+
+        const pModal = document.getElementById('promoModal');
+
+        function abrirPromoModal(idx) {
+            const item = PROMOCIONES_DATA[idx];
+            if (!item) return;
+
+            document.getElementById('pModalBadge').textContent = item.badge;
+            document.getElementById('pModalTitle').textContent = item.titulo;
+
+            const imgHtml = item.imagen
+                ? `<div class="bg-white p-3 sm:p-4 rounded-2xl border border-slate-200">
+                       <img src="${item.imagen}" alt="${item.titulo}" class="promo-full-img">
+                   </div>`
+                : '';
+
+            const linkHtml = item.enlace
+                ? `<a href="${item.enlace}" target="_blank" rel="noopener noreferrer"
+                      class="inline-flex items-center gap-2 bg-[#07292E] hover:bg-[#008E9F] text-white px-5 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider transition-colors">
+                       <i class="fa-solid fa-arrow-up-right-from-square"></i> Abrir Enlace Externo
+                   </a>`
+                : '';
+
+            document.getElementById('pModalBody').innerHTML = `
+                <p class="text-sm text-slate-600 leading-relaxed bg-white p-4 rounded-2xl border border-slate-200">${item.descripcion}</p>
+                ${imgHtml}
+                <div>${linkHtml}</div>
+            `;
+
+            pModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function cerrarPromoModal() {
+            pModal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        pModal.addEventListener('click', (e) => {
+            if (e.target === pModal) cerrarPromoModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && pModal.classList.contains('active')) cerrarPromoModal();
+        });
+
+        renderPromociones();
+    </script>
+</body>
+</html>
