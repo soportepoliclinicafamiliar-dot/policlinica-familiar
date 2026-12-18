@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--
+    ==========================================================================
+    MODULO: GENERAL.HTML (MEDICINA GENERAL / FAMILIAR - VERSION EMBEBIBLE)
+    ==========================================================================
+    GUIA RAPIDA PARA EDITAR SIN SABER PROGRAMACION:
+
+    1. Este archivo vive DENTRO de index.html (por eso no lleva menu ni footer).
+
+    2. ¿DONDE CAMBIAR LOS TEXTOS DE LAS 4 TARJETAS PRINCIPALES?
+       - Busca la "SECCION 2: LAS 4 TARJETAS DE MEDICINA GENERAL" mas abajo.
+       - Solo cambia el texto que esta entre las etiquetas <h3>...</h3>,
+         <p>...</p> o <span>...</span>.
+
+    3. ¿COMO AGREGAR, EDITAR O QUITAR SERVICIOS DENTRO DE LOS MODALES?
+       - Ve a la "SECCION 4: INFORMACION EDITABLE DE CADA MODAL (const DATA = ...)".
+       - Busca la seccion que quieres editar:
+           * servicios       -> Servicios Generales / Familiares
+           * interconsultas  -> Interconsultas
+           * procedimientos  -> Procedimientos Menores
+           * estudios        -> Laboratorios / Estudios
+       - PARA AGREGAR UN ITEM: Copia una linea completa que empiece con
+         <li class="m-item"> y termine con </li>, pegala debajo y cambia
+         solo el texto del servicio.
+       - PARA QUITAR UN ITEM: Borra esa linea <li>...</li> completa.
+
+    4. ¿COMO CAMBIAR LA IMAGEN DE LA ESPECIALIDAD?
+       - En la SECCION 1 busca src="Imagen4.png" y pon el nombre exacto de
+         tu imagen (guardada en la misma carpeta del proyecto).
+    ==========================================================================
+    -->
+    <title>Medicina General | Policlínica Familiar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --accent: #34B78F;
+            --accent-soft: #E9F8F2;
+            --accent-dark: #1F7A5E;
+            --petroleo-deep: #07292E;
+        }
+
+        * { -webkit-tap-highlight-color: transparent; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+            margin: 0;
+        }
+        h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; }
+
+        /* ============ ENCABEZADO (HERO) ============ */
+        .hero-box {
+            background: linear-gradient(135deg, #07292E 0%, #1F7A5E 55%, #34B78F 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-box::before {
+            content: "";
+            position: absolute;
+            top: -80px; right: -80px;
+            width: 260px; height: 260px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.16) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .hero-img-wrap {
+            background: rgba(255,255,255,0.16);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.35);
+            border-radius: 1.5rem;
+            padding: 0.55rem;
+            box-shadow: 0 20px 40px -18px rgba(0,0,0,0.45);
+            transition: transform 0.35s ease;
+        }
+        .hero-img-wrap:hover { transform: scale(1.04) rotate(-2deg); }
+
+        /* ============ TARJETAS (MISMO DISEÑO Y ANIMACION QUE LOS DEMAS MODULOS) ============ */
+        .info-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.3s ease,
+                        border-color 0.3s ease;
+            box-shadow: 0 4px 18px -12px rgba(7, 41, 46, 0.12);
+        }
+        .info-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--c-accent, #34B78F);
+            box-shadow: 0 22px 38px -18px rgba(7, 41, 46, 0.22);
+        }
+
+        .icon-stage {
+            width: 100%;
+            height: 112px;
+            border-radius: 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 0.9rem;
+            margin-bottom: 1.1rem;
+            gap: 0.35rem;
+            transition: transform 0.3s ease;
+        }
+        .info-card:hover .icon-stage { transform: scale(1.02); }
+
+        .btn-card {
+            margin-top: auto;
+            width: 100%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.72rem 1rem;
+            border-radius: 0.85rem;
+            background-color: var(--c-accent, #34B78F);
+            color: #ffffff;
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.25s ease, transform 0.2s ease;
+        }
+        .btn-card:hover {
+            background-color: #07292E;
+            transform: translateY(-2px);
+        }
+
+        /* ============ MODAL EJECUTIVO ============ */
+        .modal-backdrop {
+            position: fixed; inset: 0;
+            background: rgba(7, 41, 46, 0.65);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+            display: flex; align-items: center; justify-content: center;
+            padding: 1rem;
+            opacity: 0; pointer-events: none;
+            transition: opacity 0.28s ease;
+        }
+        .modal-backdrop.active { opacity: 1; pointer-events: auto; }
+
+        .modal-panel {
+            background: #ffffff;
+            border-radius: 1.75rem;
+            width: 100%; max-width: 46rem;
+            max-height: 90vh;
+            display: flex; flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 35px 80px -20px rgba(7, 41, 46, 0.55);
+            transform: scale(0.94) translateY(16px);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .modal-backdrop.active .modal-panel { transform: scale(1) translateY(0); }
+
+        .m-header {
+            background: linear-gradient(135deg, var(--m-dark) 0%, var(--m-main) 100%);
+            color: #ffffff;
+            padding: 1.5rem 1.75rem;
+            display: flex; align-items: center; gap: 1rem;
+        }
+        .m-body {
+            padding: 1.75rem;
+            overflow-y: auto;
+        }
+
+        .m-group { margin-bottom: 1.4rem; }
+        .m-group:last-child { margin-bottom: 0; }
+        .m-group-title {
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--m-dark);
+            display: flex; align-items: center; gap: 0.5rem;
+            margin-bottom: 0.7rem;
+            padding-bottom: 0.45rem;
+            border-bottom: 1.5px solid var(--m-soft);
+        }
+        .m-group-title::before {
+            content: "";
+            width: 4px; height: 14px;
+            border-radius: 99px;
+            background: var(--m-main);
+        }
+
+        .m-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+        .m-item {
+            display: flex; align-items: flex-start; gap: 0.65rem;
+            background: #f8fafc;
+            border: 1px solid #eef2f6;
+            padding: 0.65rem 0.9rem;
+            border-radius: 0.85rem;
+            font-size: 0.86rem;
+            color: #334155;
+            line-height: 1.5;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+        .m-item:hover { background: var(--m-soft); transform: translateX(3px); }
+        .m-item i { color: var(--m-main); margin-top: 0.25rem; font-size: 0.72rem; flex-shrink: 0; }
+    </style>
+</head>
+<body class="p-4 sm:p-6 lg:p-10">
+
+    <main class="max-w-6xl mx-auto space-y-8">
+
+        <!-- ================================================================== -->
+        <!-- SECCION 1: ENCABEZADO DE MEDICINA GENERAL / FAMILIAR               -->
+        <!-- Que puedes cambiar: El titulo, la descripcion y la imagen.         -->
+        <!-- ================================================================== -->
+        <section class="hero-box rounded-3xl p-7 sm:p-10 shadow-lg text-white">
+            <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                <div class="max-w-2xl">
+                    <span class="inline-flex items-center gap-2 bg-white/15 border border-white/25 backdrop-blur px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest">
+                        <i class="fa-solid fa-house-medical"></i> Especialidad Médica
+                    </span>
+                    <h1 class="text-3xl sm:text-4xl font-extrabold mt-4 tracking-tight leading-tight">
+                        Área de <span class="text-emerald-100">Medicina General / Familiar</span>
+                    </h1>
+                    <p class="text-emerald-50/90 text-sm sm:text-base mt-2 leading-relaxed">
+                        Atención primaria preventiva, diagnóstico oportuno y cuidado continuo para toda la familia, con orientación médica y seguimiento integral.
+                    </p>
+                </div>
+                <div class="hero-img-wrap shrink-0 self-center md:self-auto">
+                    <img src="Imagen4.png" alt="Medicina General"
+                         class="w-24 h-24 sm:w-28 sm:h-28 object-cover rounded-2xl bg-white"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="hidden w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-white text-[#34B78F] items-center justify-center text-4xl">
+                        <i class="fa-solid fa-house-medical"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================== -->
+        <!-- SECCION 2: LAS 4 TARJETAS DE MEDICINA GENERAL / FAMILIAR           -->
+        <!-- Que puedes cambiar: Titulo, pildora y descripcion.               -->
+        <!-- ================================================================== -->
+        <section>
+            <div class="mb-5">
+                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800">Cartera de Atención</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+                <!-- TARJETA 1: SERVICIOS GENERALES / FAMILIARES -->
+                <article class="info-card" style="--c-accent:#34B78F;">
+                    <div class="icon-stage bg-[#E9F8F2] border border-emerald-100">
+                        <i class="fa-solid fa-house-medical text-3xl text-[#1F7A5E]"></i>
+                        <span class="font-extrabold text-sm text-[#1F7A5E]">Medicina Familiar</span>
+                    </div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#1F7A5E] bg-[#E9F8F2] px-3 py-1 rounded-full mb-2">
+                        Atención Primaria
+                    </span>
+                    <h3 class="font-extrabold text-lg text-slate-800">Servicios Generales</h3>
+                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">
+                        Consulta general, medicina preventiva y seguimiento familiar.
+                    </p>
+                    <button type="button" onclick="abrirModal('servicios')" class="btn-card">
+                        <i class="fa-solid fa-circle-info"></i> Ver Detalles
+                    </button>
+                </article>
+
+                <!-- TARJETA 2: INTERCONSULTAS -->
+                <article class="info-card" style="--c-accent:#008E9F;">
+                    <div class="icon-stage bg-[#E5F4F6] border border-teal-100">
+                        <i class="fa-solid fa-user-doctor text-3xl text-[#006D7A]"></i>
+                        <span class="font-extrabold text-sm text-[#006D7A]">Especialistas</span>
+                    </div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#006D7A] bg-[#E5F4F6] px-3 py-1 rounded-full mb-2">
+                        Coordinación Médica
+                    </span>
+                    <h3 class="font-extrabold text-lg text-slate-800">Interconsultas</h3>
+                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">
+                        Derivación y coordinación con las especialidades de la clínica.
+                    </p>
+                    <button type="button" onclick="abrirModal('interconsultas')" class="btn-card">
+                        <i class="fa-solid fa-circle-info"></i> Ver Detalles
+                    </button>
+                </article>
+
+                <!-- TARJETA 3: PROCEDIMIENTOS MENORES -->
+                <article class="info-card" style="--c-accent:#F49020;">
+                    <div class="icon-stage bg-[#FEF3E6] border border-orange-100">
+                        <i class="fa-solid fa-bandage text-3xl text-[#C56A0E]"></i>
+                        <span class="font-extrabold text-sm text-[#C56A0E]">Curaciones y Apoyo</span>
+                    </div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#C56A0E] bg-[#FEF3E6] px-3 py-1 rounded-full mb-2">
+                        Procedimientos
+                    </span>
+                    <h3 class="font-extrabold text-lg text-slate-800">Procedimientos Menores</h3>
+                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">
+                        Curaciones, suturas, sondajes y soporte clínico básico.
+                    </p>
+                    <button type="button" onclick="abrirModal('procedimientos')" class="btn-card">
+                        <i class="fa-solid fa-circle-info"></i> Ver Detalles
+                    </button>
+                </article>
+
+                <!-- TARJETA 4: LABORATORIOS / ESTUDIOS -->
+                <article class="info-card" style="--c-accent:#B22625;">
+                    <div class="icon-stage bg-[#FCEDEB] border border-red-100">
+                        <i class="fa-solid fa-flask-vial text-3xl text-[#8C1D1C]"></i>
+                        <span class="font-extrabold text-sm text-[#8C1D1C]">Diagnóstico</span>
+                    </div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#8C1D1C] bg-[#FCEDEB] px-3 py-1 rounded-full mb-2">
+                        Apoyo Clínico
+                    </span>
+                    <h3 class="font-extrabold text-lg text-slate-800">Laboratorios / Estudios</h3>
+                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">
+                        Laboratorio clínico e imagenología para diagnóstico oportuno.
+                    </p>
+                    <button type="button" onclick="abrirModal('estudios')" class="btn-card">
+                        <i class="fa-solid fa-circle-info"></i> Ver Detalles
+                    </button>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- BOTON PARA REGRESAR A ESPECIALIDADES -->
+        <div class="pt-2">
+            <a href="especialidades.html" onclick="return irAModulo('especialidades.html')"
+               class="inline-flex items-center gap-2 bg-[#07292E] hover:bg-[#34B78F] text-white px-5 py-2.5 rounded-xl text-sm font-bold transition-colors shadow-sm">
+                <i class="fa-solid fa-arrow-left"></i> Regresar a Especialidades
+            </a>
+        </div>
+
+    </main>
+
+    <!-- ================================================================== -->
+    <!-- SECCION 3: VENTANA MODAL (SE LLENA AUTOMATICAMENTE AL HACER CLIC)  -->
+    <!-- ================================================================== -->
+    <div id="modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-panel" id="modalPanel" style="--m-main:#34B78F; --m-dark:#1F7A5E; --m-soft:#E9F8F2;">
+            <div class="m-header">
+                <div class="w-12 h-12 rounded-2xl bg-white/20 border border-white/30 flex items-center justify-center text-xl shrink-0" id="modalIcon">
+                    <i class="fa-solid fa-house-medical"></i>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <span id="modalEyebrow" class="text-[10px] font-bold uppercase tracking-widest text-white/80 block">Medicina General</span>
+                    <h2 id="modalTitle" class="text-xl sm:text-2xl font-extrabold leading-tight">Título</h2>
+                </div>
+                <button type="button" onclick="cerrarModal()" aria-label="Cerrar"
+                        class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center transition-all hover:rotate-90 shrink-0">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="m-body" id="modalBody"><!-- Contenido dinamico --></div>
+        </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- SECCION 4: INFORMACION EDITABLE DE CADA MODAL                      -->
+    <!-- Extraida de: 0. Ofertas Actuales.docx                             -->
+    <!-- ================================================================== -->
+    <script>
+        const DATA = {
+            servicios: {
+                eyebrow: 'Servicios Generales / Familiares',
+                title:   'Atención primaria y preventiva',
+                icon:    'fa-house-medical',
+                main:    '#34B78F',
+                dark:    '#1F7A5E',
+                soft:    '#E9F8F2',
+                body: `
+                    <div class="m-group">
+                        <div class="m-group-title">Consulta y cuidado integral</div>
+                        <ul class="m-list">
+                            <li class="m-item"><i class="fa-solid fa-check"></i><span>Consulta General para niños, jóvenes, adultos y adultos mayores</span></li>
+                            <li class="m-item"><i class="fa-solid fa-check"></i><span>Medicina Familiar con enfoque preventivo y trato cercano</span></li>
+                            <li class="m-item"><i class="fa-solid fa-check"></i><span>Evaluación clínica inicial, diagnóstico y plan de tratamiento</span></li>
+                            <li class="m-item"><i class="fa-solid fa-check"></i><span>Plan educacional de salud y prevención de recaídas</span></li>
+                            <li class="m-item"><i class="fa-solid fa-check"></i><span>Referencias, contrareferencias y control de seguimiento</span></li>
+                        </ul>
+                    </div>
+                `
+            },
+
+            interconsultas: {
+                eyebrow: 'Interconsultas',
+                title:   'Coordinación multidisciplinaria',
+                icon:    'fa-user-doctor',
+                main:    '#008E9F',
+                dark:    '#006D7A',
+                soft:    '#E5F4F6',
+                body: `
+                    <div class="m-group">
+                        <div class="m-group-title">Especialidades de apoyo y derivación</div>
+                        <ul class="m-list">
+                            <li class="m-item"><i class="fa-solid fa-check"></i><span>Ginecología y Obstetricia</span></li>
+                            <li class="m-item"><i class="fa-solid fa-check"></i><span>Pediatría</span></li>
+                            <li class="m-item"><i class="fa-solid fa-check"></i><span>Medicina Interna</span></li>
+                            <li class="m-item"><i class="fa-solid fa-check"></i><span>Cirugía y Traumatología</span></li>
+                            <li class="m-item"><i class="fa-solid fa-check"></i><span>Nutrición y Psicología</span></li>
+                        </ul>
+                    </div>
+                    <p class="text-xs text-slate-500 leading-relaxed mt-3">
+                        Cuando el caso lo requiera, se coordina interconsulta o referencia oportuna con el especialista correspondiente.
+                    </p>
+                `
+            },
+
+            procedimientos: {
+                eyebrow: 'Procedimientos Menores',
+                title:   'Atención clínica de apoyo',
+                icon:    'fa-bandage',
+                main:    '#F49020',
+                dark:    '#C56A0E',
+                soft:    '#FEF3E6',
+                body: `
+                    <div class="m-group">
+                        <div class="m-group-title">Procedimientos frecuentes</div>
+                        <ul class="m-list">
+                            <li class="m-item"><i class="fa-solid fa-check"></i><span>Curaciones menores y curaciones complejas</span></li>
+                            <li class="m-item"><i class="fa-solid fa-check"></i><span>Sutura de heridas y retiro de suturas</span></li>
+                            <li class="m-item"><i class="fa-solid fa-check"></i><span>Colocación y retiro de sonda Foley</span></li>
+                            <li class="m-item"><i class="fa-solid fa-check"></i><span>Colocación y retiro de sonda nasogástrica</span></li>
+                            <li class="m-item"><i class="fa-solid fa-check"></i><span>Nebulización y oxigenoterapia de apoyo</span></li>
+                        </ul>
+                    </div>
+                `
+            },
+
+            estudios: {
+                eyebrow: 'Laboratorios / Estudios',
+                title:   'Apoyo diagnóstico',
+                icon:    'fa-flask-vial',
+                main:    '#B22625',
+                dark:    '#8C1D1C',
+                soft:    '#FCEDEB',
+                body: `
+                    <div class="m-group">
+                        <div class="m-group-title">Estudios complementarios</div>
+                        <ul class="m-list">
+                            <li class="m-item"><i class="fa-solid fa-check"></i><span>Laboratorio Clínico</span></li>
+                            <li class="m-item"><i class="fa-solid fa-check"></i><span>Imagenología (Rayos X, Ultrasonido, EKG)</span></li>
+                        </ul>
+                    </div>
+                `
+            }
+        };
+
+        const modal      = document.getElementById('modal');
+        const modalPanel = document.getElementById('modalPanel');
+        const modalIcon  = document.getElementById('modalIcon');
+        const modalEye   = document.getElementById('modalEyebrow');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalBody  = document.getElementById('modalBody');
+
+        function abrirModal(clave) {
+            const d = DATA[clave];
+            if (!d) return;
+
+            modalIcon.innerHTML    = `<i class="fa-solid ${d.icon}"></i>`;
+            modalEye.textContent   = d.eyebrow;
+            modalTitle.textContent = d.title;
+            modalBody.innerHTML    = d.body;
+
+            modalPanel.style.setProperty('--m-main', d.main);
+            modalPanel.style.setProperty('--m-dark', d.dark);
+            modalPanel.style.setProperty('--m-soft', d.soft);
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function cerrarModal() {
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function irAModulo(archivo) {
+            if (window.parent && window.parent !== window && typeof window.parent.cargarModulo === 'function') {
+                window.parent.cargarModulo(archivo);
+                return false;
+            }
+            window.location.href = archivo;
+            return false;
+        }
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) cerrarModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('active')) cerrarModal();
+        });
+    </script>
+</body>
+</html>

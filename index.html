@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--
+    ==========================================================================
+    MODULO: INDEX.HTML (MARCO PRINCIPAL - PORTAL OFICIAL)
+    ==========================================================================
+    GUIA RAPIDA PARA EDITAR SIN SABER PROGRAMACION:
+
+    1. ¿COMO FUNCIONA ESTE ARCHIVO?
+       - Es el "marco unico" de toda la pagina: contiene la barra superior,
+         el menu lateral izquierdo y el pie de pagina.
+       - Incluye un boton "Atrás" en la barra superior para volver a la
+         vista o modulo visitado recientemente.
+       - Al tocar el recuadro del logo en la portada se abre el menu lateral.
+       - Cuando el usuario elige una opcion del menu, esa pagina se abre
+         EN EL CENTRO sin perder el menu.
+
+    2. ¿QUE PUEDES CAMBIAR?
+       - Textos visibles (fuera de los simbolos < y >).
+       - Enlaces dentro de las comillas de href="...".
+       - Nombres de imagenes dentro de las comillas de src="...".
+
+    3. ¿QUE NO DEBES BORRAR?
+       - Los simbolos <  >  "  =  ;  ni los nombres en ingles como class="..."
+    ==========================================================================
+    -->
+    <title>Policlínica Familiar | Portal Oficial</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --tiffany: #34B78F;       /* Verde principal oficial */
+            --menta: #91CEAA;         /* Verde menta oficial */
+            --petroleo: #008E9F;      /* Azul petroleo complementario */
+            --petroleo-dark: #07292E; /* Tono solido para contraste del logo */
+            --naranja: #F49020;       /* Naranja oficial */
+        }
+
+        html, body {
+            min-height: 100%;
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+        }
+
+        /* Fondo principal en Verde Tiffany oficial */
+        .hero {
+            position: relative;
+            width: 100%;
+            overflow-x: hidden;
+            background: var(--tiffany);
+        }
+
+        /* Marco del logo: fondo solido oscuro (sin difuminado) */
+        .hero-logo-box {
+            background: #07292E;
+            border: 2.5px solid rgba(145, 206, 170, 0.55);
+            border-radius: 2rem;
+            padding: 1.75rem 2.25rem;
+            box-shadow: 0 18px 36px -12px rgba(7, 41, 46, 0.45);
+            max-width: 100%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        .hero-logo-box:hover {
+            transform: scale(1.03);
+            border-color: #91CEAA;
+        }
+
+        /* Menu lateral deslizable desde la IZQUIERDA */
+        #menu-backdrop { opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+        #menu-backdrop.open { opacity: 1; pointer-events: auto; }
+        #menu-drawer { transform: translateX(-100%); transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1); }
+        #menu-drawer.open { transform: translateX(0); }
+
+        /* Boton activo en el menu */
+        .menu-item.activo {
+            background-color: #E9F8F2;
+            color: #1F7A5E;
+            font-weight: 700;
+        }
+
+        /* Botones de redes sociales */
+        .social-btn {
+            width: 48px; height: 48px; border-radius: 999px;
+            display: inline-flex; align-items: center; justify-content: center;
+            color: white; font-size: 1.25rem;
+            transition: transform 0.2s ease;
+            box-shadow: 0 6px 14px -4px rgba(0,0,0,0.25);
+            flex-shrink: 0;
+        }
+        .social-btn:hover { transform: translateY(-3px) scale(1.08); }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- ====================================================================== -->
+    <!-- SECCION 1: BARRA SUPERIOR UNICA                                        -->
+    <!-- ====================================================================== -->
+    <header class="bg-white/95 backdrop-blur border-b border-slate-200 px-4 sm:px-6 py-3 flex flex-wrap justify-between items-center gap-3 shadow-sm sticky top-0 z-40">
+        <div class="flex items-center gap-2 shrink-0">
+            <button onclick="abrirMenu()" aria-label="Abrir menú"
+                    class="inline-flex items-center gap-2 bg-[#07292E] hover:bg-[#008E9F] text-white px-4 py-2 rounded-xl text-sm font-bold transition-colors shadow-sm shrink-0">
+                <i class="fa-solid fa-bars"></i>
+                <span>Menú</span>
+            </button>
+
+            <button id="btn-atras" onclick="retrocederVista()" aria-label="Volver a la página anterior"
+                    class="hidden inline-flex items-center gap-1.5 bg-slate-100 hover:bg-[#E9F8F2] text-[#07292E] hover:text-[#1F7A5E] border border-slate-200 px-3 py-2 rounded-xl text-sm font-bold transition-colors shrink-0">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Atrás</span>
+            </button>
+        </div>
+
+        <button onclick="mostrarInicio()" class="flex items-center gap-2.5 max-w-full">
+            <img src="logo.png" alt="Logo" class="h-9 w-auto shrink-0">
+            <span class="font-extrabold text-[#07292E] tracking-tight text-sm sm:text-lg leading-tight text-right">
+                POLICLÍNICA FAMILIAR
+            </span>
+        </button>
+    </header>
+
+    <!-- ====================================================================== -->
+    <!-- SECCION 2: MENU LATERAL UNICO (IZQUIERDA)                              -->
+    <!-- ====================================================================== -->
+    <div id="menu-backdrop" onclick="cerrarMenu()" class="fixed inset-0 bg-[#051F24]/60 backdrop-blur-sm z-50"></div>
+
+    <aside id="menu-drawer" class="fixed top-0 left-0 h-full w-80 max-w-[85vw] bg-white shadow-2xl z-50 flex flex-col">
+        <div class="flex justify-between items-center p-5 border-b border-slate-100 bg-slate-50">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-compass text-[#34B78F] text-lg"></i>
+                <span class="font-extrabold text-[#07292E] text-base">Navegación</span>
+            </div>
+            <button onclick="cerrarMenu()" aria-label="Cerrar menú"
+                    class="w-9 h-9 rounded-full bg-slate-200 hover:bg-red-100 hover:text-red-600 text-slate-600 flex items-center justify-center transition-colors shrink-0">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <nav class="flex-1 overflow-y-auto p-4 flex flex-col gap-2 text-sm font-semibold text-slate-700">
+            <!-- Opcion 1: Inicio -->
+            <button id="btn-menu-inicio" onclick="mostrarInicio()"
+                    class="menu-item activo w-full text-left flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-[#E9F8F2] hover:text-[#1F7A5E] transition-colors">
+                <i class="fa-solid fa-house w-5 text-[#34B78F] shrink-0"></i> <span>Inicio</span>
+            </button>
+
+            <!-- Opcion 2: Nosotros (Mision, Vision y Valores Corporativos) -->
+            <button id="btn-menu-nosotros" onclick="cargarModulo('nosotros.html', 'btn-menu-nosotros')"
+                    class="menu-item w-full text-left flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-[#E9F8F2] hover:text-[#1F7A5E] transition-colors">
+                <i class="fa-solid fa-building-shield w-5 text-[#1F7A5E] shrink-0"></i> <span>Nosotros</span>
+            </button>
+
+            <!-- Opcion 3: Especialidades Medicas -->
+            <button id="btn-menu-especialidades" onclick="cargarModulo('especialidades.html', 'btn-menu-especialidades')"
+                    class="menu-item w-full text-left flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-[#E9F8F2] hover:text-[#1F7A5E] transition-colors">
+                <i class="fa-solid fa-stethoscope w-5 text-[#34B78F] shrink-0"></i> <span>Especialidades Médicas</span>
+            </button>
+
+            <!-- Opcion 4: Servicios -->
+            <button id="btn-menu-servicios" onclick="cargarModulo('servicios.html', 'btn-menu-servicios')"
+                    class="menu-item w-full text-left flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-[#E5F4F6] hover:text-[#008E9F] transition-colors">
+                <i class="fa-solid fa-notes-medical w-5 text-[#008E9F] shrink-0"></i> <span>Servicios</span>
+            </button>
+
+            <!-- Opcion 5: Seguros Medicos -->
+            <button id="btn-menu-seguros" onclick="cargarModulo('seguros.html', 'btn-menu-seguros')"
+                    class="menu-item w-full text-left flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-[#FEF3E6] hover:text-[#F49020] transition-colors">
+                <i class="fa-solid fa-shield-halved w-5 text-[#F49020] shrink-0"></i> <span>Seguros Médicos</span>
+            </button>
+
+            <!-- Opcion 6: Recursos Humanos / Equipo -->
+            <button id="btn-menu-equipo" onclick="cargarModulo('equipo.html', 'btn-menu-equipo')"
+                    class="menu-item w-full text-left flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-[#F4EDFB] hover:text-purple-700 transition-colors">
+                <i class="fa-solid fa-users w-5 text-purple-600 shrink-0"></i> <span>Recursos Humanos / Equipo</span>
+            </button>
+
+            <!-- Opcion 7: Videos Educativos -->
+            <button id="btn-menu-videos" onclick="cargarModulo('videos-educativos.html', 'btn-menu-videos')"
+                    class="menu-item w-full text-left flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-[#E8F6FA] hover:text-[#1B7A90] transition-colors">
+                <i class="fa-solid fa-circle-play w-5 text-[#29A8C4] shrink-0"></i> <span>Videos Educativos</span>
+            </button>
+
+            <!-- Opcion 8: Guia de Cuidados -->
+            <button id="btn-menu-cuidados" onclick="cargarModulo('guia-cuidados.html', 'btn-menu-cuidados')"
+                    class="menu-item w-full text-left flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-[#F1F8E9] hover:text-[#4F7D26] transition-colors">
+                <i class="fa-solid fa-hand-holding-heart w-5 text-[#74B33C] shrink-0"></i> <span>Guía de Cuidados</span>
+            </button>
+
+            <!-- Opcion 9: Guias de Prevencion -->
+            <button id="btn-menu-prevencion" onclick="cargarModulo('guias-prevencion.html', 'btn-menu-prevencion')"
+                    class="menu-item w-full text-left flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-[#FDEDF2] hover:text-[#B72650] transition-colors">
+                <i class="fa-solid fa-heart-circle-check w-5 text-[#E2557F] shrink-0"></i> <span>Guías de Prevención</span>
+            </button>
+
+            <!-- Opcion 10: Formas de Pago -->
+            <button id="btn-menu-pagos" onclick="cargarModulo('formas-de-pago.html', 'btn-menu-pagos')"
+                    class="menu-item w-full text-left flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-[#FEF3E6] hover:text-[#C56A0E] transition-colors">
+                <i class="fa-solid fa-credit-card w-5 text-[#F49020] shrink-0"></i> <span>Formas de Pago</span>
+            </button>
+
+            <hr class="my-2 border-slate-100">
+
+            <!-- Boton Agendar Cita -->
+            <a href="https://wa.me/50254715995?text=Hola,%20deseo%20agendar%20una%20cita%20en%20Policl%C3%ADnica%20Familiar" target="_blank"
+               class="flex items-center justify-center gap-2 bg-[#34B78F] hover:bg-[#008E9F] text-white px-4 py-3 rounded-xl font-bold shadow-sm transition-colors text-center">
+                <i class="fa-solid fa-calendar-check shrink-0"></i> <span>Agendar Cita</span>
+            </a>
+        </nav>
+
+        <div class="p-4 border-t border-slate-100 text-center text-[11px] text-slate-400">
+            "Eficacia médica con calidez humana"
+        </div>
+    </aside>
+
+    <!-- ====================================================================== -->
+    <!-- SECCION 3A: PORTADA DE INICIO                                          -->
+    <!-- ====================================================================== -->
+    <main id="vista-inicio" class="hero flex-grow flex items-center justify-center py-12 sm:py-16 px-4 sm:px-6 text-center">
+        <div class="w-full max-w-4xl mx-auto flex flex-col items-center">
+            <span class="inline-flex items-center gap-2 bg-white/20 border border-white/30 px-4 py-1.5 rounded-full text-white text-xs font-bold tracking-widest uppercase mb-6">
+                <i class="fa-solid fa-hospital-user"></i> Portal Oficial
+            </span>
+
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight tracking-tight w-full">
+                Bienvenido a <br>
+                <span class="text-[#E9F8F2]">Policlínica Familiar</span>
+            </h1>
+
+            <p class="text-white/95 text-sm sm:text-base lg:text-lg mt-4 max-w-2xl leading-relaxed w-full">
+                Accede a nuestras especialidades médicas, conoce nuestros servicios y
+                agenda tu consulta con el equipo que cuida de ti y de tu familia.
+            </p>
+
+            <p class="text-[#E9F8F2] text-sm sm:text-base mt-3 italic font-medium w-full">
+                "Eficacia médica con calidez humana"
+            </p>
+
+            <!-- LOGO CLICKABLE: abre el menu de navegacion -->
+            <button type="button" onclick="abrirMenu()"
+                    title="Abrir menú de navegación" aria-label="Abrir menú de navegación"
+                    class="hero-logo-box my-8 sm:my-10">
+                <img src="logo.png" alt="Logo Policlínica Familiar" class="w-40 sm:w-56 lg:w-64 max-w-full h-auto mx-auto object-contain">
+            </button>
+
+            <!-- BOTONES PRINCIPALES: VER ESPECIALIDADES Y AGENDAR CITA -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 w-full max-w-xl">
+                <button type="button" onclick="cargarModulo('especialidades.html', 'btn-menu-especialidades')"
+                        class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-white hover:bg-[#E9F8F2] text-[#07292E] px-7 sm:px-8 py-4 rounded-2xl text-sm sm:text-base font-extrabold uppercase tracking-wider shadow-xl transition-all hover:-translate-y-1">
+                    <i class="fa-solid fa-stethoscope text-[#1F7A5E] text-lg shrink-0"></i>
+                    <span>Ver Especialidades</span>
+                </button>
+
+                <a href="https://wa.me/50254715995?text=Hola,%20deseo%20agendar%20una%20cita%20m%C3%A9dica" target="_blank"
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-[#07292E] hover:bg-[#008E9F] text-white px-7 sm:px-8 py-4 rounded-2xl text-sm sm:text-base font-extrabold uppercase tracking-wider shadow-xl transition-all hover:-translate-y-1">
+                    <i class="fa-solid fa-calendar-check text-[#91CEAA] text-lg shrink-0"></i>
+                    <span>Agendar Cita</span>
+                </a>
+            </div>
+
+            <!-- REDES SOCIALES -->
+            <div class="mt-10 pt-6 border-t border-white/25 w-full max-w-md">
+                <p class="text-[#E9F8F2] text-xs font-bold uppercase tracking-widest mb-4">Contáctanos y síguenos</p>
+                <div class="flex justify-center flex-wrap gap-3">
+                    <a href="https://wa.me/50254715995" target="_blank" title="WhatsApp" class="social-btn bg-[#25D366]"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="https://www.facebook.com/" target="_blank" title="Facebook" class="social-btn bg-[#1877F2]"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/" target="_blank" title="Instagram" class="social-btn bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888]"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com/" target="_blank" title="TikTok" class="social-btn bg-black"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="https://www.youtube.com/" target="_blank" title="YouTube" class="social-btn bg-[#FF0000]"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ====================================================================== -->
+    <!-- SECCION 3B: VISOR EMBEBIDO                                             -->
+    <!-- ====================================================================== -->
+    <iframe id="visor-modulo" class="hidden flex-grow w-full border-0" style="min-height: calc(100vh - 120px);" title="Módulo cargado"></iframe>
+
+    <!-- ====================================================================== -->
+    <!-- SECCION 4: PIE DE PAGINA UNICO                                         -->
+    <!-- ====================================================================== -->
+    <footer class="bg-[#07292E] text-slate-300 py-5 px-4 text-center mt-auto">
+        <p class="text-xs font-bold uppercase tracking-widest text-white">© 2026 Policlínica Familiar</p>
+        <p class="text-xs text-[#91CEAA] mt-1 break-words">2da. Avenida "A" 10-60, Zona 3, Barrio Indeca, Santa Elena, Flores, Petén</p>
+    </footer>
+
+    <!-- ====================================================================== -->
+    <!-- SECCION 5: CONTROL DEL MENU, HISTORIAL Y VISOR EMBEBIDO (NO MODIFICAR) -->
+    <!-- ====================================================================== -->
+    <script>
+        const historialVistas = [{ tipo: 'inicio', archivo: '', botonId: 'btn-menu-inicio' }];
+
+        function actualizarBotonAtras() {
+            const btnAtras = document.getElementById('btn-atras');
+            if (!btnAtras) return;
+            if (historialVistas.length > 1) {
+                btnAtras.classList.remove('hidden');
+            } else {
+                btnAtras.classList.add('hidden');
+            }
+        }
+
+        function registrarVista(estado) {
+            const actual = historialVistas[historialVistas.length - 1];
+            if (!actual || actual.tipo !== estado.tipo || actual.archivo !== estado.archivo) {
+                historialVistas.push(estado);
+            }
+            actualizarBotonAtras();
+        }
+
+        function aplicarVista(estado) {
+            const visor = document.getElementById('visor-modulo');
+            if (estado.tipo === 'inicio') {
+                document.getElementById('vista-inicio').classList.remove('hidden');
+                visor.classList.add('hidden');
+                visor.src = '';
+                marcarMenuActivo('btn-menu-inicio');
+            } else {
+                document.getElementById('vista-inicio').classList.add('hidden');
+                visor.src = estado.archivo;
+                visor.classList.remove('hidden');
+                marcarMenuActivo(estado.botonId);
+            }
+            cerrarMenu();
+            window.scrollTo(0, 0);
+        }
+
+        function abrirMenu() {
+            document.getElementById('menu-backdrop').classList.add('open');
+            document.getElementById('menu-drawer').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function cerrarMenu() {
+            document.getElementById('menu-backdrop').classList.remove('open');
+            document.getElementById('menu-drawer').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function marcarMenuActivo(idBoton) {
+            document.querySelectorAll('.menu-item').forEach(btn => btn.classList.remove('activo'));
+            if (idBoton) {
+                const el = document.getElementById(idBoton);
+                if (el) el.classList.add('activo');
+            }
+        }
+
+        function mostrarInicio() {
+            const estado = { tipo: 'inicio', archivo: '', botonId: 'btn-menu-inicio' };
+            aplicarVista(estado);
+            registrarVista(estado);
+        }
+
+        function cargarModulo(archivoHtml, idBoton) {
+            if (!idBoton) {
+                if (archivoHtml.includes('nosotros')) idBoton = 'btn-menu-nosotros';
+                else if (archivoHtml.includes('especialidades')) idBoton = 'btn-menu-especialidades';
+                else if (archivoHtml.includes('servicios')) idBoton = 'btn-menu-servicios';
+                else if (archivoHtml.includes('seguros')) idBoton = 'btn-menu-seguros';
+                else if (archivoHtml.includes('equipo')) idBoton = 'btn-menu-equipo';
+                else if (archivoHtml.includes('videos-educativos')) idBoton = 'btn-menu-videos';
+                else if (archivoHtml.includes('guia-cuidados')) idBoton = 'btn-menu-cuidados';
+                else if (archivoHtml.includes('guias-prevencion')) idBoton = 'btn-menu-prevencion';
+                else if (archivoHtml.includes('formas-de-pago')) idBoton = 'btn-menu-pagos';
+            }
+            const estado = { tipo: 'modulo', archivo: archivoHtml, botonId: idBoton || '' };
+            aplicarVista(estado);
+            registrarVista(estado);
+        }
+
+        function retrocederVista() {
+            if (historialVistas.length <= 1) return;
+            historialVistas.pop();
+            const anterior = historialVistas[historialVistas.length - 1];
+            aplicarVista(anterior);
+            actualizarBotonAtras();
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') cerrarMenu();
+        });
+    </script>
+</body>
+</html>

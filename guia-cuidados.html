@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--
+    ==========================================================================
+    MODULO: GUIA-CUIDADOS.HTML (GUIA DE CUIDADOS - VERSION EMBEBIBLE)
+    ==========================================================================
+    GUIA RAPIDA PARA EDITAR SIN SABER PROGRAMACION:
+
+    1. Este archivo vive DENTRO de Index.html (por eso no lleva menu ni footer).
+    2. ¿COMO CONFIGURAR CADA GUIA EN const CUIDADOS_DATA (SECCION 4)?
+       - tipo: "auto" (detecta por extension), "imagen", "pdf", "oficina",
+               "texto", "audio", "video" o "otro".
+       - archivo: nombre del archivo en la carpeta o URL completa.
+       - titulo, tag, resumen, puntos: textos visibles en tarjeta y modal.
+    3. ¿COMO AGREGAR UNA NUEVA GUIA DE CUIDADOS?
+       - Copia un bloque <article class="care-card" ...>...</article> en la
+         SECCION 2 y agrega su entrada correspondiente en const CUIDADOS_DATA.
+    ==========================================================================
+    -->
+    <title>Guía de Cuidados | Policlínica Familiar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --tiffany: #34B78F;
+            --menta: #91CEAA;
+            --petroleo: #008E9F;
+            --petroleo-dark: #07292E;
+            --naranja: #F49020;
+        }
+
+        * { -webkit-tap-highlight-color: transparent; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+            margin: 0;
+        }
+        h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; }
+
+        .hero-box {
+            background: linear-gradient(135deg, #07292E 0%, #008E9F 55%, #34B78F 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-box::before {
+            content: "";
+            position: absolute;
+            top: -85px;
+            right: -85px;
+            width: 270px;
+            height: 270px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(145, 206, 170, 0.22) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .care-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-top: 5px solid var(--c-accent, #34B78F);
+            border-radius: 1.5rem;
+            padding: 1.45rem;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 6px 22px -14px rgba(7, 41, 46, 0.16);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.3s ease,
+                        border-color 0.3s ease;
+        }
+        .care-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--c-accent, #34B78F);
+            box-shadow: 0 22px 38px -18px rgba(7, 41, 46, 0.24);
+        }
+
+        .care-thumb {
+            width: 100%;
+            height: 210px;
+            border-radius: 1rem;
+            overflow: hidden;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .care-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.35s ease;
+        }
+        .care-card:hover .care-thumb img {
+            transform: scale(1.04);
+        }
+
+        .btn-care {
+            margin-top: auto;
+            width: 100%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            padding: 0.72rem 1rem;
+            border-radius: 0.85rem;
+            background-color: var(--c-accent, #34B78F);
+            color: #ffffff;
+            font-size: 0.76rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.25s ease, transform 0.2s ease;
+        }
+        .btn-care:hover {
+            background-color: #07292E;
+            transform: translateY(-2px);
+        }
+
+        /* Modal adaptable con desplazamiento tactil y zoom */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(7, 41, 46, 0.72);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.28s ease;
+        }
+        @media (min-width: 640px) {
+            .modal-backdrop { padding: 1.25rem; }
+        }
+        .modal-backdrop.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-panel {
+            background: #ffffff;
+            border-radius: 1.5rem;
+            width: 100%;
+            max-width: 58rem;
+            max-height: 92vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 35px 80px -20px rgba(7, 41, 46, 0.6);
+            transform: scale(0.96) translateY(12px);
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .modal-backdrop.active .modal-panel {
+            transform: scale(1) translateY(0);
+        }
+        .modal-scroll-area {
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            touch-action: pan-y pinch-zoom;
+        }
+        .doc-image-full {
+            width: 100%;
+            max-width: 46rem;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px -12px rgba(7, 41, 46, 0.22);
+            touch-action: pinch-zoom pan-y;
+        }
+        .doc-frame {
+            width: 100%;
+            height: 68vh;
+            min-height: 360px;
+            border: 1px solid #e2e8f0;
+            border-radius: 1rem;
+            background: #ffffff;
+        }
+        .text-reader {
+            width: 100%;
+            max-height: 62vh;
+            overflow: auto;
+            background: #0f172a;
+            color: #f8fafc;
+            padding: 1rem;
+            border-radius: 1rem;
+            font-size: 0.82rem;
+            line-height: 1.55;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+        .c-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+        .c-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.65rem;
+            background: #f8fafc;
+            border: 1px solid #eef2f6;
+            padding: 0.65rem 0.9rem;
+            border-radius: 0.85rem;
+            font-size: 0.86rem;
+            color: #334155;
+            line-height: 1.5;
+        }
+        .c-item i {
+            color: #34B78F;
+            margin-top: 0.25rem;
+            font-size: 0.75rem;
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-6 lg:p-10">
+
+    <main class="max-w-6xl mx-auto space-y-8">
+
+        <!-- SECCION 1: ENCABEZADO -->
+        <section class="hero-box rounded-3xl p-7 sm:p-10 text-white shadow-lg">
+            <div class="relative z-10 max-w-3xl">
+                <span class="inline-flex items-center gap-2 bg-white/15 border border-white/25 backdrop-blur px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest">
+                    <i class="fa-solid fa-hand-holding-heart text-[#91CEAA]"></i> Seguimiento y Recuperación
+                </span>
+                <h1 class="text-3xl sm:text-4xl font-extrabold mt-4 tracking-tight leading-tight">
+                    Guía de Cuidados
+                </h1>
+                <p class="text-[#E9F8F2] text-sm sm:text-base mt-2 leading-relaxed">
+                    Instrucciones de cuidado en casa, recuperación y seguimiento clínico disponibles en diversos formatos (imágenes, PDF, Word, PowerPoint, audio, video y más).
+                </p>
+            </div>
+        </section>
+
+        <!-- SECCION 2: TARJETAS DE GUIAS DE CUIDADOS -->
+        <section class="space-y-5">
+            <div>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-[#07292E]">Guías y Archivos de Cuidados</h2>
+                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+                    Abre cualquier archivo en un visor adaptable a teléfono, tablet y computadora.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- GUIA 1: CUIDADOS EN IMAGEN -->
+                <article class="care-card" style="--c-accent:#34B78F;">
+                    <div class="care-thumb" onclick="abrirCuidado('cuidado1')">
+                        <img src="https://drive.google.com/thumbnail?id=1zvTIIwFPfanVXeEDVQ78IYdZgZifFl30&sz=w1200"
+                             alt="Señales de Peligro del Recién Nacido"
+                             onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');">
+                        <div class="hidden flex-col items-center justify-center gap-2 p-4 text-[#1F7A5E] text-center">
+                            <i class="fa-solid fa-house-medical text-4xl"></i>
+                            <span class="text-xs font-extrabold uppercase tracking-wider">Señales de Peligro del Recién Nacido</span>
+                            <span class="text-[11px] text-slate-500">Imagen / JPG / PNG / WEBP</span>
+                        </div>
+                    </div>
+
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#1F7A5E] bg-[#E9F8F2] px-3 py-1 rounded-full self-start mb-2">
+                        Imagen
+                    </span>
+                    <h3 class="font-extrabold text-lg text-[#07292E]">Señales de Peligro del Recién Nacido</h3>
+                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">
+                        Indicaciones visuales de cuidado y señales de alarma para la atención oportuna del recién nacido en casa.
+                    </p>
+
+                    <button type="button" onclick="abrirCuidado('cuidado1')" class="btn-care">
+                        <i class="fa-solid fa-up-right-and-down-left-from-center"></i> Abrir Guía
+                    </button>
+                </article>
+
+                <!-- GUIA 2: DOCUMENTO PDF -->
+                <article class="care-card" style="--c-accent:#008E9F;">
+                    <div class="care-thumb" onclick="abrirCuidado('cuidado2')">
+                        <img src="cuidado-pdf.jpg" alt="Instructivo de cuidados en PDF"
+                             onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');">
+                        <div class="flex flex-col items-center justify-center gap-2 p-4 text-[#006D7A] text-center">
+                            <i class="fa-solid fa-file-pdf text-4xl text-[#B22625]"></i>
+                            <span class="text-xs font-extrabold uppercase tracking-wider">Instructivo PDF</span>
+                            <span class="text-[11px] text-slate-500">Archivos .pdf</span>
+                        </div>
+                    </div>
+
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#006D7A] bg-[#E5F4F6] px-3 py-1 rounded-full self-start mb-2">
+                        PDF
+                    </span>
+                    <h3 class="font-extrabold text-lg text-[#07292E]">Instructivo de Cuidados (PDF)</h3>
+                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">
+                        Documento PDF con pautas de recuperación, cuidados post-consulta y recomendaciones de seguimiento.
+                    </p>
+
+                    <button type="button" onclick="abrirCuidado('cuidado2')" class="btn-care">
+                        <i class="fa-solid fa-file-pdf"></i> Abrir PDF
+                    </button>
+                </article>
+
+                <!-- GUIA 3: ARCHIVOS WORD / POWERPOINT / OTROS -->
+                <article class="care-card" style="--c-accent:#F49020;">
+                    <div class="care-thumb" onclick="abrirCuidado('cuidado3')">
+                        <img src="cuidado-archivos.jpg" alt="Documentos de cuidados en varios formatos"
+                             onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');">
+                        <div class="flex flex-col items-center justify-center gap-2 p-4 text-[#C56A0E] text-center">
+                            <div class="flex items-center gap-2.5 text-3xl">
+                                <i class="fa-solid fa-file-word text-[#008E9F]"></i>
+                                <i class="fa-solid fa-file-powerpoint text-[#F49020]"></i>
+                                <i class="fa-solid fa-file-lines text-[#34B78F]"></i>
+                            </div>
+                            <span class="text-xs font-extrabold uppercase tracking-wider">Word / PPT / Texto / Media</span>
+                            <span class="text-[11px] text-slate-500">Multiformato</span>
+                        </div>
+                    </div>
+
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#C56A0E] bg-[#FEF3E6] px-3 py-1 rounded-full self-start mb-2">
+                        Multiformato
+                    </span>
+                    <h3 class="font-extrabold text-lg text-[#07292E]">Documentos y Recursos de Cuidado</h3>
+                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">
+                        Soporte para archivos Word (.doc/.docx), PowerPoint (.ppt/.pptx), texto (.txt/.md), audio, video o descargas.
+                    </p>
+
+                    <button type="button" onclick="abrirCuidado('cuidado3')" class="btn-care">
+                        <i class="fa-solid fa-folder-open"></i> Abrir Archivo
+                    </button>
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- SECCION 3: MODAL UNIVERSAL ADAPTABLE -->
+    <div id="careModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cModalTitle">
+        <div class="modal-panel">
+            <div class="bg-[#07292E] text-white px-5 py-4 flex items-center justify-between gap-3 shrink-0">
+                <div class="min-w-0">
+                    <span id="cModalTag" class="text-[10px] font-bold uppercase tracking-widest text-[#91CEAA] block">Guía de Cuidados</span>
+                    <h2 id="cModalTitle" class="text-base sm:text-xl font-extrabold mt-0.5 truncate">Título</h2>
+                </div>
+                <button type="button" onclick="cerrarCuidado()" aria-label="Cerrar"
+                        class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center transition-colors shrink-0">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="cModalBody" class="modal-scroll-area p-4 sm:p-6 space-y-4 bg-slate-50/70"></div>
+        </div>
+    </div>
+
+    <!-- SECCION 4: CONFIGURACION EDITABLE DE CUIDADOS -->
+    <script>
+        const CUIDADOS_DATA = {
+            cuidado1: {
+                tag: 'Imagen',
+                titulo: 'Señales de Peligro del Recién Nacido',
+                tipo: 'imagen',
+                archivo: 'https://drive.google.com/thumbnail?id=1zvTIIwFPfanVXeEDVQ78IYdZgZifFl30&sz=w1200',
+                resumen: 'Revisa las señales de alarma del recién nacido y las recomendaciones de cuidado. Desliza hacia abajo y haz zoom si lo necesitas en tu teléfono.',
+                puntos: [
+                    'Cumple horarios de controles y vacunas indicados por el pediatra.',
+                    'Acude de inmediato a consulta o emergencia ante cualquier señal de peligro.'
+                ]
+            },
+            cuidado2: {
+                tag: 'PDF',
+                titulo: 'Instructivo de Cuidados (PDF)',
+                tipo: 'auto',
+                archivo: 'guia-cuidados.pdf',
+                resumen: 'Revisa el documento PDF con recomendaciones de cuidado y seguimiento. Si el visor integrado no aparece en tu dispositivo, ábrelo en una nueva pestaña.',
+                puntos: [
+                    'Conserva una copia o ten a la mano las indicaciones para cuidadores.',
+                    'Consulta ante dudas sobre cuidados post-procedimiento o rehabilitación.'
+                ]
+            },
+            cuidado3: {
+                tag: 'Multiformato',
+                titulo: 'Documentos y Recursos de Cuidado',
+                tipo: 'auto',
+                archivo: 'guia-cuidados.docx',
+                resumen: 'Cambia la propiedad "archivo" por cualquier ruta o enlace (.jpg, .png, .webp, .pdf, .doc, .docx, .ppt, .pptx, .xls, .xlsx, .txt, .md, .mp3, .mp4, etc.) y el visor se adaptará automáticamente.',
+                puntos: [
+                    'Reconoce imágenes, PDFs, archivos de oficina, texto plano, audio y video.',
+                    'Siempre ofrece un botón directo para abrir o descargar el archivo.'
+                ]
+            }
+        };
+
+        const cModal = document.getElementById('careModal');
+
+        function detectarTipoArchivo(ruta, tipoForzado) {
+            if (tipoForzado && tipoForzado !== 'auto') return tipoForzado;
+            const limpio = (ruta || '').split('?')[0].split('#')[0].toLowerCase();
+            const ext = limpio.includes('.') ? limpio.split('.').pop() : '';
+
+            if (['jpg', 'jpeg', 'png', 'gif', 'webp', 'svg', 'bmp', 'avif'].includes(ext)) return 'imagen';
+            if (ext === 'pdf') return 'pdf';
+            if (['doc', 'docx', 'ppt', 'pptx', 'xls', 'xlsx', 'csv', 'odt', 'ods', 'odp'].includes(ext)) return 'oficina';
+            if (['txt', 'md', 'json', 'xml', 'log', 'csv'].includes(ext)) return 'texto';
+            if (['mp3', 'wav', 'ogg', 'm4a', 'aac'].includes(ext)) return 'audio';
+            if (['mp4', 'webm', 'ogv', 'mov'].includes(ext)) return 'video';
+            return 'otro';
+        }
+
+        function esUrlPublica(ruta) {
+            return /^https?:\/\//i.test(ruta) && !/^(localhost|127\.0\.0\.1)/i.test(ruta);
+        }
+
+        async function construirVisorHtml(item) {
+            const tipo = detectarTipoArchivo(item.archivo, item.tipo);
+            const listaHtml = (item.puntos && item.puntos.length)
+                ? `<ul class="c-list">${item.puntos.map(p => `<li class="c-item"><i class="fa-solid fa-check"></i><span>${p}</span></li>`).join('')}</ul>`
+                : '';
+
+            const botonArchivo = item.archivo
+                ? `<div class="pt-1">
+                       <a href="${item.archivo}" target="_blank" rel="noopener noreferrer"
+                          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#07292E] hover:bg-[#008E9F] text-white px-5 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider transition-colors">
+                           <i class="fa-solid fa-arrow-up-right-from-square"></i> Abrir / Descargar Archivo
+                       </a>
+                   </div>`
+                : '';
+
+            const resumenHtml = item.resumen
+                ? `<p class="text-sm text-slate-600 leading-relaxed bg-white p-4 rounded-2xl border border-slate-200/80">${item.resumen}</p>`
+                : '';
+
+            let bloqueArchivo = '';
+
+            if (tipo === 'imagen') {
+                bloqueArchivo = `
+                    <div class="bg-white p-2 sm:p-4 rounded-2xl border border-slate-200/80">
+                        <img src="${item.archivo}" alt="${item.titulo}" class="doc-image-full"
+                             onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');">
+                        <div class="hidden flex-col items-center justify-center py-10 px-4 text-center text-slate-500 gap-2">
+                            <i class="fa-solid fa-circle-exclamation text-3xl text-[#F49020]"></i>
+                            <p class="text-sm font-semibold">No se pudo cargar la imagen. Verifica el nombre o enlace del archivo.</p>
+                        </div>
+                    </div>`;
+            } else if (tipo === 'pdf') {
+                bloqueArchivo = `<iframe src="${item.archivo}" class="doc-frame" title="${item.titulo}"></iframe>`;
+            } else if (tipo === 'oficina') {
+                bloqueArchivo = esUrlPublica(item.archivo)
+                    ? `<iframe src="https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(item.archivo)}" class="doc-frame" title="${item.titulo}"></iframe>`
+                    : `<div class="bg-white border border-slate-200 rounded-2xl p-5 text-sm text-slate-600 space-y-1.5">
+                           <p class="font-bold text-[#07292E]"><i class="fa-solid fa-file-lines text-[#008E9F] mr-1.5"></i> Documento de oficina (${item.archivo})</p>
+                           <p class="text-xs sm:text-sm leading-relaxed">Usa el botón de abajo para abrir o descargar el archivo en tu dispositivo, o súbelo a una URL pública para previsualizarlo en el visor web.</p>
+                       </div>`;
+            } else if (tipo === 'texto') {
+                let contenidoTexto = item.texto || '';
+                if (!contenidoTexto && item.archivo) {
+                    try {
+                        const resp = await fetch(item.archivo);
+                        if (resp.ok) contenidoTexto = await resp.text();
+                    } catch (_) {}
+                }
+                bloqueArchivo = contenidoTexto
+                    ? `<div class="text-reader">${contenidoTexto.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</div>`
+                    : `<div class="bg-white border border-slate-200 rounded-2xl p-5 text-xs sm:text-sm text-slate-600">
+                           Abre o descarga <strong>${item.archivo}</strong> directamente desde el botón inferior.
+                       </div>`;
+            } else if (tipo === 'audio') {
+                bloqueArchivo = `
+                    <div class="bg-white border border-slate-200 rounded-2xl p-5">
+                        <audio controls class="w-full" src="${item.archivo}">Tu navegador no soporta audio integrado.</audio>
+                    </div>`;
+            } else if (tipo === 'video') {
+                bloqueArchivo = `
+                    <div class="bg-white border border-slate-200 rounded-2xl p-3">
+                        <video controls playsinline class="w-full max-h-[65vh] rounded-xl bg-black" src="${item.archivo}">Tu navegador no soporta video integrado.</video>
+                    </div>`;
+            } else {
+                bloqueArchivo = `
+                    <div class="bg-white border border-slate-200 rounded-2xl p-5 text-xs sm:text-sm text-slate-600">
+                        <p class="font-bold text-[#07292E] mb-1"><i class="fa-solid fa-file text-[#34B78F] mr-1.5"></i> Archivo adjunto: ${item.archivo || 'Sin archivo'}</p>
+                        <p>Puedes abrirlo o descargarlo en una nueva pestaña mediante el botón de abajo.</p>
+                    </div>`;
+            }
+
+            return `${resumenHtml}${bloqueArchivo}${listaHtml}${botonArchivo}`;
+        }
+
+        async function abrirCuidado(clave) {
+            const item = CUIDADOS_DATA[clave];
+            if (!item) return;
+
+            document.getElementById('cModalTag').textContent = item.tag || 'Guía de Cuidados';
+            document.getElementById('cModalTitle').textContent = item.titulo || 'Guía';
+            document.getElementById('cModalBody').innerHTML = `<div class="py-8 text-center text-sm text-slate-500"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Cargando contenido...</div>`;
+
+            cModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+
+            document.getElementById('cModalBody').innerHTML = await construirVisorHtml(item);
+        }
+
+        function cerrarCuidado() {
+            cModal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        cModal.addEventListener('click', (e) => {
+            if (e.target === cModal) cerrarCuidado();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && cModal.classList.contains('active')) cerrarCuidado();
+        });
+    </script>
+</body>
+</html>
