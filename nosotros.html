@@ -5,19 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!--
     ==========================================================================
-    MODULO: NOSOTROS.HTML (CARTA DE PRESENTACION CORPORATIVA - EMBEBIBLE)
+    MODULO: NOSOTROS.HTML (CARTA DE PRESENTACION + RECORRIDO DE INSTALACIONES)
     ==========================================================================
     GUIA RAPIDA PARA EDITAR SIN SABER PROGRAMACION:
 
     1. Este archivo vive DENTRO de Index.html (por eso no lleva menu ni footer).
-    2. Reune la identidad institucional de Policlínica Familiar con los
-       colores oficiales de su guía de imagen corporativa:
-       - Verde Tiffany: #34B78F
-       - Verde Menta:   #91CEAA
-       - Azul Petroleo: #008E9F / #07292E
-       - Naranja / Amarillo / Rojo: #F49020 / #FAB543 / #B22625
-    3. Puedes editar cualquier texto directamente dentro de las etiquetas
-       <p>, <h3>, <li> o <span> sin borrar los simbolos HTML.
+    2. ¿COMO AGREGAR O CAMBIAR LAS FOTOS DE CADA ESPACIO?
+       - Ve a la SECCION INSTALACIONES_DATA (al final del archivo).
+       - Cambia foto: "nombre-de-foto.jpg" por el archivo que subas a GitHub.
+       - Si aun no subes una foto, se muestra automaticamente un icono de
+         respaldo sin romper el diseño.
+    3. ¿COMO ADAPTAR CADA FOTO SIN CORTES?
+       - El visor usa recuadros flexibles con object-fit: contain y zoom/scroll
+         tactil para fotos verticales, horizontales o cuadradas.
     ==========================================================================
     -->
     <title>Nosotros | Policlínica Familiar</title>
@@ -45,7 +45,6 @@
         }
         h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; }
 
-        /* Carta de presentacion principal */
         .letter-hero {
             background: linear-gradient(135deg, #07292E 0%, #008E9F 52%, #34B78F 100%);
             position: relative;
@@ -100,6 +99,112 @@
             justify-content: center;
             flex-shrink: 0;
         }
+
+        /* Modal de recorrido de instalaciones */
+        .tour-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(7, 41, 46, 0.78);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.28s ease;
+        }
+        @media (min-width: 640px) {
+            .tour-backdrop { padding: 1.25rem; }
+        }
+        .tour-backdrop.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .tour-panel {
+            background: #ffffff;
+            border-radius: 1.5rem;
+            width: 100%;
+            max-width: 62rem;
+            max-height: 94vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 35px 80px -20px rgba(7, 41, 46, 0.65);
+            transform: scale(0.96) translateY(12px);
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .tour-backdrop.active .tour-panel {
+            transform: scale(1) translateY(0);
+        }
+
+        .tour-scroll {
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            touch-action: pan-y pinch-zoom;
+        }
+
+        .stage-frame {
+            width: 100%;
+            min-height: 250px;
+            max-height: 62vh;
+            background: #0f172a;
+            border-radius: 1.15rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            padding: 0.5rem;
+        }
+        .stage-frame img {
+            max-width: 100%;
+            max-height: 58vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 0.75rem;
+            touch-action: pinch-zoom pan-y;
+        }
+
+        .filter-pill {
+            padding: 0.42rem 0.85rem;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #334155;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+        .filter-pill.active {
+            background: #07292E;
+            color: #ffffff;
+            border-color: #07292E;
+        }
+
+        .thumb-chip {
+            padding: 0.38rem 0.7rem;
+            border-radius: 0.7rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            border: 1px solid #e2e8f0;
+            background: #f8fafc;
+            color: #475569;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+        }
+        .thumb-chip.active {
+            background: #E9F8F2;
+            color: #1F7A5E;
+            border-color: #34B78F;
+            font-weight: 800;
+        }
     </style>
 </head>
 <body class="p-4 sm:p-6 lg:p-10">
@@ -119,6 +224,14 @@
                     <p class="text-[#E9F8F2] text-sm sm:text-base mt-2 leading-relaxed">
                         Salud integral con enfoque preventivo, humano y multidisciplinario para las personas y las familias.
                     </p>
+
+                    <div class="mt-5">
+                        <button type="button" onclick="abrirInstalaciones()"
+                                class="inline-flex items-center gap-2.5 bg-white hover:bg-[#E9F8F2] text-[#07292E] px-5 py-3 rounded-2xl text-xs sm:text-sm font-extrabold uppercase tracking-wider shadow-lg transition-all hover:-translate-y-0.5">
+                            <i class="fa-solid fa-building text-[#1F7A5E]"></i>
+                            <span>Conoce nuestras instalaciones</span>
+                        </button>
+                    </div>
                 </div>
 
                 <div class="bg-[#07292E]/85 border border-[#91CEAA]/40 rounded-2xl p-4 sm:p-5 max-w-sm shrink-0">
@@ -149,9 +262,7 @@
             </div>
 
             <div class="space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed">
-                <p>
-                    Estimado paciente y familia:
-                </p>
+                <p>Estimado paciente y familia:</p>
                 <p>
                     En <strong>Policlínica Familiar</strong> nos presentamos como un equipo de profesionales dedicados a cuidar la salud integral a nivel personal y familiar, colocando la <strong>prevención primaria</strong> como base fundamental para el bienestar biopsicosocial de cada persona y ofreciendo alternativas de medicina justa, con excelencia, calidad y calidez humana.
                 </p>
@@ -334,6 +445,357 @@
         </section>
 
     </main>
+
+    <!-- ================================================================== -->
+    <!-- VENTANA MODAL: CARRUSEL DE INSTALACIONES                           -->
+    <!-- ================================================================== -->
+    <div id="tourModal" class="tour-backdrop" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+        <div class="tour-panel">
+            <!-- Cabecera del modal -->
+            <div class="bg-[#07292E] text-white px-5 py-4 flex items-center justify-between gap-3 shrink-0">
+                <div class="min-w-0">
+                    <span id="tourArea" class="text-[10px] font-bold uppercase tracking-widest text-[#91CEAA] block">Primer Nivel</span>
+                    <h2 id="tourTitle" class="text-base sm:text-xl font-extrabold mt-0.5 truncate">Lobby y Recepción</h2>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <span id="tourCounter" class="text-xs font-bold bg-white/15 px-3 py-1 rounded-full">1 / 1</span>
+                    <button type="button" onclick="cerrarInstalaciones()" aria-label="Cerrar recorrido"
+                            class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center transition-colors">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filtros por zona -->
+            <div class="px-4 sm:px-6 py-3 bg-slate-100 border-b border-slate-200 flex items-center gap-2 overflow-x-auto shrink-0">
+                <button type="button" data-filter="todos" onclick="filtrarZona('todos')" class="filter-pill active">Todos</button>
+                <button type="button" data-filter="nivel1" onclick="filtrarZona('nivel1')" class="filter-pill">Primer Nivel</button>
+                <button type="button" data-filter="nivel2" onclick="filtrarZona('nivel2')" class="filter-pill">Segundo Nivel</button>
+                <button type="button" data-filter="quirofanos" onclick="filtrarZona('quirofanos')" class="filter-pill">Quirófanos y Esterilización</button>
+                <button type="button" data-filter="exterior" onclick="filtrarZona('exterior')" class="filter-pill">Exterior</button>
+            </div>
+
+            <!-- Cuerpo desplazable -->
+            <div class="tour-scroll p-4 sm:p-6 space-y-4">
+                <!-- Recuadro de imagen adaptativo -->
+                <div class="stage-frame">
+                    <img id="tourImg" src="" alt=""
+                         onerror="this.style.display='none'; document.getElementById('tourFallback').classList.remove('hidden'); document.getElementById('tourFallback').classList.add('flex');">
+                    <div id="tourFallback" class="hidden flex-col items-center justify-center text-center text-slate-200 p-6 gap-2">
+                        <i id="tourIcon" class="fa-solid fa-building text-4xl text-[#91CEAA]"></i>
+                        <p id="tourFallbackTitle" class="font-bold text-sm sm:text-base">Espacio en preparación</p>
+                        <p id="tourFallbackFile" class="text-xs text-slate-400 break-all"></p>
+                    </div>
+                </div>
+
+                <!-- Controles del carrusel -->
+                <div class="flex items-center justify-between gap-3">
+                    <button type="button" onclick="moverCarrusel(-1)"
+                            class="inline-flex items-center gap-2 bg-[#07292E] hover:bg-[#008E9F] text-white px-4 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider transition-colors">
+                        <i class="fa-solid fa-chevron-left"></i> Anterior
+                    </button>
+                    <button type="button" onclick="moverCarrusel(1)"
+                            class="inline-flex items-center gap-2 bg-[#34B78F] hover:bg-[#008E9F] text-white px-4 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider transition-colors">
+                        Siguiente <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+
+                <!-- Descripcion breve debajo de cada imagen -->
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-2">
+                    <p id="tourDesc" class="text-sm sm:text-base text-slate-700 leading-relaxed"></p>
+                    <div id="tourExtra" class="text-xs text-[#006D7A] font-medium"></div>
+                </div>
+
+                <!-- Selector rapido de espacios -->
+                <div id="tourThumbs" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- DATOS EDITABLES DE INSTALACIONES                                   -->
+    <!-- ================================================================== -->
+    <script>
+        const INSTALACIONES_DATA = [
+            // PRIMER NIVEL
+            {
+                zona: 'nivel1',
+                area: 'Primer Nivel · Bienvenida',
+                titulo: 'Lobby y Recepción Principal',
+                foto: 'inst-lobby-recepcion.jpg',
+                icono: 'fa-concierge-bell',
+                descripcion: 'Esta es nuestra Recepción principal: un espacio diseñado para recibirte con calidez, orientar tu consulta y agilizar tu ingreso.',
+                extra: 'Punto inicial de orientación, registro y apoyo al paciente.'
+            },
+            {
+                zona: 'nivel1',
+                area: 'Primer Nivel · Atención Integrada',
+                titulo: 'Enfermería, Farmacia y Caja',
+                foto: 'inst-enfermeria-farmacia-caja.jpg',
+                icono: 'fa-notes-medical',
+                descripcion: 'Esta es nuestra área integrada de Enfermería, Farmacia y Caja, ubicada en un mismo punto para que realices tus pagos, controles y retiro de medicamentos sin traslados innecesarios.',
+                extra: 'Coordinación continua entre triaje, dispensación y facturación.'
+            },
+            {
+                zona: 'nivel1',
+                area: 'Primer Nivel · Consulta Externa',
+                titulo: 'Ingreso a Consulta Externa (5 Clínicas)',
+                foto: 'inst-consulta-externa.jpg',
+                icono: 'fa-stethoscope',
+                descripcion: 'Contamos con 5 clínicas de consulta externa acondicionadas para la atención ambulatoria ordenada y confidencial.',
+                extra: 'Edita aquí los nombres y especialidades de tus 5 clínicas (ej. Clínica 1: Medicina General; Clínica 2: Pediatría; Clínica 3: Ginecología; Clínica 4: Medicina Interna; Clínica 5: Especialidades/Procedimientos).'
+            },
+            {
+                zona: 'nivel1',
+                area: 'Primer Nivel · Soporte Operativo',
+                titulo: 'Servicio de Apoyo Técnico',
+                foto: 'inst-apoyo-tecnico.jpg',
+                icono: 'fa-screwdriver-wrench',
+                descripcion: 'Área dedicada al mantenimiento preventivo, calibración y soporte de equipos biomédicos e infraestructura.',
+                extra: 'Garantiza el funcionamiento continuo de las áreas clínicas.'
+            },
+            {
+                zona: 'nivel1',
+                area: 'Primer Nivel · Limpieza y Bioseguridad',
+                titulo: 'Servicio de Intendencia',
+                foto: 'inst-intendencia.jpg',
+                icono: 'fa-broom',
+                descripcion: 'Equipo de intendencia encargado de la higiene, desinfección y orden permanente bajo estándares hospitalarios.',
+                extra: 'Entornos limpios y seguros para pacientes y acompañantes.'
+            },
+            {
+                zona: 'nivel1',
+                area: 'Primer Nivel · Continuidad Energética',
+                titulo: 'Cuarto Eléctrico y Respaldo Ininterrumpido',
+                foto: 'inst-cuarto-electrico.jpg',
+                icono: 'fa-bolt',
+                descripcion: 'La energía eléctrica nunca detendrá tu atención: contamos con un sistema solar fotovoltaico, banco de baterías y planta eléctrica de respaldo con combustible para garantizar continuidad operativa.',
+                extra: 'Respaldo en tres capas para consultas, quirófanos y conservación crítica.'
+            },
+            {
+                zona: 'nivel1',
+                area: 'Primer Nivel · Accesibilidad',
+                titulo: 'Rampa de Accesibilidad Universal',
+                foto: 'inst-rampa-accesibilidad.jpg',
+                icono: 'fa-wheelchair',
+                descripcion: 'Rampa con pendiente segura y pasamanos para facilitar el ingreso de adultos mayores, personas con movilidad reducida y coches pediátricos.',
+                extra: 'Circulación inclusiva desde el acceso principal.'
+            },
+            {
+                zona: 'nivel1',
+                area: 'Primer Nivel · Servicios Sanitarios',
+                titulo: 'Sanitario Accesible y Cambiador de Pañales',
+                foto: 'inst-sanitario-accesible.jpg',
+                icono: 'fa-restroom',
+                descripcion: 'Servicio sanitario adaptado para sillas de ruedas y equipado con cambiador de pañales para mayor comodidad de las familias.',
+                extra: 'Privacidad, amplitud y accesibilidad.'
+            },
+            {
+                zona: 'nivel1',
+                area: 'Primer Nivel · Confort',
+                titulo: 'Salas de Espera',
+                foto: 'inst-salas-espera-1.jpg',
+                icono: 'fa-chair',
+                descripcion: 'Salas de espera ventiladas y confortables pensadas para brindar tranquilidad antes de cada consulta o trámite.',
+                extra: 'Distribución clara para evitar aglomeraciones.'
+            },
+            {
+                zona: 'nivel1',
+                area: 'Primer Nivel · Área Familiar',
+                titulo: 'Área de Juegos para Niños',
+                foto: 'inst-juegos-ninos.jpg',
+                icono: 'fa-shapes',
+                descripcion: 'Espacio lúdico y seguro que ayuda a reducir la ansiedad infantil mientras esperan su turno pediátrico o familiar.',
+                extra: 'Supervisión visual cercana desde la sala de espera.'
+            },
+            {
+                zona: 'nivel1',
+                area: 'Primer Nivel · Contemplación',
+                titulo: 'Sala de Oración',
+                foto: 'inst-sala-oracion.jpg',
+                icono: 'fa-hands-praying',
+                descripcion: 'Un espacio sereno y respetuoso disponible para pacientes y familiares que deseen un momento de recogimiento o paz.',
+                extra: 'Abierta con respeto a las creencias de cada persona.'
+            },
+            {
+                zona: 'nivel1',
+                area: 'Primer Nivel · Abastecimiento',
+                titulo: 'Suministro de Agua y Cisterna Interna',
+                foto: 'inst-cisterna.jpg',
+                icono: 'fa-faucet-drip',
+                descripcion: 'Cisterna interna de reserva que asegura el abastecimiento constante de agua para higiene, sanitarios y procesos asistenciales.',
+                extra: 'Control periódico de almacenamiento y calidad.'
+            },
+
+            // SEGUNDO NIVEL
+            {
+                zona: 'nivel2',
+                area: 'Segundo Nivel · Recepción y Espera',
+                titulo: 'Sala de Espera y Recepción del Segundo Nivel',
+                foto: 'inst-recepcion-n2.jpg',
+                icono: 'fa-hotel',
+                descripcion: 'Área de acogida y espera para visitantes y familiares de pacientes hospitalizados en el segundo nivel.',
+                extra: 'Control de acceso ordenado y acompañamiento.'
+            },
+            {
+                zona: 'nivel2',
+                area: 'Segundo Nivel · Cuidado Clínico',
+                titulo: 'Estación de Enfermería',
+                foto: 'inst-estacion-enfermeria.jpg',
+                icono: 'fa-user-nurse',
+                descripcion: 'Centro de monitoreo y coordinación del personal de enfermería para responder con rapidez a las necesidades de cada habitación.',
+                extra: 'Observación continua las 24 horas.'
+            },
+            {
+                zona: 'nivel2',
+                area: 'Segundo Nivel · Hospitalización',
+                titulo: 'Habitaciones 1 a 5 (Incluye Habitación 202 VIP)',
+                foto: 'inst-habitaciones-n2.jpg',
+                icono: 'fa-bed-pulse',
+                descripcion: 'Cinco habitaciones diseñadas para una recuperación cómoda. La habitación 202 VIP está equipada para atender pacientes que requieran cuidados críticos.',
+                extra: 'Cada habitación cuenta con su propio baño sanitario privado.'
+            },
+            {
+                zona: 'nivel2',
+                area: 'Segundo Nivel · Servicios Sanitarios',
+                titulo: 'Baños Sanitarios Generales y Privados',
+                foto: 'inst-banos-n2.jpg',
+                icono: 'fa-bath',
+                descripcion: 'Además del baño sanitario privado en cada habitación, el nivel dispone de servicios sanitarios generales para visitas.',
+                extra: 'Mantenimiento y limpieza continua.'
+            },
+            {
+                zona: 'nivel2',
+                area: 'Segundo Nivel · Alimentación',
+                titulo: 'Área de Cocina',
+                foto: 'inst-cocina-n2.jpg',
+                icono: 'fa-utensils',
+                descripcion: 'Cocina institucional destinada a la preparación higiénica de alimentos y dietas según indicación clínica.',
+                extra: 'Apoyo nutricional durante la estancia.'
+            },
+
+            // QUIROFANOS Y ESTERILIZACION
+            {
+                zona: 'quirofanos',
+                area: 'Área Quirúrgica · Quirófano 1',
+                titulo: 'Quirófano 1 (Procedimientos Mayores)',
+                foto: 'inst-quirofano-1.jpg',
+                icono: 'fa-syringe',
+                descripcion: 'Sala de operaciones principal, de mayor amplitud, pensada para procedimientos quirúrgicos mayores con equipamiento integral.',
+                extra: 'Espacio amplio para equipo multidisciplinario.'
+            },
+            {
+                zona: 'quirofanos',
+                area: 'Área Quirúrgica · Quirófano 2',
+                titulo: 'Quirófano 2 (Procedimientos y Parto Natural)',
+                foto: 'inst-quirofano-2.jpg',
+                icono: 'fa-baby',
+                descripcion: 'Segunda sala de operaciones de gran tamaño y con el mismo equipamiento base que el Quirófano 1, enfocada en procedimientos de menor complejidad y atención de parto natural.',
+                extra: 'La diferencia principal frente al Quirófano 1 es su distribución de espacio y enfoque obstétrico.'
+            },
+            {
+                zona: 'quirofanos',
+                area: 'Bioseguridad · Central de Equipos',
+                titulo: 'Central de Equipos y Esterilización (CEYE)',
+                foto: 'inst-esterilizacion.jpg',
+                icono: 'fa-pump-medical',
+                descripcion: 'Unidad especializada en la limpieza, empaque y esterilización rigurosa de todo el instrumental y material utilizado en la atención del paciente.',
+                extra: 'Trazabilidad y control de infecciones.'
+            },
+
+            // EXTERIOR
+            {
+                zona: 'exterior',
+                area: 'Exterior del Edificio · Acceso Vehicular',
+                titulo: 'Parqueo Privado',
+                foto: 'inst-parqueo.jpg',
+                icono: 'fa-square-parking',
+                descripcion: 'Estacionamiento privado ubicado en el exterior del edificio para brindar comodidad y seguridad al llegar a tu cita o emergencia.',
+                extra: 'Acceso ágil hacia la entrada principal.'
+            }
+        ];
+
+        let zonaActiva = 'todos';
+        let listaFiltrada = [...INSTALACIONES_DATA];
+        let indiceActual = 0;
+
+        const tourModal = document.getElementById('tourModal');
+        const tourImg = document.getElementById('tourImg');
+        const tourFallback = document.getElementById('tourFallback');
+
+        function renderCarrusel() {
+            if (!listaFiltrada.length) return;
+            const item = listaFiltrada[indiceActual];
+
+            document.getElementById('tourArea').textContent = item.area;
+            document.getElementById('tourTitle').textContent = item.titulo;
+            document.getElementById('tourCounter').textContent = `${indiceActual + 1} / ${listaFiltrada.length}`;
+            document.getElementById('tourDesc').textContent = item.descripcion;
+            document.getElementById('tourExtra').textContent = item.extra || '';
+
+            document.getElementById('tourIcon').className = `fa-solid ${item.icono || 'fa-building'} text-4xl text-[#91CEAA]`;
+            document.getElementById('tourFallbackTitle').textContent = item.titulo;
+            document.getElementById('tourFallbackFile').textContent = `Archivo esperado: ${item.foto}`;
+
+            tourFallback.classList.add('hidden');
+            tourFallback.classList.remove('flex');
+            tourImg.style.display = 'block';
+            tourImg.src = item.foto;
+            tourImg.alt = item.titulo;
+
+            const thumbs = document.getElementById('tourThumbs');
+            thumbs.innerHTML = listaFiltrada.map((espacio, idx) => `
+                <button type="button" onclick="irAIndice(${idx})"
+                        class="thumb-chip ${idx === indiceActual ? 'active' : ''}">
+                    ${idx + 1}. ${espacio.titulo}
+                </button>
+            `).join('');
+        }
+
+        function filtrarZona(zona) {
+            zonaActiva = zona;
+            document.querySelectorAll('.filter-pill').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.filter === zona);
+            });
+            listaFiltrada = zona === 'todos'
+                ? [...INSTALACIONES_DATA]
+                : INSTALACIONES_DATA.filter(item => item.zona === zona);
+            indiceActual = 0;
+            renderCarrusel();
+        }
+
+        function moverCarrusel(delta) {
+            if (!listaFiltrada.length) return;
+            indiceActual = (indiceActual + delta + listaFiltrada.length) % listaFiltrada.length;
+            renderCarrusel();
+        }
+
+        function irAIndice(idx) {
+            indiceActual = idx;
+            renderCarrusel();
+        }
+
+        function abrirInstalaciones() {
+            filtrarZona('todos');
+            tourModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function cerrarInstalaciones() {
+            tourModal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        tourModal.addEventListener('click', (e) => {
+            if (e.target === tourModal) cerrarInstalaciones();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (!tourModal.classList.contains('active')) return;
+            if (e.key === 'Escape') cerrarInstalaciones();
+            if (e.key === 'ArrowRight') moverCarrusel(1);
+            if (e.key === 'ArrowLeft') moverCarrusel(-1);
+        });
+    </script>
 
 </body>
 </html>
