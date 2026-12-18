@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--
+    ==========================================================================
+    MODULO: SERVICIOS.HTML (DISEÑO UNIFICADO CON SEGUROS.HTML - EMBEBIBLE)
+    ==========================================================================
+    GUIA RAPIDA PARA EDITAR SIN SABER PROGRAMACION:
+
+    1. Este archivo vive DENTRO de index.html (por eso no lleva menu ni footer).
+    2. ¿DONDE CAMBIAR LOS TEXTOS DE LAS 4 TARJETAS PRINCIPALES?
+       - Busca la "SECCION 2: LAS 4 TARJETAS PRINCIPALES" mas abajo.
+    3. ¿DONDE CAMBIAR HORARIOS, OBJETIVOS O LO QUE INCLUYE CADA MODAL?
+       - Busca la "SECCION 4: INFORMACION EDITABLE DE CADA MODAL (const DATA = ...)".
+       - Solo edita el texto que esta fuera de los simbolos < y >.
+    4. ¿COMO ENLAZA A "ESPECIALIDADES" Y "SEGUROS"?
+       - Los botones internos usan irAModulo('archivo.html') para abrirlos
+         dentro del visor de index.html o de forma directa si abres este
+         archivo por separado.
+    ==========================================================================
+    -->
+    <title>Servicios | Policlínica Familiar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+        /* COLORES OFICIALES DE POLICLINICA FAMILIAR */
+        :root {
+            --tiffany: #34B78F;
+            --tiffany-dark: #1F7A5E;
+            --petroleo: #008E9F;
+            --petroleo-deep: #07292E;
+            --naranja: #F49020;
+            --rojo: #B22625;
+        }
+
+        * { -webkit-tap-highlight-color: transparent; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+            margin: 0;
+        }
+        h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; }
+
+        /* ============ ENCABEZADO (HERO) ============ */
+        .hero-box {
+            background: linear-gradient(135deg, #07292E 0%, #006D7A 58%, #34B78F 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-box::before {
+            content: "";
+            position: absolute;
+            top: -80px; right: -80px;
+            width: 260px; height: 260px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.16) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        /* ============ TARJETAS (MISMO DISEÑO Y ANIMACION QUE SEGUROS) ============ */
+        .service-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.3s ease,
+                        border-color 0.3s ease;
+            box-shadow: 0 4px 18px -12px rgba(7, 41, 46, 0.12);
+        }
+        .service-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--c-accent, #34B78F);
+            box-shadow: 0 22px 38px -18px rgba(7, 41, 46, 0.22);
+        }
+
+        .icon-stage {
+            width: 100%;
+            height: 112px;
+            border-radius: 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 0.9rem;
+            margin-bottom: 1.1rem;
+            gap: 0.35rem;
+            transition: transform 0.3s ease;
+        }
+        .service-card:hover .icon-stage {
+            transform: scale(1.02);
+        }
+
+        .btn-card {
+            margin-top: auto;
+            width: 100%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.72rem 1rem;
+            border-radius: 0.85rem;
+            background-color: var(--c-accent, #34B78F);
+            color: #ffffff;
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.25s ease, transform 0.2s ease;
+        }
+        .btn-card:hover {
+            background-color: #07292E;
+            transform: translateY(-2px);
+        }
+
+        /* ============ MODAL EJECUTIVO ============ */
+        .modal-backdrop {
+            position: fixed; inset: 0;
+            background: rgba(7, 41, 46, 0.65);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+            display: flex; align-items: center; justify-content: center;
+            padding: 1rem;
+            opacity: 0; pointer-events: none;
+            transition: opacity 0.28s ease;
+        }
+        .modal-backdrop.active { opacity: 1; pointer-events: auto; }
+
+        .modal-panel {
+            background: #ffffff;
+            border-radius: 1.75rem;
+            width: 100%; max-width: 48rem;
+            max-height: 90vh;
+            display: flex; flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 35px 80px -20px rgba(7, 41, 46, 0.55);
+            transform: scale(0.94) translateY(16px);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .modal-backdrop.active .modal-panel { transform: scale(1) translateY(0); }
+
+        .m-header {
+            background: linear-gradient(135deg, var(--m-dark) 0%, var(--m-main) 100%);
+            color: #ffffff;
+            padding: 1.5rem 1.75rem;
+            display: flex; align-items: center; gap: 1rem;
+        }
+        .m-body {
+            padding: 1.75rem;
+            overflow-y: auto;
+        }
+        .m-section-label {
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--m-dark);
+            display: flex; align-items: center; gap: 0.5rem;
+            margin-bottom: 0.65rem;
+        }
+        .m-section-label::before {
+            content: "";
+            width: 4px; height: 14px;
+            border-radius: 99px;
+            background: var(--m-main);
+        }
+        .m-card-info {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 1rem;
+            padding: 1rem 1.15rem;
+            font-size: 0.875rem;
+            color: #334155;
+            line-height: 1.65;
+        }
+        .m-list-item {
+            display: flex; align-items: flex-start; gap: 0.6rem;
+            background: #f8fafc;
+            border: 1px solid #eef2f6;
+            padding: 0.65rem 0.85rem;
+            border-radius: 0.85rem;
+            font-size: 0.85rem;
+            color: #334155;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+        .m-list-item:hover {
+            background: var(--m-soft);
+            transform: translateX(3px);
+        }
+        .m-list-item i {
+            color: var(--m-main);
+            margin-top: 0.22rem;
+            font-size: 0.75rem;
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-6 lg:p-10">
+
+    <main class="max-w-6xl mx-auto space-y-8">
+
+        <!-- ================================================================== -->
+        <!-- SECCION 1: ENCABEZADO DE SERVICIOS                                 -->
+        <!-- Que puedes cambiar: El titulo y la descripcion de bienvenida.      -->
+        <!-- ================================================================== -->
+        <section class="hero-box rounded-3xl p-7 sm:p-10 shadow-lg text-white">
+            <div class="relative z-10 max-w-3xl">
+                <span class="inline-flex items-center gap-2 bg-white/15 border border-white/25 backdrop-blur px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest">
+                    <i class="fa-solid fa-layer-group"></i> Cartera Institucional
+                </span>
+                <h1 class="text-3xl sm:text-4xl font-extrabold mt-4 tracking-tight leading-tight">
+                    Nuestros Servicios Médicos
+                </h1>
+                <p class="text-emerald-50/90 text-sm sm:text-base mt-2 leading-relaxed">
+                    Selecciona cualquier área para conocer su objetivo, horarios de atención, tipos de procedimientos y requisitos disponibles.
+                </p>
+            </div>
+        </section>
+
+        <!-- ================================================================== -->
+        <!-- SECCION 2: LAS 4 TARJETAS PRINCIPALES (DISEÑO UNIFICADO)           -->
+        <!-- Que puedes cambiar: Titulo, etiqueta superior y descripcion breve. -->
+        <!-- ================================================================== -->
+        <section>
+            <div class="mb-5">
+                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800">Áreas de Atención</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+                <!-- ========== TARJETA 1: CONSULTA EXTERNA ========== -->
+                <article class="service-card" style="--c-accent:#34B78F;">
+                    <div class="icon-stage bg-emerald-50/70 border border-emerald-100">
+                        <i class="fa-solid fa-stethoscope text-3xl text-[#1F7A5E]"></i>
+                        <span class="font-extrabold text-sm text-[#1F7A5E]">Consulta Externa</span>
+                    </div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#1F7A5E] bg-emerald-50 px-3 py-1 rounded-full mb-2">
+                        9 Especialidades
+                    </span>
+                    <h3 class="font-extrabold text-lg text-slate-800">Consulta Externa</h3>
+                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">
+                        Atención médica programada para diagnóstico, prevención y seguimiento.
+                    </p>
+                    <button type="button" onclick="abrirModal('consulta')" class="btn-card">
+                        <i class="fa-solid fa-circle-info"></i>
+                        Ver Detalles
+                    </button>
+                </article>
+
+                <!-- ========== TARJETA 2: EMERGENCIA 24/7 ========== -->
+                <article class="service-card" style="--c-accent:#B22625;">
+                    <div class="icon-stage bg-[#0f172a]">
+                        <i class="fa-solid fa-truck-medical text-3xl text-red-500"></i>
+                        <span class="font-extrabold tracking-wide text-sm text-white">Emergencia</span>
+                    </div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-red-700 bg-red-50 px-3 py-1 rounded-full mb-2">
+                        24 Horas / 365 Días
+                    </span>
+                    <h3 class="font-extrabold text-lg text-slate-800">Emergencia</h3>
+                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">
+                        Respuesta médica inmediata y estabilización para urgencias las 24 horas.
+                    </p>
+                    <button type="button" onclick="abrirModal('emergencia')" class="btn-card">
+                        <i class="fa-solid fa-circle-info"></i>
+                        Ver Detalles
+                    </button>
+                </article>
+
+                <!-- ========== TARJETA 3: HOSPITALIZACION ========== -->
+                <article class="service-card" style="--c-accent:#008E9F;">
+                    <div class="icon-stage bg-white border border-slate-100">
+                        <i class="fa-solid fa-bed-pulse text-3xl text-[#006D7A]"></i>
+                        <span class="font-extrabold text-sm text-[#006D7A]">Hospitalización</span>
+                    </div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#006D7A] bg-cyan-50 px-3 py-1 rounded-full mb-2">
+                        Cuidado Continuo
+                    </span>
+                    <h3 class="font-extrabold text-lg text-slate-800">Hospitalización</h3>
+                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">
+                        Atención prequirúrgica, postquirúrgica, obstétrica y médica continua.
+                    </p>
+                    <button type="button" onclick="abrirModal('hospitalizacion')" class="btn-card">
+                        <i class="fa-solid fa-circle-info"></i>
+                        Ver Detalles
+                    </button>
+                </article>
+
+                <!-- ========== TARJETA 4: SEGUROS MEDICOS ========== -->
+                <article class="service-card" style="--c-accent:#F49020;">
+                    <div class="icon-stage bg-orange-50/70 border border-orange-100">
+                        <i class="fa-solid fa-shield-halved text-3xl text-[#B36209]"></i>
+                        <span class="font-extrabold text-sm text-[#B36209]">Seguros Médicos</span>
+                    </div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-orange-700 bg-orange-50 px-3 py-1 rounded-full mb-2">
+                        Convenios Activos
+                    </span>
+                    <h3 class="font-extrabold text-lg text-slate-800">Seguros Médicos</h3>
+                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">
+                        Conoce las aseguradoras con convenio y sus requisitos en PDF.
+                    </p>
+                    <button type="button" onclick="abrirModal('seguros')" class="btn-card">
+                        <i class="fa-solid fa-file-shield"></i>
+                        Ver Seguros
+                    </button>
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================================================================== -->
+    <!-- SECCION 3: VENTANA MODAL (SE LLENA AUTOMATICAMENTE AL HACER CLIC)  -->
+    <!-- ================================================================== -->
+    <div id="modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-panel" id="modalPanel" style="--m-main:#34B78F; --m-dark:#1F7A5E; --m-soft:#E9F8F2;">
+            <div class="m-header">
+                <div class="w-12 h-12 rounded-2xl bg-white/20 border border-white/30 flex items-center justify-center text-xl shrink-0" id="modalIcon">
+                    <i class="fa-solid fa-stethoscope"></i>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <span id="modalEyebrow" class="text-[10px] font-bold uppercase tracking-widest text-white/80 block">Servicio</span>
+                    <h2 id="modalTitle" class="text-xl sm:text-2xl font-extrabold leading-tight">Título</h2>
+                </div>
+                <button type="button" onclick="cerrarModal()" aria-label="Cerrar"
+                        class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center transition-all hover:rotate-90 shrink-0">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="m-body space-y-5" id="modalBody">
+                <!-- Contenido inyectado dinamicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- SECCION 4: INFORMACION EDITABLE DE CADA MODAL                      -->
+    <!-- INSTRUCCION: Cambia solo el texto visible dentro de cada bloque.   -->
+    <!-- ================================================================== -->
+    <script>
+        const DATA = {
+            consulta: {
+                eyebrow: 'Servicio Institucional',
+                title:   'Consulta Externa',
+                icon:    'fa-stethoscope',
+                main:    '#34B78F',
+                dark:    '#1F7A5E',
+                soft:    '#E9F8F2',
+                body: `
+                    <div>
+                        <div class="m-section-label">Objetivo del Servicio</div>
+                        <div class="m-card-info">
+                            Brindar evaluación clínica integral, diagnóstico oportuno y seguimiento personalizado en todas nuestras especialidades médicas, promoviendo la prevención y el bienestar familiar.
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="m-card-info flex items-center gap-3">
+                            <i class="fa-solid fa-clock text-[#34B78F] text-lg"></i>
+                            <div>
+                                <div class="text-[11px] font-bold uppercase text-slate-400">Horario de Atención</div>
+                                <div class="font-bold text-slate-800">Lunes a Viernes: 8:00 AM - 5:00 PM</div>
+                                <div class="text-xs text-slate-500">Sábados: 8:00 AM - 12:00 PM</div>
+                            </div>
+                        </div>
+                        <div class="m-card-info flex items-center gap-3">
+                            <i class="fa-solid fa-calendar-check text-[#34B78F] text-lg"></i>
+                            <div>
+                                <div class="text-[11px] font-bold uppercase text-slate-400">Modalidad</div>
+                                <div class="font-bold text-slate-800">Cita previa o por orden de llegada</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="m-section-label">¿Qué incluye tu consulta?</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div class="m-list-item"><i class="fa-solid fa-check"></i><span>Evaluación médica completa e historial clínico</span></div>
+                            <div class="m-list-item"><i class="fa-solid fa-check"></i><span>Diagnóstico y plan de tratamiento</span></div>
+                            <div class="m-list-item"><i class="fa-solid fa-check"></i><span>Orden de laboratorio o estudios de imagen</span></div>
+                            <div class="m-list-item"><i class="fa-solid fa-check"></i><span>Control y seguimiento de enfermedades crónicas</span></div>
+                        </div>
+                    </div>
+
+                    <div class="pt-2 flex flex-wrap justify-end gap-3 border-t border-slate-100">
+                        <a href="especialidades.html" onclick="return irAModulo('especialidades.html')"
+                           class="inline-flex items-center gap-2 bg-[#07292E] hover:bg-[#34B78F] text-white px-5 py-2.5 rounded-xl text-sm font-bold transition-colors">
+                            <i class="fa-solid fa-list-check"></i> Ver las 9 Especialidades
+                        </a>
+                    </div>
+                `
+            },
+
+            emergencia: {
+                eyebrow: 'Atención Inmediata',
+                title:   'Emergencia 24/7',
+                icon:    'fa-truck-medical',
+                main:    '#B22625',
+                dark:    '#7F1A19',
+                soft:    '#FCEDEB',
+                body: `
+                    <div>
+                        <div class="m-section-label">Objetivo del Servicio</div>
+                        <div class="m-card-info">
+                            Proporcionar atención médica urgente, rápida y humana para estabilizar al paciente en situaciones críticas o agudas, minimizando riesgos y asegurando su pronta recuperación o ingreso hospitalario.
+                        </div>
+                    </div>
+
+                    <div class="m-card-info flex items-center gap-3 border-red-200 bg-red-50/50">
+                        <i class="fa-solid fa-clock-rotate-left text-[#B22625] text-xl"></i>
+                        <div>
+                            <div class="text-[11px] font-bold uppercase text-red-700/70">Horario de Emergencias</div>
+                            <div class="font-extrabold text-[#7F1A19]">Abierto las 24 horas, los 7 días de la semana (todo el año)</div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="m-section-label">Tipos de Emergencias que Atendemos</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div class="m-list-item"><i class="fa-solid fa-circle-exclamation"></i><span><strong>Emergencias Médicas Generales:</strong> fiebre alta, infecciones agudas, deshidratación, dolor severo.</span></div>
+                            <div class="m-list-item"><i class="fa-solid fa-circle-exclamation"></i><span><strong>Emergencias Obstétricas:</strong> labor de parto, hemorragias, presión alta en embarazo.</span></div>
+                            <div class="m-list-item"><i class="fa-solid fa-circle-exclamation"></i><span><strong>Emergencias Pediátricas:</strong> dificultad respiratoria, convulsiones febriles, intoxicaciones.</span></div>
+                            <div class="m-list-item"><i class="fa-solid fa-circle-exclamation"></i><span><strong>Traumatología y Heridas:</strong> fracturas, esguinces, cortaduras, suturas de urgencia.</span></div>
+                            <div class="m-list-item"><i class="fa-solid fa-circle-exclamation"></i><span><strong>Crisis Cardiovasculares / Metabólicas:</strong> crisis hipertensiva, hipoglucemia o hiperglucemia.</span></div>
+                            <div class="m-list-item"><i class="fa-solid fa-circle-exclamation"></i><span><strong>Estabilización y Referencia:</strong> soporte inicial y traslado coordinado si el caso lo amerita.</span></div>
+                        </div>
+                    </div>
+                `
+            },
+
+            hospitalizacion: {
+                eyebrow: 'Cuidado y Recuperación',
+                title:   'Hospitalización',
+                icon:    'fa-bed-pulse',
+                main:    '#008E9F',
+                dark:    '#005B66',
+                soft:    '#E5F4F6',
+                body: `
+                    <div>
+                        <div class="m-section-label">Objetivo del Servicio</div>
+                        <div class="m-card-info">
+                            Ofrecer un entorno seguro, confortable y monitoreado de forma continua para el cuidado integral del paciente antes, durante o después de un procedimiento médico o quirúrgico.
+                        </div>
+                    </div>
+
+                    <div class="m-card-info flex items-center gap-3">
+                        <i class="fa-solid fa-user-nurse text-[#008E9F] text-xl"></i>
+                        <div>
+                            <div class="text-[11px] font-bold uppercase text-slate-400">Cobertura y Supervisión</div>
+                            <div class="font-bold text-slate-800">Enfermería y monitoreo continuo 24/7 con rondas médicas programadas</div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="m-section-label">Tipos de Hospitalización por Especialidad</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div class="m-list-item"><i class="fa-solid fa-check"></i><span><strong>Hospitalización Prequirúrgica:</strong> preparación, estabilización y estudios previos a cirugía.</span></div>
+                            <div class="m-list-item"><i class="fa-solid fa-check"></i><span><strong>Hospitalización Postquirúrgica:</strong> recuperación controlada del dolor, signos vitales y heridas.</span></div>
+                            <div class="m-list-item"><i class="fa-solid fa-check"></i><span><strong>Hospitalización Obstétrica:</strong> atención de parto, cesárea (CSTP) y puerperio.</span></div>
+                            <div class="m-list-item"><i class="fa-solid fa-check"></i><span><strong>Hospitalización Pediátrica:</strong> observación y tratamiento intrahospitalario para niños.</span></div>
+                            <div class="m-list-item"><i class="fa-solid fa-check"></i><span><strong>Medicina Interna / Observación:</strong> manejo de pacientes con cuadros agudos o crónicos descompensados.</span></div>
+                            <div class="m-list-item"><i class="fa-solid fa-check"></i><span><strong>Traumatología:</strong> control post-reducción, osteosíntesis y manejo de lesiones complejas.</span></div>
+                        </div>
+                    </div>
+                `
+            },
+
+            seguros: {
+                eyebrow: 'Convenios y Requisitos',
+                title:   'Seguros Médicos',
+                icon:    'fa-shield-halved',
+                main:    '#F49020',
+                dark:    '#B36209',
+                soft:    '#FEF3E6',
+                body: `
+                    <div>
+                        <div class="m-section-label">Objetivo del Servicio</div>
+                        <div class="m-card-info">
+                            Facilitar el acceso a nuestros servicios médicos mediante convenios con aseguradoras, apoyando al paciente en la verificación de cobertura, autorizaciones y trámites administrativos.
+                        </div>
+                    </div>
+
+                    <div class="m-card-info bg-orange-50/70 border-orange-200">
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            Para consultar la lista actualizada de <strong>aseguradoras con convenio</strong> y descargar los <strong>requisitos en PDF</strong> de cada una, ingresa al módulo dedicado de Seguros Médicos.
+                        </p>
+                    </div>
+
+                    <div class="pt-2 flex flex-wrap justify-end gap-3 border-t border-slate-100">
+                        <a href="seguros.html" onclick="return irAModulo('seguros.html')"
+                           class="inline-flex items-center gap-2 bg-[#F49020] hover:bg-[#07292E] text-white px-6 py-3 rounded-xl text-sm font-extrabold uppercase tracking-wide shadow-md transition-colors">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> Abrir Módulo de Seguros y Requisitos PDF
+                        </a>
+                    </div>
+                `
+            }
+        };
+
+        const modal      = document.getElementById('modal');
+        const modalPanel = document.getElementById('modalPanel');
+        const modalIcon  = document.getElementById('modalIcon');
+        const modalEye   = document.getElementById('modalEyebrow');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalBody  = document.getElementById('modalBody');
+
+        function abrirModal(clave) {
+            const d = DATA[clave];
+            if (!d) return;
+
+            modalIcon.innerHTML    = `<i class="fa-solid ${d.icon}"></i>`;
+            modalEye.textContent   = d.eyebrow;
+            modalTitle.textContent = d.title;
+            modalBody.innerHTML    = d.body;
+
+            modalPanel.style.setProperty('--m-main', d.main);
+            modalPanel.style.setProperty('--m-dark', d.dark);
+            modalPanel.style.setProperty('--m-soft', d.soft);
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function cerrarModal() {
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Navega hacia otro modulo (funciona dentro de index.html y tambien si se abre directo)
+        function irAModulo(archivo) {
+            cerrarModal();
+            if (window.parent && window.parent !== window && typeof window.parent.cargarModulo === 'function') {
+                window.parent.cargarModulo(archivo);
+                return false;
+            }
+            window.location.href = archivo;
+            return false;
+        }
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) cerrarModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('active')) cerrarModal();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--
+    ==========================================================================
+    MODULO: VIDEOS-EDUCATIVOS.HTML (VIDEOS EDUCATIVOS - VERSION EMBEBIBLE)
+    ==========================================================================
+    GUIA RAPIDA PARA EDITAR SIN SABER PROGRAMACION:
+
+    1. Este archivo vive DENTRO de Index.html (por eso no lleva menu ni footer).
+    2. ¿COMO PONER LA IMAGEN DE PORTADA DE UN VIDEO?
+       - Guarda la captura o portada del video en la misma carpeta del proyecto.
+       - Cambia el nombre dentro de src="video-xxx.jpg".
+       - Si aun no subes la imagen o falla al cargar, se muestra automaticamente
+         el icono de la plataforma para que la tarjeta nunca quede vacia.
+    3. ¿COMO AGREGAR UN NUEVO VIDEO (FACEBOOK, INSTAGRAM, TIKTOK, YOUTUBE, ETC.)?
+       - Copia un bloque completo <article class="video-card" ...>...</article>
+         en la SECCION 2 y pegalo antes del cierre del div grid.
+       - Cambia el color (--c-accent), la imagen (src), la etiqueta de plataforma,
+         el titulo (<h3>), la descripcion (<p>) y el enlace (href="...").
+       - Agrega su clave en const VIDEOS_DATA dentro de la SECCION 4 para que
+         el boton "Detalles y Enlace" muestre su informacion en la ventana modal.
+    ==========================================================================
+    -->
+    <title>Videos Educativos | Policlínica Familiar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --tiffany: #34B78F;
+            --menta: #91CEAA;
+            --petroleo: #008E9F;
+            --petroleo-dark: #07292E;
+            --naranja: #F49020;
+        }
+
+        * { -webkit-tap-highlight-color: transparent; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+            margin: 0;
+        }
+        h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; }
+
+        .hero-box {
+            background: linear-gradient(135deg, #07292E 0%, #008E9F 55%, #34B78F 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-box::before {
+            content: "";
+            position: absolute;
+            top: -85px;
+            right: -85px;
+            width: 270px;
+            height: 270px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(145, 206, 170, 0.22) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .video-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-top: 5px solid var(--c-accent, #008E9F);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 6px 22px -14px rgba(7, 41, 46, 0.16);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.3s ease,
+                        border-color 0.3s ease;
+        }
+        .video-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--c-accent, #008E9F);
+            box-shadow: 0 22px 38px -18px rgba(7, 41, 46, 0.24);
+        }
+
+        .preview-banner {
+            position: relative;
+            width: 100%;
+            height: 150px;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.1rem;
+            overflow: hidden;
+        }
+        .preview-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .play-badge {
+            position: absolute;
+            width: 44px;
+            height: 44px;
+            border-radius: 999px;
+            background: rgba(7, 41, 46, 0.72);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+            pointer-events: none;
+            transition: transform 0.25s ease;
+        }
+        .video-card:hover .play-badge {
+            transform: scale(1.1);
+        }
+
+        .btn-watch {
+            width: 100%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            padding: 0.72rem 1rem;
+            border-radius: 0.85rem;
+            background-color: var(--c-accent, #008E9F);
+            color: #ffffff;
+            font-size: 0.76rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.25s ease, transform 0.2s ease;
+        }
+        .btn-watch:hover {
+            background-color: #07292E;
+            transform: translateY(-2px);
+        }
+
+        .btn-info-modal {
+            width: 100%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            padding: 0.58rem 0.9rem;
+            border-radius: 0.75rem;
+            background-color: #f8fafc;
+            color: #334155;
+            border: 1px solid #e2e8f0;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+        .btn-info-modal:hover {
+            background-color: #e2e8f0;
+            color: #07292E;
+        }
+
+        /* Ventana modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(7, 41, 46, 0.65);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.28s ease;
+        }
+        .modal-backdrop.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-panel {
+            background: #ffffff;
+            border-radius: 1.75rem;
+            width: 100%;
+            max-width: 42rem;
+            overflow: hidden;
+            box-shadow: 0 35px 80px -20px rgba(7, 41, 46, 0.55);
+            transform: scale(0.94) translateY(16px);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .modal-backdrop.active .modal-panel {
+            transform: scale(1) translateY(0);
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-6 lg:p-10">
+
+    <main class="max-w-6xl mx-auto space-y-8">
+
+        <!-- ================================================================== -->
+        <!-- SECCION 1: ENCABEZADO DE VIDEOS EDUCATIVOS                         -->
+        <!-- ================================================================== -->
+        <section class="hero-box rounded-3xl p-7 sm:p-10 text-white shadow-lg">
+            <div class="relative z-10 max-w-3xl">
+                <span class="inline-flex items-center gap-2 bg-white/15 border border-white/25 backdrop-blur px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest">
+                    <i class="fa-solid fa-circle-play text-[#91CEAA]"></i> Educación en Salud
+                </span>
+                <h1 class="text-3xl sm:text-4xl font-extrabold mt-4 tracking-tight leading-tight">
+                    Videos Educativos
+                </h1>
+                <p class="text-[#E9F8F2] text-sm sm:text-base mt-2 leading-relaxed">
+                    Cápsulas informativas y orientación de salud compartidas en Facebook, Instagram, TikTok, YouTube y otras plataformas para cuidar de ti y tu familia.
+                </p>
+            </div>
+        </section>
+
+        <!-- ================================================================== -->
+        <!-- SECCION 2: CUADROS DE VIDEOS                                       -->
+        <!-- ================================================================== -->
+        <section class="space-y-5">
+            <div>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-[#07292E]">Contenido Disponible</h2>
+                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+                    Toca "Ver Video" para abrir el enlace en su plataforma original.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- VIDEO 1: FACEBOOK (ENLACE DE PRUEBA) -->
+                <article class="video-card" style="--c-accent:#1877F2;">
+                    <div class="preview-banner bg-[#EBF3FE] border border-blue-100 text-[#1877F2]">
+                        <img src="video-facebook-1.jpg" alt="Portada video de Facebook"
+                             onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex'); this.nextElementSibling.nextElementSibling.style.display='none';">
+                        <div class="hidden flex-col items-center justify-center gap-1 p-3 w-full h-full">
+                            <i class="fa-brands fa-facebook text-4xl"></i>
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider">Video en Facebook</span>
+                        </div>
+                        <span class="play-badge"><i class="fa-solid fa-play ml-0.5"></i></span>
+                    </div>
+
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#1877F2] bg-[#EBF3FE] px-3 py-1 rounded-full self-start mb-2">
+                        Facebook
+                    </span>
+                    <h3 class="font-extrabold text-lg text-[#07292E]">Video Educativo de Salud (Prueba)</h3>
+                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">
+                        Contenido audiovisual publicado en Facebook con orientación preventiva y educativa para nuestros pacientes.
+                    </p>
+
+                    <div class="mt-auto space-y-2">
+                        <a href="https://www.facebook.com/share/r/154txQAFwGt/" target="_blank" rel="noopener noreferrer" class="btn-watch">
+                            <i class="fa-solid fa-play"></i> Ver Video
+                        </a>
+                        <button type="button" onclick="abrirVideoModal('video1')" class="btn-info-modal">
+                            <i class="fa-solid fa-circle-info"></i> Detalles y Enlace
+                        </button>
+                    </div>
+                </article>
+
+                <!-- VIDEO 2: INSTAGRAM -->
+                <article class="video-card" style="--c-accent:#DC2743;">
+                    <div class="preview-banner bg-[#FDEDF2] border border-pink-100 text-[#B72650]">
+                        <img src="video-instagram-1.jpg" alt="Portada video de Instagram"
+                             onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex'); this.nextElementSibling.nextElementSibling.style.display='none';">
+                        <div class="hidden flex-col items-center justify-center gap-1 p-3 w-full h-full">
+                            <i class="fa-brands fa-instagram text-4xl"></i>
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider">Video en Instagram</span>
+                        </div>
+                        <span class="play-badge"><i class="fa-solid fa-play ml-0.5"></i></span>
+                    </div>
+
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#B72650] bg-[#FDEDF2] px-3 py-1 rounded-full self-start mb-2">
+                        Instagram
+                    </span>
+                    <h3 class="font-extrabold text-lg text-[#07292E]">Título del Video en Instagram</h3>
+                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">
+                        Breve descripción de qué trata este video educativo o recomendación médica en Instagram.
+                    </p>
+
+                    <div class="mt-auto space-y-2">
+                        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="btn-watch">
+                            <i class="fa-solid fa-play"></i> Ver Video
+                        </a>
+                        <button type="button" onclick="abrirVideoModal('video2')" class="btn-info-modal">
+                            <i class="fa-solid fa-circle-info"></i> Detalles y Enlace
+                        </button>
+                    </div>
+                </article>
+
+                <!-- VIDEO 3: TIKTOK -->
+                <article class="video-card" style="--c-accent:#0F172A;">
+                    <div class="preview-banner bg-slate-100 border border-slate-200 text-[#0F172A]">
+                        <img src="video-tiktok-1.jpg" alt="Portada video de TikTok"
+                             onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex'); this.nextElementSibling.nextElementSibling.style.display='none';">
+                        <div class="hidden flex-col items-center justify-center gap-1 p-3 w-full h-full">
+                            <i class="fa-brands fa-tiktok text-4xl"></i>
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider">Video en TikTok</span>
+                        </div>
+                        <span class="play-badge"><i class="fa-solid fa-play ml-0.5"></i></span>
+                    </div>
+
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#0F172A] bg-slate-100 px-3 py-1 rounded-full self-start mb-2">
+                        TikTok
+                    </span>
+                    <h3 class="font-extrabold text-lg text-[#07292E]">Título del Video en TikTok</h3>
+                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">
+                        Breve descripción de este video corto con consejos prácticos de salud y prevención en TikTok.
+                    </p>
+
+                    <div class="mt-auto space-y-2">
+                        <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" class="btn-watch">
+                            <i class="fa-solid fa-play"></i> Ver Video
+                        </a>
+                        <button type="button" onclick="abrirVideoModal('video3')" class="btn-info-modal">
+                            <i class="fa-solid fa-circle-info"></i> Detalles y Enlace
+                        </button>
+                    </div>
+                </article>
+
+                <!-- VIDEO 4: YOUTUBE U OTRA PLATAFORMA -->
+                <article class="video-card" style="--c-accent:#B22625;">
+                    <div class="preview-banner bg-[#FCEDEB] border border-red-100 text-[#B22625]">
+                        <img src="video-youtube-1.jpg" alt="Portada video de YouTube"
+                             onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex'); this.nextElementSibling.nextElementSibling.style.display='none';">
+                        <div class="hidden flex-col items-center justify-center gap-1 p-3 w-full h-full">
+                            <i class="fa-brands fa-youtube text-4xl"></i>
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider">YouTube / Enlace Externo</span>
+                        </div>
+                        <span class="play-badge"><i class="fa-solid fa-play ml-0.5"></i></span>
+                    </div>
+
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#B22625] bg-[#FCEDEB] px-3 py-1 rounded-full self-start mb-2">
+                        YouTube / Otro
+                    </span>
+                    <h3 class="font-extrabold text-lg text-[#07292E]">Título del Video Educativo</h3>
+                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">
+                        Espacio para videos de YouTube, Vimeo o cualquier otra plataforma educativa con enlace directo.
+                    </p>
+
+                    <div class="mt-auto space-y-2">
+                        <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="btn-watch">
+                            <i class="fa-solid fa-play"></i> Ver Video
+                        </a>
+                        <button type="button" onclick="abrirVideoModal('video4')" class="btn-info-modal">
+                            <i class="fa-solid fa-circle-info"></i> Detalles y Enlace
+                        </button>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================================================================== -->
+    <!-- SECCION 3: VENTANA MODAL DE DETALLES                               -->
+    <!-- ================================================================== -->
+    <div id="videoModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="vModalTitle">
+        <div class="modal-panel">
+            <div class="bg-[#07292E] text-white p-5 flex items-center justify-between gap-4">
+                <div>
+                    <span id="vModalPlataforma" class="text-[10px] font-bold uppercase tracking-widest text-[#91CEAA] block">Plataforma</span>
+                    <h2 id="vModalTitle" class="text-lg sm:text-xl font-extrabold mt-0.5">Título del Video</h2>
+                </div>
+                <button type="button" onclick="cerrarVideoModal()" aria-label="Cerrar"
+                        class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center transition-colors shrink-0">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <p id="vModalDesc" class="text-sm text-slate-600 leading-relaxed">Descripción</p>
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-500 break-all">
+                    <strong class="text-slate-700 block mb-1">Enlace del video:</strong>
+                    <span id="vModalUrl"></span>
+                </div>
+                <a id="vModalLink" href="#" target="_blank" rel="noopener noreferrer"
+                   class="w-full inline-flex items-center justify-center gap-2 bg-[#34B78F] hover:bg-[#008E9F] text-white py-3 px-4 rounded-xl text-xs font-extrabold uppercase tracking-wider transition-colors">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Abrir Video en Nueva Pestaña
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- SECCION 4: DATOS EDITABLES PARA LA VENTANA MODAL                   -->
+    <!-- ================================================================== -->
+    <script>
+        const VIDEOS_DATA = {
+            video1: {
+                plataforma: 'Facebook',
+                titulo: 'Video Educativo de Salud (Prueba)',
+                descripcion: 'Contenido audiovisual publicado en Facebook con orientación preventiva y educativa para nuestros pacientes.',
+                url: 'https://www.facebook.com/share/r/154txQAFwGt/'
+            },
+            video2: {
+                plataforma: 'Instagram',
+                titulo: 'Título del Video en Instagram',
+                descripcion: 'Breve descripción de qué trata este video educativo o recomendación médica en Instagram.',
+                url: 'https://www.instagram.com/'
+            },
+            video3: {
+                plataforma: 'TikTok',
+                titulo: 'Título del Video en TikTok',
+                descripcion: 'Breve descripción de este video corto con consejos prácticos de salud y prevención en TikTok.',
+                url: 'https://www.tiktok.com/'
+            },
+            video4: {
+                plataforma: 'YouTube / Otro',
+                titulo: 'Título del Video Educativo',
+                descripcion: 'Espacio para videos de YouTube, Vimeo o cualquier otra plataforma educativa con enlace directo.',
+                url: 'https://www.youtube.com/'
+            }
+        };
+
+        const vModal = document.getElementById('videoModal');
+
+        function abrirVideoModal(clave) {
+            const item = VIDEOS_DATA[clave];
+            if (!item) return;
+
+            document.getElementById('vModalPlataforma').textContent = item.plataforma;
+            document.getElementById('vModalTitle').textContent = item.titulo;
+            document.getElementById('vModalDesc').textContent = item.descripcion;
+            document.getElementById('vModalUrl').textContent = item.url;
+            document.getElementById('vModalLink').href = item.url;
+
+            vModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function cerrarVideoModal() {
+            vModal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        vModal.addEventListener('click', (e) => {
+            if (e.target === vModal) cerrarVideoModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && vModal.classList.contains('active')) cerrarVideoModal();
+        });
+    </script>
+</body>
+</html>
