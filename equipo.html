@@ -10,17 +10,10 @@
     GUIA RAPIDA PARA EDITAR SIN SABER PROGRAMACION:
 
     1. Este archivo vive DENTRO de index.html (por eso no lleva menu ni footer).
-    2. Todo el personal se muestra visible y desplegado hacia abajo en este orden:
-       - SECCION 2: Personal Medico (con foto, criterios y boton "Ver Servicios")
-       - SECCION 3: Personal de Enfermeria
-       - SECCION 4: Personal Administrativo
-       - SECCION 5: Personal Operativo
-
-    3. FOTOGRAFIAS SIN RECORTES:
-       - .photo-box usa object-fit: contain para que la imagen se adapte al
-         cuadro sin cortar caras ni textos.
-       - Si prefieres que rellene todo el cuadro en alguna foto, agrega la
-         clase "photo-cover" a ese .photo-box.
+    2. Cada tarjeta tiene un comentario de INICIO y otro de FIN para que
+       sepas exactamente donde copiar, pegar o borrar sin romper nada.
+    3. Al final de cada fila hay una nota que te indica que va en cada campo.
+    4. Todas las fotos usan object-fit: contain para no cortar rostros.
     ==========================================================================
     -->
     <title>Equipo y Personal | Policlínica Familiar</title>
@@ -108,13 +101,6 @@
             object-position: center top;
             border-radius: 0.7rem;
         }
-        .photo-box.photo-cover {
-            padding: 0;
-        }
-        .photo-box.photo-cover img {
-            object-fit: cover;
-            border-radius: 0;
-        }
 
         .criteria-list {
             list-style: none;
@@ -161,6 +147,16 @@
             background-color: #07292E;
             transform: translateY(-2px);
         }
+
+        .fila-nota {
+            background: #ffffff;
+            border: 1px dashed #cbd5e1;
+            border-radius: 1rem;
+            padding: 0.85rem 1.1rem;
+            font-size: 0.78rem;
+            color: #475569;
+            line-height: 1.5;
+        }
     </style>
 </head>
 <body class="p-4 sm:p-6 lg:p-10">
@@ -182,7 +178,9 @@
             </div>
         </section>
 
-        <!-- SECCION 2: PERSONAL MEDICO -->
+        <!-- ================================================================== -->
+        <!-- SECCION 2: PERSONAL MEDICO                                         -->
+        <!-- ================================================================== -->
         <section class="space-y-5">
             <div class="section-banner" style="--sec-color:#E2557F;">
                 <div class="flex items-center gap-3">
@@ -198,6 +196,7 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
 
+                <!-- ===== INICIO MEDICO 1 ===== -->
                 <article class="staff-card" style="--c-accent:#E2557F;">
                     <div class="photo-box bg-[#FDEDF2] border border-pink-100">
                         <img src="dr-carlos-palma.jpg" alt="Dr. Carlos Fabrizio Palma Tobar"
@@ -229,7 +228,9 @@
                         </a>
                     </div>
                 </article>
+                <!-- ===== FIN MEDICO 1 ===== -->
 
+                <!-- ===== INICIO MEDICO 2 ===== -->
                 <article class="staff-card" style="--c-accent:#29A8C4;">
                     <div class="photo-box bg-[#E8F6FA] border border-cyan-100">
                         <img src="Dra.galvez.jpg" alt="Dra. Midler Galvez"
@@ -255,7 +256,9 @@
                         <i class="fa-solid fa-arrow-right"></i> Ver Servicios
                     </a>
                 </article>
+                <!-- ===== FIN MEDICO 2 ===== -->
 
+                <!-- ===== INICIO MEDICO 3 ===== -->
                 <article class="staff-card" style="--c-accent:#008E9F;">
                     <div class="photo-box bg-[#E5F4F6] border border-teal-100">
                         <img src="Dra.gavez.jpg" alt="Especialista"
@@ -280,11 +283,158 @@
                         <i class="fa-solid fa-arrow-right"></i> Ver Servicios
                     </a>
                 </article>
+                <!-- ===== FIN MEDICO 3 ===== -->
 
+                <!-- ===== INICIO MEDICO 4 ===== -->
+                <article class="staff-card" style="--c-accent:#008E9F;">
+                    <div class="photo-box bg-[#E5F4F6] border border-teal-100">
+                        <img src="dr-medicina-interna.jpg" alt="Dr. / Dra. Medicina Interna"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="hidden flex-col items-center justify-center text-[#006D7A]">
+                            <i class="fa-solid fa-user-doctor text-4xl mb-1"></i>
+                            <span class="text-[11px] font-bold">Fotografía</span>
+                        </div>
+                    </div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#006D7A] bg-[#E5F4F6] px-3 py-1 rounded-full self-start mb-2">
+                        Medicina Interna
+                    </span>
+                    <h3 class="font-extrabold text-lg text-slate-800">Dr. / Dra. (Nombre Medicina Interna)</h3>
+                    <p class="text-xs font-bold text-[#006D7A] mt-0.5">Especialista en Medicina Interna</p>
+
+                    <ul class="criteria-list">
+                        <li><i class="fa-solid fa-check"></i><span>Control de enfermedades crónicas</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>Evaluación integral del adulto</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>Seguimiento hospitalario y ambulatorio</span></li>
+                    </ul>
+
+                    <a href="interna.html" onclick="return irAModulo('interna.html')" class="btn-service">
+                        <i class="fa-solid fa-arrow-right"></i> Ver Servicios
+                    </a>
+                </article>
+                <!-- ===== FIN MEDICO 4 ===== -->
+
+                <!-- ===== INICIO MEDICO 5 ===== -->
+                <article class="staff-card" style="--c-accent:#07292E;">
+                    <div class="photo-box bg-slate-100 border border-slate-200">
+                        <img src="dr-cirugia.jpg" alt="Dr. / Dra. Cirugía General"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="hidden flex-col items-center justify-center text-[#07292E]">
+                            <i class="fa-solid fa-user-doctor text-4xl mb-1"></i>
+                            <span class="text-[11px] font-bold">Fotografía</span>
+                        </div>
+                    </div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#07292E] bg-slate-100 px-3 py-1 rounded-full self-start mb-2">
+                        Cirugía General
+                    </span>
+                    <h3 class="font-extrabold text-lg text-slate-800">Dr. / Dra. (Nombre Cirugía)</h3>
+                    <p class="text-xs font-bold text-[#07292E] mt-0.5">Cirujano General</p>
+
+                    <ul class="criteria-list">
+                        <li><i class="fa-solid fa-check"></i><span>Evaluación prequirúrgica y postoperatoria</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>Procedimientos quirúrgicos programados</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>Atención de urgencias quirúrgicas</span></li>
+                    </ul>
+
+                    <a href="cirugia.html" onclick="return irAModulo('cirugia.html')" class="btn-service">
+                        <i class="fa-solid fa-arrow-right"></i> Ver Servicios
+                    </a>
+                </article>
+                <!-- ===== FIN MEDICO 5 ===== -->
+
+                <!-- ===== INICIO MEDICO 6 ===== -->
+                <article class="staff-card" style="--c-accent:#F49020;">
+                    <div class="photo-box bg-[#FEF3E6] border border-orange-100">
+                        <img src="dr-traumatologia.jpg" alt="Dr. / Dra. Traumatología"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="hidden flex-col items-center justify-center text-[#C56A0E]">
+                            <i class="fa-solid fa-user-doctor text-4xl mb-1"></i>
+                            <span class="text-[11px] font-bold">Fotografía</span>
+                        </div>
+                    </div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#C56A0E] bg-[#FEF3E6] px-3 py-1 rounded-full self-start mb-2">
+                        Traumatología y Ortopedia
+                    </span>
+                    <h3 class="font-extrabold text-lg text-slate-800">Dr. / Dra. (Nombre Traumatología)</h3>
+                    <p class="text-xs font-bold text-[#C56A0E] mt-0.5">Traumatólogo y Ortopedista</p>
+
+                    <ul class="criteria-list">
+                        <li><i class="fa-solid fa-check"></i><span>Fracturas, esguinces y lesiones articulares</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>Rehabilitación osteomuscular</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>Evaluación de columna y extremidades</span></li>
+                    </ul>
+
+                    <a href="traumatologia.html" onclick="return irAModulo('traumatologia.html')" class="btn-service">
+                        <i class="fa-solid fa-arrow-right"></i> Ver Servicios
+                    </a>
+                </article>
+                <!-- ===== FIN MEDICO 6 ===== -->
+
+                <!-- ===== INICIO MEDICO 7 ===== -->
+                <article class="staff-card" style="--c-accent:#34B78F;">
+                    <div class="photo-box bg-[#E9F8F2] border border-emerald-100">
+                        <img src="dra-odontologia.jpg" alt="Dr. / Dra. Odontología"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="hidden flex-col items-center justify-center text-[#1F7A5E]">
+                            <i class="fa-solid fa-user-doctor text-4xl mb-1"></i>
+                            <span class="text-[11px] font-bold">Fotografía</span>
+                        </div>
+                    </div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#1F7A5E] bg-[#E9F8F2] px-3 py-1 rounded-full self-start mb-2">
+                        Odontología
+                    </span>
+                    <h3 class="font-extrabold text-lg text-slate-800">Dr. / Dra. (Nombre Odontología)</h3>
+                    <p class="text-xs font-bold text-[#1F7A5E] mt-0.5">Cirujano Dentista</p>
+
+                    <ul class="criteria-list">
+                        <li><i class="fa-solid fa-check"></i><span>Limpieza, prevención y salud bucal</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>Restauraciones y tratamientos dentales</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>Atención infantil y adulta</span></li>
+                    </ul>
+
+                    <a href="odontologia.html" onclick="return irAModulo('odontologia.html')" class="btn-service">
+                        <i class="fa-solid fa-arrow-right"></i> Ver Servicios
+                    </a>
+                </article>
+                <!-- ===== FIN MEDICO 7 ===== -->
+
+                <!-- ===== INICIO MEDICO 8 ===== -->
+                <article class="staff-card" style="--c-accent:#6C63E0;">
+                    <div class="photo-box bg-[#EEEDFB] border border-indigo-100">
+                        <img src="lic-nutricion.jpg" alt="Lic. / Licda. Nutrición"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="hidden flex-col items-center justify-center text-[#4842B0]">
+                            <i class="fa-solid fa-user-doctor text-4xl mb-1"></i>
+                            <span class="text-[11px] font-bold">Fotografía</span>
+                        </div>
+                    </div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#4842B0] bg-[#EEEDFB] px-3 py-1 rounded-full self-start mb-2">
+                        Nutrición Clínica
+                    </span>
+                    <h3 class="font-extrabold text-lg text-slate-800">Lic. / Licda. (Nombre Nutrición)</h3>
+                    <p class="text-xs font-bold text-[#4842B0] mt-0.5">Nutricionista Clínico</p>
+
+                    <ul class="criteria-list">
+                        <li><i class="fa-solid fa-check"></i><span>Planes alimentarios personalizados</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>Soporte nutricional en embarazo y pediatría</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>Control metabólico y prevención</span></li>
+                    </ul>
+
+                    <a href="nutricion.html" onclick="return irAModulo('nutricion.html')" class="btn-service">
+                        <i class="fa-solid fa-arrow-right"></i> Ver Servicios
+                    </a>
+                </article>
+                <!-- ===== FIN MEDICO 8 ===== -->
+
+            </div>
+
+            <div class="fila-nota">
+                <strong>Qué se escribe en esta fila (Personal Médico):</strong> nombre exacto de la foto (<code>src</code>), especialidad (etiqueta), nombre completo del doctor/a (<code>h3</code>), título/subtítulo, criterios de atención (<code>li</code>) y el archivo HTML de destino en <code>href</code> y <code>irAModulo('...')</code>.
             </div>
         </section>
 
-        <!-- SECCION 3: PERSONAL DE ENFERMERIA -->
+        <!-- ================================================================== -->
+        <!-- SECCION 3: PERSONAL DE ENFERMERIA                                      -->
+        <!-- ================================================================== -->
         <section class="space-y-5">
             <div class="section-banner" style="--sec-color:#34B78F;">
                 <div class="flex items-center gap-3">
@@ -300,6 +450,7 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
 
+                <!-- ===== INICIO ENFERMERO 1 ===== -->
                 <article class="staff-card" style="--c-accent:#34B78F;">
                     <div class="photo-box bg-[#E9F8F2] border border-emerald-100">
                         <img src="lic-gerson-tzul.jpg" alt="Lic. Gerson David Tzul Mijango"
@@ -318,7 +469,9 @@
                         Gestión administrativa y calidad del cuidado de enfermería en toda la institución.
                     </p>
                 </article>
+                <!-- ===== FIN ENFERMERO 1 ===== -->
 
+                <!-- ===== INICIO ENFERMERO 2 ===== -->
                 <article class="staff-card" style="--c-accent:#008E9F;">
                     <div class="photo-box bg-[#E5F4F6] border border-teal-100">
                         <img src="jefe-enfermeria.jpg" alt="Nombre de Jefe / Jefa de Enfermería"
@@ -337,7 +490,9 @@
                         Coordinación de turnos, protocolos asistenciales y supervisión del equipo de enfermería.
                     </p>
                 </article>
+                <!-- ===== FIN ENFERMERO 2 ===== -->
 
+                <!-- ===== INICIO ENFERMERO 3 ===== -->
                 <article class="staff-card" style="--c-accent:#F49020;">
                     <div class="photo-box bg-[#FEF3E6] border border-orange-100">
                         <img src="aux-enfermeria.jpg" alt="Nombre de Auxiliar de Enfermería"
@@ -356,11 +511,18 @@
                         Asistencia directa al paciente, toma de signos vitales y apoyo en procedimientos.
                     </p>
                 </article>
+                <!-- ===== FIN ENFERMERO 3 ===== -->
 
+            </div>
+
+            <div class="fila-nota">
+                <strong>Qué se escribe en esta fila (Personal de Enfermería):</strong> nombre del archivo de foto (<code>src</code>), nivel o categoría (etiqueta), nombre completo (<code>h3</code>), cargo exacto y una descripción breve de funciones.
             </div>
         </section>
 
-        <!-- SECCION 4: PERSONAL ADMINISTRATIVO -->
+        <!-- ================================================================== -->
+        <!-- SECCION 4: PERSONAL ADMINISTRATIVO                                 -->
+        <!-- ================================================================== -->
         <section class="space-y-5">
             <div class="section-banner" style="--sec-color:#008E9F;">
                 <div class="flex items-center gap-3">
@@ -376,6 +538,7 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
 
+                <!-- ===== INICIO ADMINISTRATIVO 1 ===== -->
                 <article class="staff-card" style="--c-accent:#07292E;">
                     <div class="photo-box bg-slate-100 border border-slate-200">
                         <img src="admin-gerente.jpg" alt="Nombre del Gerente"
@@ -394,7 +557,9 @@
                         Dirección administrativa, gestión institucional y coordinación operativa de la clínica.
                     </p>
                 </article>
+                <!-- ===== FIN ADMINISTRATIVO 1 ===== -->
 
+                <!-- ===== INICIO ADMINISTRATIVO 2 ===== -->
                 <article class="staff-card" style="--c-accent:#008E9F;">
                     <div class="photo-box bg-[#E5F4F6] border border-teal-100">
                         <img src="admin-secretaria.jpg" alt="Nombre de Secretaría / Secretario"
@@ -413,7 +578,9 @@
                         Gestión documental, agenda administrativa y soporte a gerencia y áreas clínicas.
                     </p>
                 </article>
+                <!-- ===== FIN ADMINISTRATIVO 2 ===== -->
 
+                <!-- ===== INICIO ADMINISTRATIVO 3 ===== -->
                 <article class="staff-card" style="--c-accent:#34B78F;">
                     <div class="photo-box bg-[#E9F8F2] border border-emerald-100">
                         <img src="admin-recepcion.jpg" alt="Nombre de Recepcionista"
@@ -432,7 +599,9 @@
                         Bienvenida a pacientes, registro, orientación inicial de citas y atención en recepción.
                     </p>
                 </article>
+                <!-- ===== FIN ADMINISTRATIVO 3 ===== -->
 
+                <!-- ===== INICIO ADMINISTRATIVO 4 ===== -->
                 <article class="staff-card" style="--c-accent:#F49020;">
                     <div class="photo-box bg-[#FEF3E6] border border-orange-100">
                         <img src="admin-orientador.jpg" alt="Nombre de Orientador / Orientadora"
@@ -451,11 +620,18 @@
                         Guía y acompañamiento al paciente y su familia en procesos, servicios y seguros.
                     </p>
                 </article>
+                <!-- ===== FIN ADMINISTRATIVO 4 ===== -->
 
+            </div>
+
+            <div class="fila-nota">
+                <strong>Qué se escribe en esta fila (Personal Administrativo):</strong> archivo de foto (<code>src</code>), área (etiqueta), nombre completo (<code>h3</code>), puesto exacto y resumen corto de atención.
             </div>
         </section>
 
-        <!-- SECCION 5: PERSONAL OPERATIVO -->
+        <!-- ================================================================== -->
+        <!-- SECCION 5: PERSONAL OPERATIVO                                      -->
+        <!-- ================================================================== -->
         <section class="space-y-5">
             <div class="section-banner" style="--sec-color:#F49020;">
                 <div class="flex items-center gap-3">
@@ -471,6 +647,7 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
 
+                <!-- ===== INICIO OPERATIVO 1 ===== -->
                 <article class="staff-card" style="--c-accent:#008E9F;">
                     <div class="photo-box bg-[#E5F4F6] border border-teal-100">
                         <img src="op-mantenimiento.jpg" alt="Pedro López"
@@ -486,7 +663,9 @@
                     <h3 class="font-extrabold text-lg text-slate-800">Pedro López</h3>
                     <p class="text-xs font-bold text-[#006D7A] mt-1">Cargo: Operativo de Mantenimiento</p>
                 </article>
+                <!-- ===== FIN OPERATIVO 1 ===== -->
 
+                <!-- ===== INICIO OPERATIVO 2 ===== -->
                 <article class="staff-card" style="--c-accent:#34B78F;">
                     <div class="photo-box bg-[#E9F8F2] border border-emerald-100">
                         <img src="op-intendencia.jpg" alt="María López"
@@ -502,7 +681,9 @@
                     <h3 class="font-extrabold text-lg text-slate-800">María López</h3>
                     <p class="text-xs font-bold text-[#1F7A5E] mt-1">Cargo: Operativo de Servicios de Intendencia</p>
                 </article>
+                <!-- ===== FIN OPERATIVO 2 ===== -->
 
+                <!-- ===== INICIO OPERATIVO 3 ===== -->
                 <article class="staff-card" style="--c-accent:#F49020;">
                     <div class="photo-box bg-[#FEF3E6] border border-orange-100">
                         <img src="op-cocina.jpg" alt="Josefa Prado"
@@ -518,7 +699,9 @@
                     <h3 class="font-extrabold text-lg text-slate-800">Josefa Prado</h3>
                     <p class="text-xs font-bold text-[#C56A0E] mt-1">Cargo: Operativo de Cocina</p>
                 </article>
+                <!-- ===== FIN OPERATIVO 3 ===== -->
 
+                <!-- ===== INICIO OPERATIVO 4 ===== -->
                 <article class="staff-card" style="--c-accent:#07292E;">
                     <div class="photo-box bg-slate-100 border border-slate-200">
                         <img src="op-seguridad.jpg" alt="Nombre de Personal de Seguridad"
@@ -534,7 +717,9 @@
                     <h3 class="font-extrabold text-lg text-slate-800">Nombre de Personal de Seguridad</h3>
                     <p class="text-xs font-bold text-[#07292E] mt-1">Cargo: Operativo de Seguridad</p>
                 </article>
+                <!-- ===== FIN OPERATIVO 4 ===== -->
 
+                <!-- ===== INICIO OPERATIVO 5 ===== -->
                 <article class="staff-card" style="--c-accent:#6C63E0;">
                     <div class="photo-box bg-[#EEEDFB] border border-indigo-100">
                         <img src="op-mensajeria.jpg" alt="Nombre de Personal de Mensajería"
@@ -550,7 +735,9 @@
                     <h3 class="font-extrabold text-lg text-slate-800">Nombre de Personal de Mensajería</h3>
                     <p class="text-xs font-bold text-[#4842B0] mt-1">Cargo: Operativo de Mensajería</p>
                 </article>
+                <!-- ===== FIN OPERATIVO 5 ===== -->
 
+                <!-- ===== INICIO OPERATIVO 6 ===== -->
                 <article class="staff-card" style="--c-accent:#B22625;">
                     <div class="photo-box bg-[#FCEDEB] border border-red-100">
                         <img src="op-transporte.jpg" alt="Nombre de Personal de Transporte"
@@ -566,7 +753,12 @@
                     <h3 class="font-extrabold text-lg text-slate-800">Nombre de Personal de Transporte</h3>
                     <p class="text-xs font-bold text-[#8C1D1C] mt-1">Cargo: Operativo de Transporte</p>
                 </article>
+                <!-- ===== FIN OPERATIVO 6 ===== -->
 
+            </div>
+
+            <div class="fila-nota">
+                <strong>Qué se escribe en esta fila (Personal Operativo):</strong> archivo de foto (<code>src</code>), área operativa (etiqueta), nombre completo (<code>h3</code>) y cargo asignado.
             </div>
         </section>
 
