@@ -5,30 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!--
     ==========================================================================
-    MODULO: SEGUROS.HTML (ASEGURADORAS CON REQUISITOS INDIVIDUALES)
+    MODULO: SEGUROS.HTML (ASEGURADORAS SIN DUPLICADOS + REQUISITOS PDF)
     ==========================================================================
     GUIA RAPIDA PARA EDITAR SIN SABER PROGRAMACION:
 
-    1. ¿DONDE PONER EL LINK DE REQUISITOS (PDF EN DRIVE) DE CADA SEGURO?
-       - Busca cada tarjeta en la "SECCION 2: ASEGURADORAS Y CONVENIOS".
-       - Dentro del boton "Ver Requisitos" de cada seguro, cambia lo que esta
-         entre las comillas de href="..." por el enlace publico de su PDF en
-         Google Drive (con permiso "Cualquiera con el enlace puede ver").
-
-    2. ¿COMO PONER LA IMAGEN DEL LOGO DE CADA SEGURO?
-       - Guarda tus imagenes en la misma carpeta del proyecto con nombres simples
-         sin espacios:  epss.png ,  igss.png ,  banrural.png
-       - Si alguna imagen aun no existe, el codigo muestra un icono de respaldo
-         para que nunca se vea roto.
-
-    3. ¿COMO AGREGAR UNA NUEVA ASEGURADORA?
-       - Copia TODO un bloque completo desde <article ...> hasta </article>.
-       - Pegalo abajo, justo antes del cierre del div grid.
-       - Cambia: la imagen (src="..."), el nombre (h3), la descripcion (p) y
-         el enlace de su boton "Ver Requisitos" (href="...").
-
-    4. ¿COMO OCULTAR UNA ASEGURADORA SIN BORRARLA?
-       - Envuelve toda su tarjeta entre los simbolos de comentario HTML.
+    1. Guarda cada logo en la misma carpeta del proyecto con nombres simples
+       en minusculas y sin espacios (ejemplo: mawdy.png).
+    2. Cambia el href="https://drive.google.com/..." de cada tarjeta por el
+       PDF de requisitos correspondiente de esa aseguradora.
+    3. Si un logo aun no se sube, el respaldo muestra su icono y nombre.
     ==========================================================================
     -->
     <title>Seguros Médicos | Policlínica Familiar</title>
@@ -97,6 +82,8 @@
             padding: 0.9rem;
             margin-bottom: 1.1rem;
             overflow: hidden;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
         }
         .logo-stage img {
             max-width: 100%;
@@ -132,10 +119,7 @@
 
     <main class="max-w-6xl mx-auto space-y-8">
 
-        <!-- ================================================================== -->
-        <!-- SECCION 1: ENCABEZADO                                              -->
-        <!-- Que puedes cambiar: El titulo y la descripcion principal.          -->
-        <!-- ================================================================== -->
+        <!-- SECCION 1: ENCABEZADO -->
         <section class="hero-seguros rounded-3xl p-7 sm:p-10 text-white shadow-lg">
             <div class="relative z-10">
                 <span class="inline-flex items-center gap-2 bg-white/15 border border-white/25 backdrop-blur px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest">
@@ -143,30 +127,28 @@
                 </span>
                 <h1 class="text-3xl sm:text-4xl font-extrabold mt-4 tracking-tight">Seguros Médicos</h1>
                 <p class="text-orange-50/90 text-sm sm:text-base mt-2 max-w-2xl leading-relaxed">
-                    Trabajamos con las principales aseguradoras y entidades de seguridad social. Selecciona "Ver Requisitos" en tu seguro para consultar los documentos necesarios.
+                    Trabajamos con aseguradoras, redes administradas y seguridad social sin logos duplicados. Selecciona "Ver Requisitos" para consultar el PDF correspondiente.
                 </p>
             </div>
         </section>
 
-        <!-- ================================================================== -->
-        <!-- SECCION 2: ASEGURADORAS Y CONVENIOS (CON BOTON INDIVIDUAL)         -->
-        <!--                                                                    -->
-        <!-- PARA AGREGAR UN NUEVO SEGURO:                                      -->
-        <!--   1. Copia una tarjeta completa desde "article" hasta "/article".  -->
-        <!--   2. Pegala abajo, antes del cierre del div grid.                  -->
-        <!--   3. Cambia la imagen (src), el titulo (h3), el texto (p) y el     -->
-        <!--      enlace del boton "Ver Requisitos" (href).                     -->
-        <!-- ================================================================== -->
-        <section>
-            <div class="mb-5">
+        <!-- SECCION 2: ASEGURADORAS Y REDES ADMINISTRADAS (SIN DUPLICADOS) -->
+        <section class="space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800">Aseguradoras y Convenios Activos</h2>
+                <div class="relative w-full sm:w-72">
+                    <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input id="buscarSeguro" type="search" oninput="filtrarSeguros()"
+                           placeholder="Buscar aseguradora o red..."
+                           class="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-[#008E9F]">
+                </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div id="gridSeguros" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
 
-                <!-- ========== TARJETA 1: EPSS ========== -->
-                <article class="insurer-card" style="--c-accent:#B22625;">
-                    <div class="logo-stage bg-[#0f172a]">
+                <!-- 1. EPSS -->
+                <article class="insurer-card" data-nombre="epss empresa promotora de servicios de salud" style="--c-accent:#B22625;">
+                    <div class="logo-stage bg-[#0f172a] border-slate-800">
                         <img src="epss.png" alt="Logo EPSS"
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="hidden flex-col items-center justify-center text-white">
@@ -174,47 +156,35 @@
                             <span class="font-extrabold tracking-widest text-lg">EPSS</span>
                         </div>
                     </div>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-red-700 bg-red-50 px-3 py-1 rounded-full mb-2">
-                        Convenio Activo
-                    </span>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-red-700 bg-red-50 px-3 py-1 rounded-full mb-2">Convenio Activo</span>
                     <h3 class="font-extrabold text-lg text-slate-800">EPSS</h3>
-                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">
-                        Consulta Externa · Emergencia · Hospitalización
-                    </p>
-                    <!-- BOTON DE REQUISITOS DE EPSS: Cambia el enlace de href="..." por el PDF en Drive de EPSS -->
+                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">Consulta Externa · Emergencia · Hospitalización</p>
                     <a href="https://drive.google.com/" target="_blank" rel="noopener noreferrer" class="btn-requisitos">
-                        <i class="fa-solid fa-file-pdf"></i>
-                        Ver Requisitos
+                        <i class="fa-solid fa-file-pdf"></i> Ver Requisitos
                     </a>
                 </article>
 
-                <!-- ========== TARJETA 2: IGSS ========== -->
-                <article class="insurer-card" style="--c-accent:#008E9F;">
-                    <div class="logo-stage bg-white border border-slate-100">
-                        <img src="igss.png" alt="Logo IGSS"
+                <!-- 2. IGSS -->
+                <article class="insurer-card" data-nombre="igss instituto guatemalteco de seguridad social" style="--c-accent:#008E9F;">
+                    <div class="logo-stage">
+                        <img src="igss.webp" alt="Logo IGSS"
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="hidden flex-col items-center justify-center text-[#006D7A]">
                             <i class="fa-solid fa-shield-halved text-3xl mb-1"></i>
                             <span class="font-extrabold tracking-wider text-lg">IGSS</span>
                         </div>
                     </div>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#006D7A] bg-cyan-50 px-3 py-1 rounded-full mb-2">
-                        Seguridad Social
-                    </span>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#006D7A] bg-cyan-50 px-3 py-1 rounded-full mb-2">Seguridad Social</span>
                     <h3 class="font-extrabold text-lg text-slate-800">IGSS</h3>
-                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">
-                        Instituto Guatemalteco de Seguridad Social
-                    </p>
-                    <!-- BOTON DE REQUISITOS DE IGSS: Cambia el enlace de href="..." por el PDF en Drive de IGSS -->
+                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">Instituto Guatemalteco de Seguridad Social</p>
                     <a href="https://drive.google.com/" target="_blank" rel="noopener noreferrer" class="btn-requisitos">
-                        <i class="fa-solid fa-file-pdf"></i>
-                        Ver Requisitos
+                        <i class="fa-solid fa-file-pdf"></i> Ver Requisitos
                     </a>
                 </article>
 
-                <!-- ========== TARJETA 3: SEGUROS BANRURAL ========== -->
-                <article class="insurer-card" style="--c-accent:#34B78F;">
-                    <div class="logo-stage bg-emerald-50/70 border border-emerald-100">
+                <!-- 3. SEGUROS BANRURAL -->
+                <article class="insurer-card" data-nombre="seguros banrural" style="--c-accent:#34B78F;">
+                    <div class="logo-stage bg-emerald-50/70 border-emerald-100">
                         <img src="banrural.png" alt="Logo Seguros Banrural"
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="hidden flex-col items-center justify-center text-[#1F7A5E]">
@@ -222,51 +192,207 @@
                             <span class="font-extrabold text-sm">Seguros Banrural</span>
                         </div>
                     </div>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#1F7A5E] bg-emerald-50 px-3 py-1 rounded-full mb-2">
-                        Convenio Activo
-                    </span>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#1F7A5E] bg-emerald-50 px-3 py-1 rounded-full mb-2">Convenio Activo</span>
                     <h3 class="font-extrabold text-lg text-slate-800">Seguros Banrural</h3>
-                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">
-                        Consulta Externa · Emergencia · Hospitalización
-                    </p>
-                    <!-- BOTON DE REQUISITOS DE BANRURAL: Cambia el enlace de href="..." por el PDF en Drive de Banrural -->
+                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">Consulta Externa · Emergencia · Hospitalización</p>
                     <a href="https://drive.google.com/" target="_blank" rel="noopener noreferrer" class="btn-requisitos">
-                        <i class="fa-solid fa-file-pdf"></i>
-                        Ver Requisitos
+                        <i class="fa-solid fa-file-pdf"></i> Ver Requisitos
                     </a>
                 </article>
 
-                <!-- ============================================================== -->
-                <!-- PLANTILLA PARA AGREGAR MAS SEGUROS (SOLO COPIA Y PEGA ABAJO):  -->
-                <!--
-                <article class="insurer-card" style="--c-accent:#F49020;">
-                    <div class="logo-stage bg-white border border-slate-100">
-                        <img src="nombre-del-logo.png" alt="Logo Nuevo Seguro"
+                <!-- 4. SEGUROS EL ROBLE -->
+                <article class="insurer-card" data-nombre="seguros el roble" style="--c-accent:#008E9F;">
+                    <div class="logo-stage">
+                        <img src="seguros-el-roble.webp" alt="Logo Seguros El Roble"
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                        <div class="hidden flex-col items-center justify-center text-[#F49020]">
-                            <i class="fa-solid fa-shield-heart text-3xl mb-1"></i>
-                            <span class="font-extrabold text-sm">Nuevo Seguro</span>
+                        <div class="hidden flex-col items-center justify-center text-[#07292E]">
+                            <i class="fa-solid fa-tree text-3xl text-[#008E9F] mb-1"></i>
+                            <span class="font-extrabold text-sm">Seguros El Roble</span>
                         </div>
                     </div>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-orange-700 bg-orange-50 px-3 py-1 rounded-full mb-2">
-                        Convenio Activo
-                    </span>
-                    <h3 class="font-extrabold text-lg text-slate-800">Nombre de la Aseguradora</h3>
-                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">
-                        Servicios que cubre (ej. Consulta · Emergencia)
-                    </p>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#006D7A] bg-cyan-50 px-3 py-1 rounded-full mb-2">Convenio Activo</span>
+                    <h3 class="font-extrabold text-lg text-slate-800">Seguros El Roble</h3>
+                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">Cobertura médica y hospitalaria con convenio</p>
                     <a href="https://drive.google.com/" target="_blank" rel="noopener noreferrer" class="btn-requisitos">
-                        <i class="fa-solid fa-file-pdf"></i>
-                        Ver Requisitos
+                        <i class="fa-solid fa-file-pdf"></i> Ver Requisitos
                     </a>
                 </article>
-                -->
-                <!-- ============================================================== -->
+
+                <!-- 5. MAWDY -->
+                <article class="insurer-card" data-nombre="mawdy asistencia medica seguros" style="--c-accent:#008E9F;">
+                    <div class="logo-stage">
+                        <img src="mawdy.png" alt="Logo MAWDY"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="hidden flex-col items-center justify-center text-[#006D7A]">
+                            <i class="fa-solid fa-shield-heart text-3xl mb-1"></i>
+                            <span class="font-extrabold text-sm">MAWDY</span>
+                        </div>
+                    </div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#006D7A] bg-cyan-50 px-3 py-1 rounded-full mb-2">Convenio Activo</span>
+                    <h3 class="font-extrabold text-lg text-slate-800">MAWDY</h3>
+                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">Asistencia médica y cobertura con convenio</p>
+                    <a href="https://drive.google.com/" target="_blank" rel="noopener noreferrer" class="btn-requisitos">
+                        <i class="fa-solid fa-file-pdf"></i> Ver Requisitos
+                    </a>
+                </article>
+
+                <!-- 6. MEDIPROCESOS -->
+                <article class="insurer-card" data-nombre="mediprocesos red administrada" style="--c-accent:#008E9F;">
+                    <div class="logo-stage">
+                        <img src="mediprocesos.png" alt="Logo MediProcesos"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="hidden flex-col items-center justify-center text-[#006D7A]">
+                            <i class="fa-solid fa-briefcase-medical text-3xl mb-1"></i>
+                            <span class="font-extrabold text-sm">MediProcesos</span>
+                        </div>
+                    </div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#006D7A] bg-cyan-50 px-3 py-1 rounded-full mb-2">Red Administrada</span>
+                    <h3 class="font-extrabold text-lg text-slate-800">MediProcesos</h3>
+                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">Administración de beneficios y red médica</p>
+                    <a href="https://drive.google.com/" target="_blank" rel="noopener noreferrer" class="btn-requisitos">
+                        <i class="fa-solid fa-file-pdf"></i> Ver Requisitos
+                    </a>
+                </article>
+
+                <!-- 7. SEGUROS COLUMNA -->
+                <article class="insurer-card" data-nombre="seguros columna micoope" style="--c-accent:#1F7A5E;">
+                    <div class="logo-stage">
+                        <img src="seguros-columna.png" alt="Logo Seguros Columna"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="hidden flex-col items-center justify-center text-[#1F7A5E]">
+                            <i class="fa-solid fa-landmark text-3xl mb-1"></i>
+                            <span class="font-extrabold text-sm">Seguros Columna</span>
+                        </div>
+                    </div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#1F7A5E] bg-emerald-50 px-3 py-1 rounded-full mb-2">Red Administrada</span>
+                    <h3 class="font-extrabold text-lg text-slate-800">Seguros Columna</h3>
+                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">Red MICOOPE · Consulta y hospitalización</p>
+                    <a href="https://drive.google.com/" target="_blank" rel="noopener noreferrer" class="btn-requisitos">
+                        <i class="fa-solid fa-file-pdf"></i> Ver Requisitos
+                    </a>
+                </article>
+
+                <!-- 8. SISA SEGUROS -->
+                <article class="insurer-card" data-nombre="sisa seguros" style="--c-accent:#1877F2;">
+                    <div class="logo-stage">
+                        <img src="sisa-seguros.png" alt="Logo SISA Seguros"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="hidden flex-col items-center justify-center text-[#1877F2]">
+                            <i class="fa-solid fa-shield text-3xl mb-1"></i>
+                            <span class="font-extrabold text-sm">SISA Seguros</span>
+                        </div>
+                    </div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-blue-700 bg-blue-50 px-3 py-1 rounded-full mb-2">Red Administrada</span>
+                    <h3 class="font-extrabold text-lg text-slate-800">SISA Seguros</h3>
+                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">Atención por convenio y autorización</p>
+                    <a href="https://drive.google.com/" target="_blank" rel="noopener noreferrer" class="btn-requisitos">
+                        <i class="fa-solid fa-file-pdf"></i> Ver Requisitos
+                    </a>
+                </article>
+
+                <!-- 9. ASSA SEGUROS -->
+                <article class="insurer-card" data-nombre="assa seguros el leon azulado" style="--c-accent:#07292E;">
+                    <div class="logo-stage">
+                        <img src="assa-seguros.png" alt="Logo ASSA Seguros"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="hidden flex-col items-center justify-center text-[#07292E]">
+                            <i class="fa-solid fa-shield-halved text-3xl mb-1"></i>
+                            <span class="font-extrabold text-sm">ASSA Seguros</span>
+                        </div>
+                    </div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#07292E] bg-slate-100 px-3 py-1 rounded-full mb-2">Red Administrada</span>
+                    <h3 class="font-extrabold text-lg text-slate-800">ASSA Seguros</h3>
+                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">Cobertura médica con validación previa</p>
+                    <a href="https://drive.google.com/" target="_blank" rel="noopener noreferrer" class="btn-requisitos">
+                        <i class="fa-solid fa-file-pdf"></i> Ver Requisitos
+                    </a>
+                </article>
+
+                <!-- 10. FICOHSA SEGUROS -->
+                <article class="insurer-card" data-nombre="ficohsa seguros" style="--c-accent:#008E9F;">
+                    <div class="logo-stage">
+                        <img src="ficohsa-seguros.png" alt="Logo Ficohsa Seguros"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="hidden flex-col items-center justify-center text-[#006D7A]">
+                            <i class="fa-solid fa-building-shield text-3xl mb-1"></i>
+                            <span class="font-extrabold text-sm">Ficohsa Seguros</span>
+                        </div>
+                    </div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#006D7A] bg-cyan-50 px-3 py-1 rounded-full mb-2">Red Administrada</span>
+                    <h3 class="font-extrabold text-lg text-slate-800">Ficohsa Seguros</h3>
+                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">Convenio institucional de salud</p>
+                    <a href="https://drive.google.com/" target="_blank" rel="noopener noreferrer" class="btn-requisitos">
+                        <i class="fa-solid fa-file-pdf"></i> Ver Requisitos
+                    </a>
+                </article>
+
+                <!-- 11. RED CS+ -->
+                <article class="insurer-card" data-nombre="red cs+" style="--c-accent:#008E9F;">
+                    <div class="logo-stage">
+                        <img src="red-cs-mas.png" alt="Logo Red CS+"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="hidden flex-col items-center justify-center text-[#006D7A]">
+                            <i class="fa-solid fa-network-wired text-3xl mb-1"></i>
+                            <span class="font-extrabold text-sm">Red CS+</span>
+                        </div>
+                    </div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#006D7A] bg-cyan-50 px-3 py-1 rounded-full mb-2">Red Administrada</span>
+                    <h3 class="font-extrabold text-lg text-slate-800">Red CS+</h3>
+                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">Red de atención médica afiliada</p>
+                    <a href="https://drive.google.com/" target="_blank" rel="noopener noreferrer" class="btn-requisitos">
+                        <i class="fa-solid fa-file-pdf"></i> Ver Requisitos
+                    </a>
+                </article>
+
+                <!-- 12. RPN -->
+                <article class="insurer-card" data-nombre="rpn red de proveedores negociados" style="--c-accent:#07292E;">
+                    <div class="logo-stage">
+                        <img src="rpn-seguros.png" alt="Logo RPN"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="hidden flex-col items-center justify-center text-[#07292E]">
+                            <i class="fa-solid fa-notes-medical text-3xl mb-1"></i>
+                            <span class="font-extrabold text-sm">RPN</span>
+                        </div>
+                    </div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#07292E] bg-slate-100 px-3 py-1 rounded-full mb-2">Red Administrada</span>
+                    <h3 class="font-extrabold text-lg text-slate-800">RPN</h3>
+                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">Red de Proveedores Negociados</p>
+                    <a href="https://drive.google.com/" target="_blank" rel="noopener noreferrer" class="btn-requisitos">
+                        <i class="fa-solid fa-file-pdf"></i> Ver Requisitos
+                    </a>
+                </article>
+
+                <!-- 13. ROBLERED -->
+                <article class="insurer-card" data-nombre="roblered seguros el roble" style="--c-accent:#F49020;">
+                    <div class="logo-stage">
+                        <img src="roblered.png" alt="Logo RobleRed"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="hidden flex-col items-center justify-center text-[#B36209]">
+                            <i class="fa-solid fa-tree text-3xl mb-1"></i>
+                            <span class="font-extrabold text-sm">RobleRed</span>
+                        </div>
+                    </div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-orange-700 bg-orange-50 px-3 py-1 rounded-full mb-2">Red Administrada</span>
+                    <h3 class="font-extrabold text-lg text-slate-800">RobleRed</h3>
+                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">Red de proveedores de Seguros El Roble</p>
+                    <a href="https://drive.google.com/" target="_blank" rel="noopener noreferrer" class="btn-requisitos">
+                        <i class="fa-solid fa-file-pdf"></i> Ver Requisitos
+                    </a>
+                </article>
 
             </div>
         </section>
 
     </main>
 
+    <script>
+        function filtrarSeguros() {
+            const q = (document.getElementById('buscarSeguro').value || '').toLowerCase().trim();
+            document.querySelectorAll('#gridSeguros .insurer-card').forEach(card => {
+                const texto = (card.dataset.nombre || card.textContent || '').toLowerCase();
+                card.style.display = !q || texto.includes(q) ? '' : 'none';
+            });
+        }
+    </script>
 </body>
 </html>
