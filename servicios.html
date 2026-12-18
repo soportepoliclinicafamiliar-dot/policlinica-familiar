@@ -10,15 +10,10 @@
     GUIA RAPIDA PARA EDITAR SIN SABER PROGRAMACION:
 
     1. Este archivo vive DENTRO de index.html (por eso no lleva menu ni footer).
-    2. ¿DONDE CAMBIAR LOS TEXTOS DE LAS 4 TARJETAS PRINCIPALES?
-       - Busca la "SECCION 2: LAS 4 TARJETAS PRINCIPALES" mas abajo.
-    3. ¿DONDE CAMBIAR HORARIOS, OBJETIVOS O LO QUE INCLUYE CADA MODAL?
-       - Busca la "SECCION 4: INFORMACION EDITABLE DE CADA MODAL (const DATA = ...)".
-       - Solo edita el texto que esta fuera de los simbolos < y >.
-    4. ¿COMO ENLAZA A "ESPECIALIDADES" Y "SEGUROS"?
-       - Los botones internos usan irAModulo('archivo.html') para abrirlos
-         dentro del visor de index.html o de forma directa si abres este
-         archivo por separado.
+    2. Reutiliza los nombres de archivos de nosotros.html y del repositorio
+       para no duplicar imagenes en GitHub.
+    3. Cada tarjeta incluye "Ver Detalles" y "Ver Imágenes", y dentro del
+       modal tambien puedes abrir el carrusel de instalaciones.
     ==========================================================================
     -->
     <title>Servicios | Policlínica Familiar</title>
@@ -27,7 +22,6 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
 
-        /* COLORES OFICIALES DE POLICLINICA FAMILIAR */
         :root {
             --tiffany: #34B78F;
             --tiffany-dark: #1F7A5E;
@@ -46,7 +40,6 @@
         }
         h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; }
 
-        /* ============ ENCABEZADO (HERO) ============ */
         .hero-box {
             background: linear-gradient(135deg, #07292E 0%, #006D7A 58%, #34B78F 100%);
             position: relative;
@@ -62,7 +55,6 @@
             pointer-events: none;
         }
 
-        /* ============ TARJETAS (MISMO DISEÑO Y ANIMACION QUE SEGUROS) ============ */
         .service-card {
             background: #ffffff;
             border: 1px solid #e2e8f0;
@@ -100,8 +92,15 @@
             transform: scale(1.02);
         }
 
-        .btn-card {
+        .card-actions {
             margin-top: auto;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .btn-card {
             width: 100%;
             display: inline-flex;
             align-items: center;
@@ -125,16 +124,44 @@
             transform: translateY(-2px);
         }
 
-        /* ============ MODAL EJECUTIVO ============ */
+        .btn-card-outline {
+            width: 100%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            padding: 0.62rem 1rem;
+            border-radius: 0.85rem;
+            background-color: #f8fafc;
+            color: #07292E;
+            border: 1.5px solid #cbd5e1;
+            font-size: 0.74rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            transition: all 0.22s ease;
+        }
+        .btn-card-outline:hover {
+            border-color: var(--c-accent, #34B78F);
+            background-color: #E9F8F2;
+            color: #1F7A5E;
+            transform: translateY(-1px);
+        }
+
+        /* Modal detalles */
         .modal-backdrop {
             position: fixed; inset: 0;
             background: rgba(7, 41, 46, 0.65);
             backdrop-filter: blur(8px);
             z-index: 100;
             display: flex; align-items: center; justify-content: center;
-            padding: 1rem;
+            padding: 0.75rem;
             opacity: 0; pointer-events: none;
             transition: opacity 0.28s ease;
+        }
+        @media (min-width: 640px) {
+            .modal-backdrop { padding: 1.25rem; }
         }
         .modal-backdrop.active { opacity: 1; pointer-events: auto; }
 
@@ -142,7 +169,7 @@
             background: #ffffff;
             border-radius: 1.75rem;
             width: 100%; max-width: 48rem;
-            max-height: 90vh;
+            max-height: 92vh;
             display: flex; flex-direction: column;
             overflow: hidden;
             box-shadow: 0 35px 80px -20px rgba(7, 41, 46, 0.55);
@@ -154,12 +181,13 @@
         .m-header {
             background: linear-gradient(135deg, var(--m-dark) 0%, var(--m-main) 100%);
             color: #ffffff;
-            padding: 1.5rem 1.75rem;
+            padding: 1.35rem 1.6rem;
             display: flex; align-items: center; gap: 1rem;
         }
         .m-body {
-            padding: 1.75rem;
+            padding: 1.5rem;
             overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
         }
         .m-section-label {
             font-size: 0.7rem;
@@ -205,16 +233,97 @@
             font-size: 0.75rem;
             flex-shrink: 0;
         }
+
+        /* Modal carrusel adaptativo */
+        .gallery-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(7, 41, 46, 0.82);
+            backdrop-filter: blur(8px);
+            z-index: 120;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.28s ease;
+        }
+        @media (min-width: 640px) {
+            .gallery-backdrop { padding: 1.25rem; }
+        }
+        .gallery-backdrop.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .gallery-panel {
+            background: #ffffff;
+            border-radius: 1.5rem;
+            width: 100%;
+            max-width: 62rem;
+            max-height: 94vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 35px 80px -20px rgba(7, 41, 46, 0.7);
+            transform: scale(0.96) translateY(12px);
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .gallery-backdrop.active .gallery-panel {
+            transform: scale(1) translateY(0);
+        }
+        .gallery-scroll {
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            touch-action: pan-y pinch-zoom;
+        }
+        .stage-frame {
+            width: 100%;
+            min-height: 240px;
+            max-height: 60vh;
+            background: #0f172a;
+            border-radius: 1.15rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            padding: 0.5rem;
+        }
+        .stage-frame img {
+            max-width: 100%;
+            max-height: 56vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 0.75rem;
+            touch-action: pinch-zoom pan-y;
+        }
+        .thumb-chip {
+            padding: 0.38rem 0.72rem;
+            border-radius: 0.7rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            border: 1px solid #e2e8f0;
+            background: #f8fafc;
+            color: #475569;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+        }
+        .thumb-chip.active {
+            background: #E9F8F2;
+            color: #1F7A5E;
+            border-color: #34B78F;
+            font-weight: 800;
+        }
     </style>
 </head>
 <body class="p-4 sm:p-6 lg:p-10">
 
     <main class="max-w-6xl mx-auto space-y-8">
 
-        <!-- ================================================================== -->
-        <!-- SECCION 1: ENCABEZADO DE SERVICIOS                                 -->
-        <!-- Que puedes cambiar: El titulo y la descripcion de bienvenida.      -->
-        <!-- ================================================================== -->
+        <!-- SECCION 1: ENCABEZADO DE SERVICIOS -->
         <section class="hero-box rounded-3xl p-7 sm:p-10 shadow-lg text-white">
             <div class="relative z-10 max-w-3xl">
                 <span class="inline-flex items-center gap-2 bg-white/15 border border-white/25 backdrop-blur px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest">
@@ -224,15 +333,12 @@
                     Nuestros Servicios Médicos
                 </h1>
                 <p class="text-emerald-50/90 text-sm sm:text-base mt-2 leading-relaxed">
-                    Selecciona cualquier área para conocer su objetivo, horarios de atención, tipos de procedimientos y requisitos disponibles.
+                    Selecciona cualquier área para conocer su objetivo, horarios de atención, tipos de procedimientos, requisitos o recorrer sus instalaciones.
                 </p>
             </div>
         </section>
 
-        <!-- ================================================================== -->
-        <!-- SECCION 2: LAS 4 TARJETAS PRINCIPALES (DISEÑO UNIFICADO)           -->
-        <!-- Que puedes cambiar: Titulo, etiqueta superior y descripcion breve. -->
-        <!-- ================================================================== -->
+        <!-- SECCION 2: LAS 4 TARJETAS PRINCIPALES -->
         <section>
             <div class="mb-5">
                 <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800">Áreas de Atención</h2>
@@ -240,7 +346,7 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
 
-                <!-- ========== TARJETA 1: CONSULTA EXTERNA ========== -->
+                <!-- TARJETA 1: CONSULTA EXTERNA -->
                 <article class="service-card" style="--c-accent:#34B78F;">
                     <div class="icon-stage bg-emerald-50/70 border border-emerald-100">
                         <i class="fa-solid fa-stethoscope text-3xl text-[#1F7A5E]"></i>
@@ -253,13 +359,19 @@
                     <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">
                         Atención médica programada para diagnóstico, prevención y seguimiento.
                     </p>
-                    <button type="button" onclick="abrirModal('consulta')" class="btn-card">
-                        <i class="fa-solid fa-circle-info"></i>
-                        Ver Detalles
-                    </button>
+                    <div class="card-actions">
+                        <button type="button" onclick="abrirModal('consulta')" class="btn-card">
+                            <i class="fa-solid fa-circle-info"></i>
+                            Ver Detalles
+                        </button>
+                        <button type="button" onclick="abrirGaleria('consulta')" class="btn-card-outline">
+                            <i class="fa-solid fa-images text-[#1F7A5E]"></i>
+                            Ver Imágenes
+                        </button>
+                    </div>
                 </article>
 
-                <!-- ========== TARJETA 2: EMERGENCIA 24/7 ========== -->
+                <!-- TARJETA 2: EMERGENCIA 24/7 -->
                 <article class="service-card" style="--c-accent:#B22625;">
                     <div class="icon-stage bg-[#0f172a]">
                         <i class="fa-solid fa-truck-medical text-3xl text-red-500"></i>
@@ -272,13 +384,19 @@
                     <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">
                         Respuesta médica inmediata y estabilización para urgencias las 24 horas.
                     </p>
-                    <button type="button" onclick="abrirModal('emergencia')" class="btn-card">
-                        <i class="fa-solid fa-circle-info"></i>
-                        Ver Detalles
-                    </button>
+                    <div class="card-actions">
+                        <button type="button" onclick="abrirModal('emergencia')" class="btn-card">
+                            <i class="fa-solid fa-circle-info"></i>
+                            Ver Detalles
+                        </button>
+                        <button type="button" onclick="abrirGaleria('emergencia')" class="btn-card-outline">
+                            <i class="fa-solid fa-images text-[#B22625]"></i>
+                            Ver Imágenes
+                        </button>
+                    </div>
                 </article>
 
-                <!-- ========== TARJETA 3: HOSPITALIZACION ========== -->
+                <!-- TARJETA 3: HOSPITALIZACION -->
                 <article class="service-card" style="--c-accent:#008E9F;">
                     <div class="icon-stage bg-white border border-slate-100">
                         <i class="fa-solid fa-bed-pulse text-3xl text-[#006D7A]"></i>
@@ -291,13 +409,19 @@
                     <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">
                         Atención prequirúrgica, postquirúrgica, obstétrica y médica continua.
                     </p>
-                    <button type="button" onclick="abrirModal('hospitalizacion')" class="btn-card">
-                        <i class="fa-solid fa-circle-info"></i>
-                        Ver Detalles
-                    </button>
+                    <div class="card-actions">
+                        <button type="button" onclick="abrirModal('hospitalizacion')" class="btn-card">
+                            <i class="fa-solid fa-circle-info"></i>
+                            Ver Detalles
+                        </button>
+                        <button type="button" onclick="abrirGaleria('hospitalizacion')" class="btn-card-outline">
+                            <i class="fa-solid fa-images text-[#006D7A]"></i>
+                            Ver Imágenes
+                        </button>
+                    </div>
                 </article>
 
-                <!-- ========== TARJETA 4: SEGUROS MEDICOS ========== -->
+                <!-- TARJETA 4: SEGUROS MEDICOS -->
                 <article class="service-card" style="--c-accent:#F49020;">
                     <div class="icon-stage bg-orange-50/70 border border-orange-100">
                         <i class="fa-solid fa-shield-halved text-3xl text-[#B36209]"></i>
@@ -310,10 +434,12 @@
                     <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">
                         Conoce las aseguradoras con convenio y sus requisitos en PDF.
                     </p>
-                    <button type="button" onclick="abrirModal('seguros')" class="btn-card">
-                        <i class="fa-solid fa-file-shield"></i>
-                        Ver Seguros
-                    </button>
+                    <div class="card-actions">
+                        <button type="button" onclick="abrirModal('seguros')" class="btn-card">
+                            <i class="fa-solid fa-file-shield"></i>
+                            Ver Seguros
+                        </button>
+                    </div>
                 </article>
 
             </div>
@@ -321,9 +447,7 @@
 
     </main>
 
-    <!-- ================================================================== -->
-    <!-- SECCION 3: VENTANA MODAL (SE LLENA AUTOMATICAMENTE AL HACER CLIC)  -->
-    <!-- ================================================================== -->
+    <!-- SECCION 3A: VENTANA MODAL DE DETALLES -->
     <div id="modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
         <div class="modal-panel" id="modalPanel" style="--m-main:#34B78F; --m-dark:#1F7A5E; --m-soft:#E9F8F2;">
             <div class="m-header">
@@ -339,17 +463,99 @@
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
-            <div class="m-body space-y-5" id="modalBody">
-                <!-- Contenido inyectado dinamicamente -->
+            <div class="m-body space-y-5" id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- SECCION 3B: MODAL CARRUSEL DE IMAGENES ADAPTATIVO -->
+    <div id="galleryModal" class="gallery-backdrop" role="dialog" aria-modal="true" aria-labelledby="galTitle">
+        <div class="gallery-panel">
+            <div class="bg-[#07292E] text-white px-5 py-4 flex items-center justify-between gap-3 shrink-0">
+                <div class="min-w-0">
+                    <span id="galEyebrow" class="text-[10px] font-bold uppercase tracking-widest text-[#91CEAA] block">Instalaciones</span>
+                    <h2 id="galTitle" class="text-base sm:text-xl font-extrabold mt-0.5 truncate">Título</h2>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <span id="galCounter" class="text-xs font-bold bg-white/15 px-3 py-1 rounded-full">1 / 1</span>
+                    <button type="button" onclick="cerrarGaleria()" aria-label="Cerrar galería"
+                            class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center transition-colors">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="gallery-scroll p-4 sm:p-6 space-y-4">
+                <div class="stage-frame">
+                    <img id="galImg" src="" alt=""
+                         onerror="this.style.display='none'; document.getElementById('galFallback').classList.remove('hidden'); document.getElementById('galFallback').classList.add('flex');">
+                    <div id="galFallback" class="hidden flex-col items-center justify-center text-center text-slate-200 p-6 gap-2">
+                        <i id="galIcon" class="fa-solid fa-image text-4xl text-[#91CEAA]"></i>
+                        <p id="galFallbackTitle" class="font-bold text-sm sm:text-base">Espacio en preparación</p>
+                        <p id="galFallbackFile" class="text-xs text-slate-400 break-all"></p>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-3">
+                    <button type="button" onclick="moverGaleria(-1)"
+                            class="inline-flex items-center gap-2 bg-[#07292E] hover:bg-[#008E9F] text-white px-4 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider transition-colors">
+                        <i class="fa-solid fa-chevron-left"></i> Anterior
+                    </button>
+                    <button type="button" onclick="moverGaleria(1)"
+                            class="inline-flex items-center gap-2 bg-[#34B78F] hover:bg-[#008E9F] text-white px-4 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider transition-colors">
+                        Siguiente <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-1.5">
+                    <h3 id="galItemTitle" class="font-extrabold text-sm sm:text-base text-[#07292E]"></h3>
+                    <p id="galDesc" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+                </div>
+
+                <div id="galThumbs" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
             </div>
         </div>
     </div>
 
-    <!-- ================================================================== -->
-    <!-- SECCION 4: INFORMACION EDITABLE DE CADA MODAL                      -->
-    <!-- INSTRUCCION: Cambia solo el texto visible dentro de cada bloque.   -->
-    <!-- ================================================================== -->
+    <!-- SECCION 4: INFORMACION EDITABLE DE CADA MODAL Y GALERIA -->
     <script>
+        // Reutiliza los nombres ya existentes en nosotros.html y en el repositorio
+        const GALERIAS_SERVICIOS = {
+            consulta: {
+                etiqueta: 'Galería · Consulta Externa',
+                titulo: 'Instalaciones de Consulta Externa',
+                items: [
+                    { titulo: 'Lobby y Recepción Principal', foto: 'inst-lobby-recepcion.jpg', icono: 'fa-concierge-bell', desc: 'Recepción principal, orientación y registro para pacientes.' },
+                    { titulo: 'Enfermería, Farmacia y Caja', foto: 'inst-enfermeria-farmacia-caja.jpg', icono: 'fa-notes-medical', desc: 'Área integrada para pagos en caja, controles de enfermería y farmacia.' },
+                    { titulo: 'Ingreso a Consulta Externa (Clínicas 1 a 5)', foto: 'inst-consulta-externa.jpg', icono: 'fa-stethoscope', desc: 'Clínicas 1 a 5 de consulta externa. Edita aquí el nombre y especialidad de cada clínica.' },
+                    { titulo: 'Salas de Espera', foto: 'inst-salas-espera-1.jpg', icono: 'fa-chair', desc: 'Salas de espera cómodas para consulta externa.' },
+                    { titulo: 'Área de Juegos para Niños', foto: 'inst-juegos-ninos.jpg', icono: 'fa-shapes', desc: 'Espacio infantil seguro durante la espera.' },
+                    { titulo: 'Sanitarios de Consulta Externa', foto: 'inst-sanitario-accesible.jpg', icono: 'fa-restroom', desc: 'Sanitarios con accesibilidad para silla de ruedas y cambiador de pañales.' }
+                ]
+            },
+            emergencia: {
+                etiqueta: 'Galería · Urgencias y Quirófanos',
+                titulo: 'Emergencia, Quirófanos y Central de Equipos',
+                items: [
+                    { titulo: 'Área de Emergencia 24/7', foto: 'Emergencia.png', icono: 'fa-truck-medical', desc: 'Atención inmediata y estabilización de urgencias las 24 horas.' },
+                    { titulo: 'Quirófano 1 (Procedimientos Mayores)', foto: 'inst-quirofano-1.jpg', icono: 'fa-syringe', desc: 'Sala de operaciones principal, de mayor amplitud para cirugías mayores.' },
+                    { titulo: 'Quirófano 2 (Procedimientos y Parto Natural)', foto: 'inst-quirofano-2.jpg', icono: 'fa-baby', desc: 'Sala con equipamiento equivalente al Quirófano 1, enfocada en procedimientos de menor complejidad y parto natural.' },
+                    { titulo: 'Central de Equipos y Esterilización', foto: 'inst-esterilizacion.jpg', icono: 'fa-pump-medical', desc: 'Esterilización integral del instrumental y material médico.' }
+                ]
+            },
+            hospitalizacion: {
+                etiqueta: 'Galería · Segundo Nivel (Sin Quirófanos)',
+                titulo: 'Instalaciones de Hospitalización',
+                items: [
+                    { titulo: 'Hospitalización General', foto: 'Hospitalización.png', icono: 'fa-bed-pulse', desc: 'Atención continua y seguimiento intrahospitalario.' },
+                    { titulo: 'Recepción y Espera del Segundo Nivel', foto: 'inst-recepcion-n2.jpg', icono: 'fa-hotel', desc: 'Recepción y sala de espera para visitantes y familiares.' },
+                    { titulo: 'Estación de Enfermería', foto: 'inst-estacion-enfermeria.jpg', icono: 'fa-user-nurse', desc: 'Monitoreo y coordinación del cuidado de enfermería.' },
+                    { titulo: 'Habitaciones 1 a 5 (Incluye 202 VIP)', foto: 'inst-habitaciones-n2.jpg', icono: 'fa-bed-pulse', desc: 'Habitaciones 1 a 5; la 202 VIP está equipada para cuidados críticos.' },
+                    { titulo: 'Baños Sanitarios Generales y Privados', foto: 'inst-banos-n2.jpg', icono: 'fa-bath', desc: 'Baño privado en cada habitación y sanitarios generales en el nivel.' },
+                    { titulo: 'Área de Cocina', foto: 'inst-cocina-n2.jpg', icono: 'fa-utensils', desc: 'Preparación de alimentos y dietas hospitalarias.' }
+                ]
+            }
+        };
+
         const DATA = {
             consulta: {
                 eyebrow: 'Servicio Institucional',
@@ -395,6 +601,10 @@
                     </div>
 
                     <div class="pt-2 flex flex-wrap justify-end gap-3 border-t border-slate-100">
+                        <button type="button" onclick="abrirGaleria('consulta')"
+                                class="inline-flex items-center gap-2 bg-[#E9F8F2] hover:bg-[#34B78F] text-[#1F7A5E] hover:text-white border border-[#34B78F]/40 px-5 py-2.5 rounded-xl text-sm font-bold transition-colors">
+                            <i class="fa-solid fa-images"></i> Ver Imágenes de Instalaciones
+                        </button>
                         <a href="especialidades.html" onclick="return irAModulo('especialidades.html')"
                            class="inline-flex items-center gap-2 bg-[#07292E] hover:bg-[#34B78F] text-white px-5 py-2.5 rounded-xl text-sm font-bold transition-colors">
                             <i class="fa-solid fa-list-check"></i> Ver las 9 Especialidades
@@ -437,6 +647,13 @@
                             <div class="m-list-item"><i class="fa-solid fa-circle-exclamation"></i><span><strong>Estabilización y Referencia:</strong> soporte inicial y traslado coordinado si el caso lo amerita.</span></div>
                         </div>
                     </div>
+
+                    <div class="pt-2 flex flex-wrap justify-end gap-3 border-t border-slate-100">
+                        <button type="button" onclick="abrirGaleria('emergencia')"
+                                class="inline-flex items-center gap-2 bg-[#FCEDEB] hover:bg-[#B22625] text-[#7F1A19] hover:text-white border border-red-200 px-5 py-2.5 rounded-xl text-sm font-bold transition-colors">
+                            <i class="fa-solid fa-images"></i> Ver Imágenes de Instalaciones
+                        </button>
+                    </div>
                 `
             },
 
@@ -473,6 +690,13 @@
                             <div class="m-list-item"><i class="fa-solid fa-check"></i><span><strong>Medicina Interna / Observación:</strong> manejo de pacientes con cuadros agudos o crónicos descompensados.</span></div>
                             <div class="m-list-item"><i class="fa-solid fa-check"></i><span><strong>Traumatología:</strong> control post-reducción, osteosíntesis y manejo de lesiones complejas.</span></div>
                         </div>
+                    </div>
+
+                    <div class="pt-2 flex flex-wrap justify-end gap-3 border-t border-slate-100">
+                        <button type="button" onclick="abrirGaleria('hospitalizacion')"
+                                class="inline-flex items-center gap-2 bg-[#E5F4F6] hover:bg-[#008E9F] text-[#005B66] hover:text-white border border-[#008E9F]/30 px-5 py-2.5 rounded-xl text-sm font-bold transition-colors">
+                            <i class="fa-solid fa-images"></i> Ver Imágenes de Instalaciones
+                        </button>
                     </div>
                 `
             },
@@ -515,6 +739,12 @@
         const modalTitle = document.getElementById('modalTitle');
         const modalBody  = document.getElementById('modalBody');
 
+        const galleryModal = document.getElementById('galleryModal');
+        const galImg       = document.getElementById('galImg');
+        const galFallback  = document.getElementById('galFallback');
+        let galeriaActual  = [];
+        let galIndice      = 0;
+
         function abrirModal(clave) {
             const d = DATA[clave];
             if (!d) return;
@@ -534,12 +764,72 @@
 
         function cerrarModal() {
             modal.classList.remove('active');
-            document.body.style.overflow = '';
+            if (!galleryModal.classList.contains('active')) {
+                document.body.style.overflow = '';
+            }
         }
 
-        // Navega hacia otro modulo (funciona dentro de index.html y tambien si se abre directo)
+        function renderGaleria() {
+            if (!galeriaActual.length) return;
+            const item = galeriaActual[galIndice];
+
+            document.getElementById('galCounter').textContent = `${galIndice + 1} / ${galeriaActual.length}`;
+            document.getElementById('galItemTitle').textContent = item.titulo;
+            document.getElementById('galDesc').textContent = item.desc;
+
+            document.getElementById('galIcon').className = `fa-solid ${item.icono || 'fa-image'} text-4xl text-[#91CEAA]`;
+            document.getElementById('galFallbackTitle').textContent = item.titulo;
+            document.getElementById('galFallbackFile').textContent = `Archivo esperado: ${item.foto}`;
+
+            galFallback.classList.add('hidden');
+            galFallback.classList.remove('flex');
+            galImg.style.display = 'block';
+            galImg.src = item.foto;
+            galImg.alt = item.titulo;
+
+            document.getElementById('galThumbs').innerHTML = galeriaActual.map((it, idx) => `
+                <button type="button" onclick="irAGaleria(${idx})"
+                        class="thumb-chip ${idx === galIndice ? 'active' : ''}">
+                    ${idx + 1}. ${it.titulo}
+                </button>
+            `).join('');
+        }
+
+        function abrirGaleria(clave) {
+            const g = GALERIAS_SERVICIOS[clave];
+            if (!g) return;
+
+            document.getElementById('galEyebrow').textContent = g.etiqueta;
+            document.getElementById('galTitle').textContent = g.titulo;
+            galeriaActual = g.items;
+            galIndice = 0;
+
+            renderGaleria();
+            galleryModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function cerrarGaleria() {
+            galleryModal.classList.remove('active');
+            if (!modal.classList.contains('active')) {
+                document.body.style.overflow = '';
+            }
+        }
+
+        function moverGaleria(delta) {
+            if (!galeriaActual.length) return;
+            galIndice = (galIndice + delta + galeriaActual.length) % galeriaActual.length;
+            renderGaleria();
+        }
+
+        function irAGaleria(idx) {
+            galIndice = idx;
+            renderGaleria();
+        }
+
         function irAModulo(archivo) {
             cerrarModal();
+            cerrarGaleria();
             if (window.parent && window.parent !== window && typeof window.parent.cargarModulo === 'function') {
                 window.parent.cargarModulo(archivo);
                 return false;
@@ -551,8 +841,17 @@
         modal.addEventListener('click', (e) => {
             if (e.target === modal) cerrarModal();
         });
+        galleryModal.addEventListener('click', (e) => {
+            if (e.target === galleryModal) cerrarGaleria();
+        });
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && modal.classList.contains('active')) cerrarModal();
+            if (galleryModal.classList.contains('active')) {
+                if (e.key === 'Escape') cerrarGaleria();
+                if (e.key === 'ArrowRight') moverGaleria(1);
+                if (e.key === 'ArrowLeft') moverGaleria(-1);
+            } else if (e.key === 'Escape' && modal.classList.contains('active')) {
+                cerrarModal();
+            }
         });
     </script>
 </body>
