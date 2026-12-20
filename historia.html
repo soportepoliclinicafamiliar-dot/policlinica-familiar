@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--
+    ==========================================================================
+    MODULO: HISTORIA.HTML (LINEA DE TIEMPO INSTITUCIONAL - EMBEBIBLE)
+    ==========================================================================
+    GUIA RAPIDA PARA EDITAR SIN SABER PROGRAMACION:
+
+    1. Este archivo vive DENTRO de index.html (por eso no lleva menu ni footer).
+    2. policlinicacoex.jpeg queda fija de fondo en TODA la pantalla con
+       cortina verde Tiffany.
+    3. La linea de tiempo avanza hacia abajo desde 2019 hasta enero de 2027.
+    ==========================================================================
+    -->
+    <title>Historia | Policlínica Familiar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --tiffany: #34B78F;
+            --menta: #91CEAA;
+            --petroleo: #008E9F;
+            --petroleo-dark: #07292E;
+            --naranja: #F49020;
+        }
+
+        * { -webkit-tap-highlight-color: transparent; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--tiffany);
+            color: #1e293b;
+            margin: 0;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* Fondo fijo en TODA la pantalla con cortina verde Tiffany */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-color: var(--tiffany);
+            background-image:
+                linear-gradient(135deg, rgba(7, 41, 46, 0.72), rgba(52, 183, 143, 0.84)),
+                url("policlinicacoex.jpeg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; }
+
+        .hero-historia {
+            background: linear-gradient(135deg, #07292E 0%, #008E9F 55%, #34B78F 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-historia::before {
+            content: "";
+            position: absolute;
+            top: -80px; right: -80px;
+            width: 260px; height: 260px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(145, 206, 170, 0.24) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        /* Linea vertical */
+        .timeline-wrap {
+            position: relative;
+            padding-left: 2.25rem;
+        }
+        .timeline-wrap::before {
+            content: "";
+            position: absolute;
+            left: 0.72rem;
+            top: 0.5rem;
+            bottom: 0.5rem;
+            width: 4px;
+            border-radius: 999px;
+            background: linear-gradient(180deg, #E9F8F2 0%, #008E9F 55%, #F49020 100%);
+        }
+
+        .timeline-node {
+            position: relative;
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .timeline-node.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -2.25rem;
+            top: 1.35rem;
+            width: 1.55rem;
+            height: 1.55rem;
+            border-radius: 999px;
+            background: #ffffff;
+            border: 4px solid var(--h-accent, #34B78F);
+            box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.35);
+        }
+
+        .historia-card {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            border-left: 5px solid var(--h-accent, #34B78F);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            box-shadow: 0 12px 28px -16px rgba(7, 41, 46, 0.35);
+        }
+
+        .hito-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            color: #07292E;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 0.32rem 0.65rem;
+            border-radius: 999px;
+        }
+
+        .hito-foto {
+            margin-top: 1rem;
+            border-radius: 1rem;
+            overflow: hidden;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            max-height: 240px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.35rem;
+        }
+        .hito-foto img {
+            max-width: 100%;
+            max-height: 224px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 0.7rem;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .timeline-node {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-6 lg:p-10">
+
+    <main class="max-w-4xl mx-auto space-y-8">
+
+        <!-- ENCABEZADO -->
+        <section class="hero-historia rounded-3xl p-7 sm:p-10 text-white shadow-lg">
+            <div class="relative z-10 max-w-2xl">
+                <span class="inline-flex items-center gap-2 bg-white/15 border border-white/25 px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest">
+                    <i class="fa-solid fa-clock-rotate-left text-[#91CEAA]"></i> 2019 – Enero 2027
+                </span>
+                <h1 class="text-3xl sm:text-4xl font-extrabold mt-4 tracking-tight leading-tight">
+                    Nuestra Historia y Expansión
+                </h1>
+                <p class="text-[#E9F8F2] text-sm sm:text-base mt-2 leading-relaxed">
+                    De un espacio de clínicas familiares a un edificio de salud diseñado desde los cimientos para cuidar de cada etapa de la vida.
+                </p>
+            </div>
+        </section>
+
+        <!-- LINEA DE TIEMPO VERTICAL -->
+        <section class="timeline-wrap space-y-6">
+
+            <!-- HITO 1: 2019 -->
+            <article class="timeline-node" style="--h-accent:#34B78F;">
+                <span class="timeline-dot" aria-hidden="true"></span>
+                <div class="historia-card">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-extrabold uppercase tracking-widest text-[#1F7A5E] bg-[#E9F8F2] px-3 py-1 rounded-full">
+                            2019 · Inicio de una historia
+                        </span>
+                        <span class="text-[11px] font-semibold text-slate-500">Eje: Prevención Primaria</span>
+                    </div>
+
+                    <div class="bg-[#F8FAFC] border border-slate-200 rounded-xl p-3.5 mb-3">
+                        <p class="text-sm font-semibold text-[#07292E] leading-relaxed">
+                            Policlínica Familiar inicia con el objetivo de brindar atención oportuna, humana e integral a las familias e individuos, priorizando la prevención, la cercanía y el seguimiento continuo de cada paciente.
+                        </p>
+                    </div>
+
+                    <h2 class="text-lg sm:text-xl font-extrabold text-[#07292E]">
+                        ¿Cómo nace Policlínica Familiar?
+                    </h2>
+                    <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                        La idea nace tomando como referencia el enfoque de atención primaria del sistema de salud cubano: un modelo integral y holístico centrado en la prevención, la educación y el cuidado cercano de la salud familiar, adaptado a las necesidades de nuestra comunidad.
+                    </p>
+
+                    <div class="hito-foto hidden" data-foto-box>
+                        <img src="" alt="Inicio de Policlínica Familiar 2019"
+                             onerror="this.parentElement.classList.add('hidden');">
+                    </div>
+                </div>
+            </article>
+
+            <!-- HITO 2: SEDE INICIAL -->
+            <article class="timeline-node" style="--h-accent:#008E9F;">
+                <span class="timeline-dot" aria-hidden="true"></span>
+                <div class="historia-card">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-extrabold uppercase tracking-widest text-[#006D7A] bg-[#E5F4F6] px-3 py-1 rounded-full">
+                            Primera Etapa · Clínicas Iniciales
+                        </span>
+                        <span class="text-[11px] font-semibold text-slate-500">Cuidado Familiar</span>
+                    </div>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-[#07292E]">
+                        Un Espacio Cercano para la Familia
+                    </h2>
+                    <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                        En nuestra primera sede operamos como un espacio dedicado a clínicas ambulatorias, acompañando la salud materna, infantil y emocional en un ambiente cálido y ordenado.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mt-3.5">
+                        <span class="hito-chip"><i class="fa-solid fa-concierge-bell text-[#008E9F]"></i> Recepción</span>
+                        <span class="hito-chip"><i class="fa-solid fa-baby text-[#008E9F]"></i> Pediatría</span>
+                        <span class="hito-chip"><i class="fa-solid fa-person-pregnant text-[#008E9F]"></i> Obstetricia y Ginecología</span>
+                        <span class="hito-chip"><i class="fa-solid fa-brain text-[#008E9F]"></i> Psicología</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- HITO 3: 2024 PLANIFICACION -->
+            <article class="timeline-node" style="--h-accent:#1F7A5E;">
+                <span class="timeline-dot" aria-hidden="true"></span>
+                <div class="historia-card">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-extrabold uppercase tracking-widest text-[#1F7A5E] bg-[#E9F8F2] px-3 py-1 rounded-full">
+                            2024 · Planificación desde los Cimientos
+                        </span>
+                        <span class="text-[11px] font-semibold text-slate-500">Visión de Futuro</span>
+                    </div>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-[#07292E]">
+                        Diseñado como un Edificio de Salud
+                    </h2>
+                    <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                        A diferencia de otros sanatorios que operan en inmuebles adaptados, en 2024 iniciamos la planificación de un edificio nuevo pensado desde los cimientos exclusivamente para la atención médica. El objetivo fue lograr las comodidades de un hospital pequeño con una infraestructura eficiente, segura y funcional.
+                    </p>
+                </div>
+            </article>
+
+            <!-- HITO 4: 2026 -->
+            <article class="timeline-node" style="--h-accent:#008E9F;">
+                <span class="timeline-dot" aria-hidden="true"></span>
+                <div class="historia-card">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-extrabold uppercase tracking-widest text-[#006D7A] bg-[#E5F4F6] px-3 py-1 rounded-full">
+                            2026 · 7 Años y Crecimiento
+                        </span>
+                        <span class="text-[11px] font-semibold text-slate-500">San Benito, Petén</span>
+                    </div>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-[#07292E]">
+                        Integración de Nutrición y Evolución Digital
+                    </h2>
+                    <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                        Al cumplir 7 años de servicio sumamos la atención de <strong>Nutrición</strong> para fortalecer nuestro enfoque preventivo y renovamos nuestro portal digital, preparando el camino hacia la nueva etapa hospitalaria.
+                    </p>
+                </div>
+            </article>
+
+            <!-- HITO 5: ENERO 2027 -->
+            <article class="timeline-node" style="--h-accent:#F49020;">
+                <span class="timeline-dot" aria-hidden="true"></span>
+                <div class="historia-card">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-extrabold uppercase tracking-widest text-[#C56A0E] bg-[#FEF3E6] px-3 py-1 rounded-full">
+                            Enero 2027 · Nueva Sede y Expansión
+                        </span>
+                        <span class="text-[11px] font-semibold text-slate-500">Próxima Etapa</span>
+                    </div>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-[#07292E]">
+                        Hospitalización, Cirugía, Diagnóstico y Respaldo Total
+                    </h2>
+                    <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                        En enero de 2027 inicia funciones nuestra nueva infraestructura, ampliando la capacidad de respuesta para atender emergencias, hospitalización e intervenciones quirúrgicas de diversas especialidades —incluyendo <strong>cirugía odontológica</strong>— en un entorno cómodo y eficiente.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4 text-xs sm:text-sm">
+                        <div class="bg-[#F8FAFC] border border-slate-200 rounded-xl p-3.5 space-y-1.5">
+                            <div class="font-extrabold text-[#07292E] flex items-center gap-2">
+                                <i class="fa-solid fa-stethoscope text-[#34B78F]"></i> Nuevas Clínicas y Diagnóstico
+                            </div>
+                            <ul class="text-slate-600 space-y-1 text-xs leading-relaxed">
+                                <li>• Medicina Interna y Traumatología</li>
+                                <li>• Clínica de Enfermería y Procedimientos Menores</li>
+                                <li>• Rayos X y Ultrasonido</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-[#F8FAFC] border border-slate-200 rounded-xl p-3.5 space-y-1.5">
+                            <div class="font-extrabold text-[#07292E] flex items-center gap-2">
+                                <i class="fa-solid fa-solar-panel text-[#F49020]"></i> Infraestructura Eficiente
+                            </div>
+                            <ul class="text-slate-600 space-y-1 text-xs leading-relaxed">
+                                <li>• Manejo eficiente y purificación de agua</li>
+                                <li>• Energía solar + planta eléctrica de combustible</li>
+                                <li>• Cocina hospitalaria y parqueo amplio</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+        </section>
+
+    </main>
+
+    <script>
+        const nodos = document.querySelectorAll('.timeline-node');
+        if ('IntersectionObserver' in window) {
+            const obs = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+            nodos.forEach(n => obs.observe(n));
+        } else {
+            nodos.forEach(n => n.classList.add('visible'));
+        }
+
+        document.querySelectorAll('[data-foto-box] img').forEach(img => {
+            const src = (img.getAttribute('src') || '').trim();
+            if (src) img.parentElement.classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
