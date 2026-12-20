@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--
+    ==========================================================================
+    MODULO: TECNOLOGIA.HTML (CATALOGO VISUAL DE EQUIPO MEDICO - EMBEBIBLE)
+    ==========================================================================
+    GUIA RAPIDA PARA EDITAR SIN SABER PROGRAMACION:
+
+    1. Este archivo vive DENTRO de index.html (por eso no lleva menu ni footer).
+    2. Es un catalogo informativo tipo vitrina (sin precios ni compras).
+    3. Guarda las imagenes en la misma carpeta del proyecto con los nombres
+       indicados en cada tarjeta (ej. tech-planta-respaldo-cargador.png).
+    ==========================================================================
+    -->
+    <title>Tecnología Médica | Policlínica Familiar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --tiffany: #34B78F;
+            --menta: #91CEAA;
+            --petroleo: #008E9F;
+            --petroleo-dark: #07292E;
+            --naranja: #F49020;
+        }
+
+        * { -webkit-tap-highlight-color: transparent; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+            margin: 0;
+        }
+        h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; }
+
+        .hero-tech {
+            background: linear-gradient(135deg, #07292E 0%, #008E9F 60%, #34B78F 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-tech::before {
+            content: "";
+            position: absolute;
+            top: -80px; right: -80px;
+            width: 260px; height: 260px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(145, 206, 170, 0.24) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .filter-chip {
+            padding: 0.5rem 0.95rem;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #334155;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .filter-chip:hover {
+            border-color: #008E9F;
+            color: #008E9F;
+        }
+        .filter-chip.active {
+            background: #07292E;
+            color: #ffffff;
+            border-color: #07292E;
+        }
+
+        .catalog-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 1.5rem;
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 8px 24px -16px rgba(7, 41, 46, 0.2);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.28s ease,
+                        border-color 0.28s ease;
+        }
+        .catalog-card:hover {
+            transform: translateY(-5px);
+            border-color: #34B78F;
+            box-shadow: 0 22px 38px -18px rgba(7, 41, 46, 0.26);
+        }
+
+        .media-stage {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            border-radius: 1.1rem;
+            background: linear-gradient(180deg, #f8fafc 0%, #eef6f7 100%);
+            border: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 0.75rem;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            position: relative;
+        }
+        .media-stage img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 0.65rem;
+            transition: transform 0.3s ease;
+        }
+        .catalog-card:hover .media-stage img {
+            transform: scale(1.03);
+        }
+
+        .btn-inspect {
+            margin-top: auto;
+            width: 100%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            padding: 0.68rem 1rem;
+            border-radius: 0.85rem;
+            background: #07292E;
+            color: #ffffff;
+            font-size: 0.76rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.22s ease, transform 0.2s ease;
+        }
+        .btn-inspect:hover {
+            background: #008E9F;
+            transform: translateY(-1px);
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(7, 41, 46, 0.74);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+        .modal-backdrop.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-panel {
+            background: #ffffff;
+            border-radius: 1.5rem;
+            width: 100%;
+            max-width: 46rem;
+            max-height: 92vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 35px 80px -20px rgba(7, 41, 46, 0.65);
+        }
+        .modal-body {
+            padding: 1.5rem;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .modal-img-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 1.15rem;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            max-height: 46vh;
+        }
+        .modal-img-box img {
+            max-width: 100%;
+            max-height: 42vh;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-6 lg:p-10">
+
+    <main class="max-w-6xl mx-auto space-y-8">
+
+        <!-- ENCABEZADO -->
+        <section class="hero-tech rounded-3xl p-7 sm:p-10 text-white shadow-lg">
+            <div class="relative z-10 max-w-3xl">
+                <span class="inline-flex items-center gap-2 bg-white/15 border border-white/25 px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest">
+                    <i class="fa-solid fa-microscope text-[#91CEAA]"></i> Catálogo Institucional
+                </span>
+                <h1 class="text-3xl sm:text-4xl font-extrabold mt-4 tracking-tight leading-tight">
+                    Tecnología Médica
+                </h1>
+                <p class="text-[#E9F8F2] text-sm sm:text-base mt-2 leading-relaxed">
+                    Conoce de forma clara y sencilla el equipo con el que contamos para evaluar, diagnosticar, esterilizar y respaldar tu salud.
+                </p>
+            </div>
+        </section>
+
+        <!-- FILTROS Y BUSCADOR -->
+        <section class="space-y-5">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div id="filtros-bar" class="flex flex-wrap gap-2">
+                    <button type="button" class="filter-chip active" data-cat="todos" onclick="seleccionarCategoria('todos')">Todos</button>
+                    <button type="button" class="filter-chip" data-cat="monitoreo" onclick="seleccionarCategoria('monitoreo')">Monitoreo y Emergencia</button>
+                    <button type="button" class="filter-chip" data-cat="diagnostico" onclick="seleccionarCategoria('diagnostico')">Diagnóstico y Especialidades</button>
+                    <button type="button" class="filter-chip" data-cat="quirofano" onclick="seleccionarCategoria('quirofano')">Quirófano y Hospitalización</button>
+                    <button type="button" class="filter-chip" data-cat="esterilizacion" onclick="seleccionarCategoria('esterilizacion')">Esterilización</button>
+                    <button type="button" class="filter-chip" data-cat="respaldo" onclick="seleccionarCategoria('respaldo')">Respaldo y Seguridad</button>
+                </div>
+
+                <div class="relative w-full lg:w-72">
+                    <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input id="buscadorEquipo" type="search" oninput="renderCatalogo()"
+                           placeholder="Buscar equipo..."
+                           class="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-[#008E9F]">
+                </div>
+            </div>
+
+            <!-- VITRINA -->
+            <div id="catalogo-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+
+    </main>
+
+    <!-- MODAL DETALLE DE EQUIPO -->
+    <div id="equipoModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="eqTitle">
+        <div class="modal-panel">
+            <div class="bg-[#07292E] text-white px-5 py-4 flex items-center justify-between gap-3 shrink-0">
+                <div class="min-w-0">
+                    <span id="eqBadge" class="text-[10px] font-bold uppercase tracking-widest text-[#91CEAA] block">Categoría</span>
+                    <h2 id="eqTitle" class="text-base sm:text-xl font-extrabold mt-0.5 truncate">Equipo</h2>
+                </div>
+                <button type="button" onclick="cerrarEquipoModal()" aria-label="Cerrar"
+                        class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center transition-colors shrink-0">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="eqBody" class="modal-body space-y-4"></div>
+        </div>
+    </div>
+
+    <script>
+        const EQUIPOS_DATA = [
+            // Monitoreo y Emergencia
+            {
+                id: 'monitor-signos',
+                categoria: 'monitoreo',
+                etiqueta: 'Monitoreo y Emergencia',
+                nombre: 'Monitor de signos vitales',
+                paraQueSirve: 'Monitorearemos tus signos vitales en tiempo real con equipos actualizados y eficientes para cuidar tu salud.',
+                area: 'Emergencia, Hospitalización y Quirófano',
+                foto: 'tech-monitor-signos.jpeg',
+                icono: 'fa-heart-pulse'
+            },
+            {
+                id: 'bomba-infusion',
+                categoria: 'monitoreo',
+                etiqueta: 'Monitoreo y Emergencia',
+                nombre: 'Bomba de infusión continua',
+                paraQueSirve: 'Administra líquidos, sueros y medicamentos por vía intravenosa, en la dosis exacta y al ritmo programado, para mayor seguridad.',
+                area: 'Hospitalización y Emergencia, Quirófanos',
+                foto: 'tech-bomba-infusion.png',
+                icono: 'fa-syringe'
+            },
+            {
+                id: 'desfibrilador',
+                categoria: 'monitoreo',
+                etiqueta: 'Monitoreo y Emergencia',
+                nombre: 'Desfibrilador',
+                paraQueSirve: 'Evalúa el ritmo cardíaco y aplica una descarga controlada para ayudar a restablecer el latido normal en emergencias.',
+                area: 'Emergencia 24/7',
+                foto: 'tech-desfibrilador.png',
+                icono: 'fa-bolt'
+            },
+            {
+                id: 'electrocardiograma',
+                categoria: 'monitoreo',
+                etiqueta: 'Monitoreo y Emergencia',
+                nombre: 'Electrocardiograma',
+                paraQueSirve: 'Registra la actividad eléctrica del corazón de forma rápida y sin dolor para detectar alteraciones o apoyar controles preventivos.',
+                area: 'Consulta y Emergencia',
+                foto: 'tech-electrocardiograma.png',
+                icono: 'fa-notes-medical'
+            },
+            {
+                id: 'carro-emergencias',
+                categoria: 'monitoreo',
+                etiqueta: 'Monitoreo y Emergencia',
+                nombre: 'Carro de emergencias',
+                paraQueSirve: 'Reúne de forma ordenada medicamentos, insumos y equipo vital listos para actuar de inmediato ante cualquier urgencia.',
+                area: 'Emergencia y Hospitalización',
+                foto: 'tech-carro-emergencias.png',
+                icono: 'fa-kit-medical'
+            },
+            {
+                id: 'esfigmomanometro-digital',
+                categoria: 'monitoreo',
+                etiqueta: 'Monitoreo y Emergencia',
+                nombre: 'Esfigmomanómetro digital',
+                paraQueSirve: 'Mide la presión arterial de manera automática, rápida y cómoda durante la consulta o el control diario.',
+                area: 'Clínicas y Enfermería',
+                foto: 'tech-esfigmomanometro-digital.png',
+                icono: 'fa-gauge-high'
+            },
+            {
+                id: 'laringoscopio',
+                categoria: 'monitoreo',
+                etiqueta: 'Monitoreo y Emergencia',
+                nombre: 'Laringoscopio',
+                paraQueSirve: 'Ilumina y permite visualizar las vías respiratorias para asegurar una ventilación oportuna en urgencias o cirugías.',
+                area: 'Emergencia y Quirófano',
+                foto: 'tech-laringoscopio.png',
+                icono: 'fa-lungs'
+            },
+            {
+                id: 'ventilador-signos-vitales',
+                categoria: 'monitoreo',
+                etiqueta: 'Monitoreo y Emergencia',
+                nombre: 'Ventilador de signos vitales',
+                paraQueSirve: 'Asiste o reemplaza temporalmente la respiración con control preciso de oxígeno en situaciones críticas o anestesia.',
+                area: 'Atención Crítica y Quirófano',
+                foto: 'tech-ventilador-signos-vitales.png',
+                icono: 'fa-wind'
+            },
+
+            // Diagnóstico y Especialidades
+            {
+                id: 'rayos-x',
+                categoria: 'diagnostico',
+                etiqueta: 'Diagnóstico y Especialidades',
+                nombre: 'Máquina de rayos X',
+                paraQueSirve: 'Obtiene imágenes rápidas de huesos, tórax y estructuras internas para orientar el diagnóstico médico.',
+                area: 'Área de Imagen',
+                foto: 'tech-rayos-x.png',
+                icono: 'fa-x-ray'
+            },
+            {
+                id: 'ultrasonido',
+                categoria: 'diagnostico',
+                etiqueta: 'Diagnóstico y Especialidades',
+                nombre: 'Ultrasonido',
+                paraQueSirve: 'Muestra órganos, tejidos y controles obstétricos en tiempo real mediante ondas de sonido, sin radiación.',
+                area: 'Diagnóstico y Ginecología',
+                foto: 'tech-ultrasonido.png',
+                icono: 'fa-wave-square'
+            },
+            {
+                id: 'doppler-fetal',
+                categoria: 'diagnostico',
+                etiqueta: 'Diagnóstico y Especialidades',
+                nombre: 'Doppler fetal',
+                paraQueSirve: 'Permite escuchar y verificar los latidos del corazón del bebé de forma segura durante el control prenatal.',
+                area: 'Obstetricia y Control Prenatal',
+                foto: 'tech-doppler-fetal.png',
+                icono: 'fa-baby'
+            },
+            {
+                id: 'torre-histeroscopia',
+                categoria: 'diagnostico',
+                etiqueta: 'Diagnóstico y Especialidades',
+                nombre: 'Torre de histeroscopia',
+                paraQueSirve: 'Facilita examinar el interior del útero con alta definición y enfoque mínimamente invasivo.',
+                area: 'Ginecología Especializada',
+                foto: 'tech-torre-histeroscopia.png',
+                icono: 'fa-video'
+            },
+            {
+                id: 'colposcopia',
+                categoria: 'diagnostico',
+                etiqueta: 'Diagnóstico y Especialidades',
+                nombre: 'Máquina de colposcopía',
+                paraQueSirve: 'Amplía y detalla el cuello uterino para apoyar la detección temprana y la prevención ginecológica.',
+                area: 'Ginecología Preventiva',
+                foto: 'tech-colposcopia.png',
+                icono: 'fa-magnifying-glass-plus'
+            },
+            {
+                id: 'otoscopio',
+                categoria: 'diagnostico',
+                etiqueta: 'Diagnóstico y Especialidades',
+                nombre: 'Otoscopio',
+                paraQueSirve: 'Permite revisar el canal auditivo y el tímpano con luz y aumento para detectar infecciones o molestias.',
+                area: 'Consulta General y Pediatría',
+                foto: 'tech-otoscopio.png',
+                icono: 'fa-ear-listen'
+            },
+
+            // Quirófano y Hospitalización
+            {
+                id: 'lampara-cielitica',
+                categoria: 'quirofano',
+                etiqueta: 'Quirófano y Hospitalización',
+                nombre: 'Lámpara cielítica',
+                paraQueSirve: 'Brinda iluminación quirúrgica intensa y sin sombras para una visibilidad clara durante las intervenciones.',
+                area: 'Quirófano',
+                foto: 'tech-lampara-cielitica.png',
+                icono: 'fa-lightbulb'
+            },
+            {
+                id: 'maquina-anestesia',
+                categoria: 'quirofano',
+                etiqueta: 'Quirófano y Hospitalización',
+                nombre: 'Máquina de anestesia',
+                paraQueSirve: 'Administra gases anestésicos y oxígeno de forma controlada mientras se monitorea al paciente en cirugía.',
+                area: 'Quirófano',
+                foto: 'tech-maquina-anestesia.png',
+                icono: 'fa-mask-ventilator'
+            },
+            {
+                id: 'maquina-anestesia-portatil',
+                categoria: 'quirofano',
+                etiqueta: 'Quirófano y Hospitalización',
+                nombre: 'Máquina de anestesia portátil',
+                paraQueSirve: 'Ofrece soporte anestésico compacto y móvil para procedimientos específicos o áreas de apoyo.',
+                area: 'Procedimientos y Quirófano',
+                foto: 'tech-maquina-anestesia-portatil.png',
+                icono: 'fa-briefcase-medical'
+            },
+            {
+                id: 'mesa-quirurgica-electrica',
+                categoria: 'quirofano',
+                etiqueta: 'Quirófano y Hospitalización',
+                nombre: 'Mesa quirúrgica eléctrica',
+                paraQueSirve: 'Ajusta con precisión la postura del paciente mediante motores para mayor comodidad y seguridad quirúrgica.',
+                area: 'Quirófano Principal',
+                foto: 'tech-mesa-quirurgica-electrica.png',
+                icono: 'fa-bed-pulse'
+            },
+            {
+                id: 'mesa-quirurgica-manual',
+                categoria: 'quirofano',
+                etiqueta: 'Quirófano y Hospitalización',
+                nombre: 'Mesa quirúrgica manual',
+                paraQueSirve: 'Proporciona estabilidad mecánica confiable para cirugías y procedimientos complementarios.',
+                area: 'Quirófano / Procedimientos',
+                foto: 'tech-mesa-quirurgica-manual.png',
+                icono: 'fa-hospital-user'
+            },
+            {
+                id: 'camillas-estacionarias',
+                categoria: 'quirofano',
+                etiqueta: 'Quirófano y Hospitalización',
+                nombre: 'Camillas estacionarias',
+                paraQueSirve: 'Aseguran el descanso, evaluación y recuperación cómoda de los pacientes durante su estancia.',
+                area: 'Hospitalización y Observación',
+                foto: 'tech-camillas-estacionarias.png',
+                icono: 'fa-bed'
+            },
+
+            // Esterilización
+            {
+                id: 'autoclave-esterilizacion',
+                categoria: 'esterilizacion',
+                etiqueta: 'Esterilización',
+                nombre: 'Autoclave para esterilización',
+                paraQueSirve: 'Elimina microorganismos del instrumental médico y quirúrgico mediante vapor a alta presión y temperatura.',
+                area: 'Central de Esterilización',
+                foto: 'tech-autoclave-esterilizacion.png',
+                icono: 'fa-temperature-high'
+            },
+            {
+                id: 'ollas-esterilizacion',
+                categoria: 'esterilizacion',
+                etiqueta: 'Esterilización',
+                nombre: 'Ollas para esterilización',
+                paraQueSirve: 'Apoyan los procesos térmicos de desinfección y esterilización segura de material clínico.',
+                area: 'Central de Esterilización',
+                foto: 'tech-ollas-esterilizacion.png',
+                icono: 'fa-fire-burner'
+            },
+            {
+                id: 'compresor-secado-instrumental',
+                categoria: 'esterilizacion',
+                etiqueta: 'Esterilización',
+                nombre: 'Compresor para secado de instrumental',
+                paraQueSirve: 'Suministra aire limpio para secar por completo el instrumental tras el lavado, evitando humedad antes de esterilizar.',
+                area: 'Central de Esterilización',
+                foto: 'tech-compresor-secado-instrumental.png',
+                icono: 'fa-fan'
+            },
+
+            // Respaldo y Seguridad
+            {
+                id: 'banco-baterias-solares',
+                categoria: 'respaldo',
+                etiqueta: 'Respaldo y Seguridad',
+                nombre: 'Banco de baterías solares',
+                paraQueSirve: 'Almacena energía solar para mantener encendidas las áreas críticas sin interrupciones.',
+                area: 'Infraestructura Energética',
+                foto: 'tech-banco-baterias-solares.png',
+                icono: 'fa-car-battery'
+            },
+            {
+                id: 'planta-respaldo-cargador',
+                categoria: 'respaldo',
+                etiqueta: 'Respaldo y Seguridad',
+                nombre: 'Planta eléctrica de respaldo (cargador solar)',
+                paraQueSirve: 'Planta compacta utilizada exclusivamente para recargar las baterías solares cuando se requiere, reduciendo de forma relativa la contaminación frente a una planta grande.',
+                area: 'Respaldo Energético Eficiente',
+                foto: 'tech-planta-respaldo-cargador.png',
+                icono: 'fa-charging-station'
+            },
+            {
+                id: 'compresor-grado-medico',
+                categoria: 'respaldo',
+                etiqueta: 'Respaldo y Seguridad',
+                nombre: 'Compresor grado médico',
+                paraQueSirve: 'Entrega aire limpio y controlado para el funcionamiento seguro de equipos médicos y de apoyo clínico.',
+                area: 'Soporte Técnico Médico',
+                foto: 'tech-compresor-grado-medico.png',
+                icono: 'fa-wind'
+            },
+            {
+                id: 'sistema-vigilancia',
+                categoria: 'respaldo',
+                etiqueta: 'Respaldo y Seguridad',
+                nombre: 'Sistema de vigilancia',
+                paraQueSirve: 'Monitorea accesos y áreas comunes las 24 horas para resguardar la tranquilidad de pacientes y personal.',
+                area: 'Seguridad Institucional',
+                foto: 'tech-sistema-vigilancia.png',
+                icono: 'fa-video'
+            }
+        ];
+
+        let categoriaActiva = 'todos';
+
+        function seleccionarCategoria(cat) {
+            categoriaActiva = cat;
+            document.querySelectorAll('#filtros-bar .filter-chip').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.cat === cat);
+            });
+            renderCatalogo();
+        }
+
+        function renderCatalogo() {
+            const q = (document.getElementById('buscadorEquipo').value || '').toLowerCase().trim();
+            const filtrados = EQUIPOS_DATA.filter(eq => {
+                const matchCat = categoriaActiva === 'todos' || eq.categoria === categoriaActiva;
+                const matchTexto = !q || `${eq.nombre} ${eq.etiqueta} ${eq.paraQueSirve}`.toLowerCase().includes(q);
+                return matchCat && matchTexto;
+            });
+
+            const grid = document.getElementById('catalogo-grid');
+            if (!filtrados.length) {
+                grid.innerHTML = `<div class="col-span-full bg-white border border-slate-200 rounded-2xl p-8 text-center text-slate-500 text-sm">No se encontraron equipos con ese filtro.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtrados.map(eq => {
+                const idxOriginal = EQUIPOS_DATA.findIndex(item => item.id === eq.id);
+                return `
+                    <article class="catalog-card">
+                        <div class="media-stage" onclick="abrirEquipoModal(${idxOriginal})">
+                            <img src="${eq.foto}" alt="${eq.nombre}"
+                                 onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');">
+                            <div class="hidden flex-col items-center justify-center text-center text-[#07292E] gap-2 p-4">
+                                <i class="fa-solid ${eq.icono} text-4xl text-[#008E9F]"></i>
+                                <span class="text-xs font-extrabold">${eq.nombre}</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-[#1F7A5E] bg-[#E9F8F2] px-3 py-1 rounded-full">
+                                ${eq.etiqueta}
+                            </span>
+                            <span class="text-[11px] text-slate-400 font-medium truncate">${eq.area}</span>
+                        </div>
+                        <h3 class="font-extrabold text-lg text-[#07292E] leading-snug">${eq.nombre}</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-2 mb-5 leading-relaxed">${eq.paraQueSirve}</p>
+                        <button type="button" onclick="abrirEquipoModal(${idxOriginal})" class="btn-inspect">
+                            <i class="fa-solid fa-eye"></i> Ver Ficha
+                        </button>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        const eqModal = document.getElementById('equipoModal');
+
+        function abrirEquipoModal(idx) {
+            const eq = EQUIPOS_DATA[idx];
+            if (!eq) return;
+
+            document.getElementById('eqBadge').textContent = eq.etiqueta;
+            document.getElementById('eqTitle').textContent = eq.nombre;
+            document.getElementById('eqBody').innerHTML = `
+                <div class="modal-img-box">
+                    <img src="${eq.foto}" alt="${eq.nombre}"
+                         onerror="this.parentElement.innerHTML='<div class=\\'py-10 text-center text-slate-500\\'><i class=\\'fa-solid ${eq.icono} text-4xl text-[#008E9F] mb-2\\'></i><div class=\\'text-sm font-bold\\'>${eq.nombre}</div></div>';">
+                </div>
+                <div class="bg-[#F8FAFC] border border-slate-200 rounded-2xl p-4 space-y-2">
+                    <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#008E9F]">¿Para qué sirve?</div>
+                    <p class="text-sm text-slate-700 leading-relaxed">${eq.paraQueSirve}</p>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 pt-1">
+                    <span><strong class="text-[#07292E]">Área:</strong> ${eq.area}</span>
+                    <span class="bg-[#E9F8F2] text-[#1F7A5E] font-bold px-3 py-1 rounded-full">Equipo Institucional</span>
+                </div>
+            `;
+
+            eqModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function cerrarEquipoModal() {
+            eqModal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        eqModal.addEventListener('click', (e) => {
+            if (e.target === eqModal) cerrarEquipoModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && eqModal.classList.contains('active')) cerrarEquipoModal();
+        });
+
+        renderCatalogo();
+    </script>
+</body>
+</html>
