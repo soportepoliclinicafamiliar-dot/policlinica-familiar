@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--
+    ==========================================================================
+    MODULO: POLICLINICA-TV.HTML (CANAL INSTITUCIONAL UNIFORME - EMBEBIBLE)
+    ==========================================================================
+    GUIA RAPIDA PARA MIGRAR A YOUTUBE SIN PERDER TUS 5 VIDEOS:
+
+    1. Tus 5 videos actuales se mantienen intactos en VIDEOS_TV.
+    2. Cuando subas un video a YouTube, pega su ID en youtubeId: 'XXXX' (o la
+       URL completa en embedUrl: 'https://www.youtube.com/embed/XXXX').
+    3. Si agregas una fila temporal para probar YouTube, eliminala cuando
+       ya esten listos los videos oficiales.
+    ==========================================================================
+    -->
+    <title>Policlínica Familiar TV | Policlínica Familiar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --tiffany: #34B78F;
+            --menta: #91CEAA;
+            --petroleo: #008E9F;
+            --petroleo-dark: #07292E;
+            --naranja: #F49020;
+        }
+
+        * { -webkit-tap-highlight-color: transparent; }
+        html { min-height: 100%; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--tiffany);
+            color: #1e293b;
+            margin: 0;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* Fondo fijo en TODA la pantalla con cortina verde Tiffany */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-color: var(--tiffany);
+            background-image:
+                linear-gradient(135deg, rgba(7, 41, 46, 0.72), rgba(52, 183, 143, 0.84)),
+                url("policlinicacoex.jpeg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; }
+
+        .hero-tv {
+            background: linear-gradient(135deg, #07292E 0%, #008E9F 60%, #34B78F 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-tv::before {
+            content: "";
+            position: absolute;
+            top: -80px; right: -80px;
+            width: 260px; height: 260px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(145, 206, 170, 0.24) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .filter-chip {
+            padding: 0.5rem 0.95rem;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            background: rgba(255, 255, 255, 0.92);
+            color: #07292E;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .filter-chip:hover { border-color: #07292E; background: #ffffff; }
+        .filter-chip.active { background: #07292E; color: #ffffff; border-color: #07292E; }
+
+        .tv-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.75);
+            border-radius: 1.5rem;
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.95rem;
+            height: 100%;
+            box-shadow: 0 12px 28px -16px rgba(7, 41, 46, 0.35);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .tv-card:hover {
+            transform: translateY(-4px);
+            border-color: #34B78F;
+            box-shadow: 0 20px 36px -18px rgba(7, 41, 46, 0.42);
+        }
+
+        /* Altura uniforme en TODAS las miniaturas */
+        .thumb-box {
+            position: relative;
+            width: 100%;
+            height: 220px;
+            border-radius: 1.15rem;
+            overflow: hidden;
+            background: linear-gradient(145deg, #07292E 0%, #0d464f 100%);
+            cursor: pointer;
+        }
+        .thumb-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            opacity: 0.55;
+            transition: transform 0.35s ease;
+        }
+        .tv-card:hover .thumb-box img { transform: scale(1.04); }
+
+        .thumb-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(7, 41, 46, 0.22) 0%, rgba(7, 41, 46, 0.82) 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+            padding: 1rem;
+            text-align: center;
+            color: #ffffff;
+        }
+
+        .play-pill {
+            width: 54px;
+            height: 54px;
+            border-radius: 999px;
+            background: #34B78F;
+            color: #07292E;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+        }
+
+        .meta-compact {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 1rem;
+            padding: 0.95rem 1.05rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            flex: 1;
+        }
+        .meta-label {
+            font-size: 0.68rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #008E9F;
+            display: block;
+        }
+
+        .btn-desc {
+            align-self: flex-start;
+            margin-top: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #07292E;
+            background: #e9f8f2;
+            border: 1px solid #b7e4d3;
+            padding: 0.42rem 0.85rem;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+        .btn-desc:hover {
+            background: #07292E;
+            color: #ffffff;
+            border-color: #07292E;
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(7, 41, 46, 0.76);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.85rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.22s ease;
+        }
+        .modal-backdrop.active { opacity: 1; pointer-events: auto; }
+        .modal-panel {
+            background: #ffffff;
+            border-radius: 1.5rem;
+            width: 100%;
+            max-width: 42rem;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 30px 70px -20px rgba(7, 41, 46, 0.65);
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-6 lg:p-10">
+
+    <main class="max-w-6xl mx-auto space-y-8">
+
+        <!-- ENCABEZADO -->
+        <section class="hero-tv rounded-3xl p-7 sm:p-10 text-white shadow-lg">
+            <div class="relative z-10 max-w-3xl">
+                <span class="inline-flex items-center gap-2 bg-white/15 border border-white/25 px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest">
+                    <i class="fa-solid fa-tv text-[#91CEAA]"></i> Canal Institucional
+                </span>
+                <h1 class="text-3xl sm:text-4xl font-extrabold mt-4 tracking-tight leading-tight">
+                    Policlínica Familiar TV
+                </h1>
+                <p class="text-[#E9F8F2] text-sm sm:text-base mt-2 leading-relaxed">
+                    Mensajes, cápsulas informativas y conferencias de nuestro equipo.
+                </p>
+            </div>
+        </section>
+
+        <!-- FILTROS Y BUSCADOR -->
+        <section class="space-y-5">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div id="filtros-tv" class="flex flex-wrap gap-2">
+                    <button type="button" class="filter-chip active" data-cat="todos" onclick="seleccionarCategoriaTV('todos')">Todos</button>
+                    <button type="button" class="filter-chip" data-cat="informativo" onclick="seleccionarCategoriaTV('informativo')">Informativos</button>
+                    <button type="button" class="filter-chip" data-cat="educativo" onclick="seleccionarCategoriaTV('educativo')">Educativos</button>
+                    <button type="button" class="filter-chip" data-cat="conferencia" onclick="seleccionarCategoriaTV('conferencia')">Conferencias</button>
+                </div>
+
+                <div class="relative w-full lg:w-72">
+                    <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input id="buscadorTV" type="search" oninput="renderVideosTV()"
+                           placeholder="Buscar por título o autor..."
+                           class="w-full pl-9 pr-4 py-2 rounded-xl border border-white/60 bg-white/95 text-sm focus:outline-none focus:border-[#07292E]">
+                </div>
+            </div>
+
+            <!-- GRILLA UNIFORME -->
+            <div id="tv-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch"></div>
+        </section>
+
+    </main>
+
+    <!-- MODAL DESCRIPCION / REPRODUCTOR -->
+    <div id="tvModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="tvModalTitle">
+        <div class="modal-panel">
+            <div class="bg-[#07292E] text-white px-5 py-4 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                    <span id="tvModalBadge" class="text-[10px] font-bold uppercase tracking-widest text-[#91CEAA] block">Canal</span>
+                    <h2 id="tvModalTitle" class="text-base sm:text-lg font-extrabold mt-0.5 truncate">Video</h2>
+                </div>
+                <button type="button" onclick="cerrarTVModal()" aria-label="Cerrar"
+                        class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center transition-colors shrink-0">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="tvModalBody" class="p-5 space-y-4"></div>
+        </div>
+    </div>
+
+    <script>
+        const VIDEOS_TV = [
+            {
+                id: 'video-dra-fong',
+                categoria: 'informativo',
+                etiqueta: 'Informativo',
+                plataforma: 'YouTube (pendiente migrar)',
+                youtubeId: '', // Pega aqui el ID de YouTube cuando lo subas
+                embedUrl: '',  // Opcional: https://www.youtube.com/embed/ID
+                miniatura: 'tv-dra-fong.jpg',
+                titulo: 'La salud no tiene horario',
+                descripcion: 'Mensaje sobre la ampliación de nuestra capacidad de atención para brindar mayor tranquilidad y bienestar a las familias peteneras en esta nueva etapa.',
+                autores: 'Dra. Fong',
+                urlOriginal: 'https://www.facebook.com/share/p/1Hdz5gz5nb/'
+            },
+            {
+                id: 'video-dr-palma',
+                categoria: 'informativo',
+                etiqueta: 'Informativo',
+                plataforma: 'YouTube (pendiente migrar)',
+                youtubeId: '',
+                embedUrl: '',
+                miniatura: 'tv-dr-palma.jpg',
+                titulo: 'Más de siete años escribiendo historia en Petén',
+                descripcion: 'Reflexión sobre la trayectoria y la confianza de las familias que inspiran el próximo gran paso de Policlínica Familiar.',
+                autores: 'Dr. Palma',
+                urlOriginal: 'https://www.facebook.com/share/r/1A7e547oyV/'
+            },
+            {
+                id: 'video-lic-tzul',
+                categoria: 'educativo',
+                etiqueta: 'Educativo',
+                plataforma: 'YouTube (pendiente migrar)',
+                youtubeId: '',
+                embedUrl: '',
+                miniatura: 'tv-lic-tzul.jpg',
+                titulo: 'Calidad médica en los pequeños detalles',
+                descripcion: 'Enfoque en el trato amable, respetuoso y la vocación de enfermería como esencia constante de nuestra nueva etapa.',
+                autores: 'Lic. David Tzul',
+                urlOriginal: 'https://www.facebook.com/share/r/1Fo2Batixw/'
+            },
+            {
+                id: 'video-dra-galvez',
+                categoria: 'educativo',
+                etiqueta: 'Educativo',
+                plataforma: 'YouTube (pendiente migrar)',
+                youtubeId: '',
+                embedUrl: '',
+                miniatura: 'tv-dra-galvez.jpg',
+                titulo: 'Inspirados por el bienestar de nuestras familias',
+                descripcion: 'Mensaje sobre el cuidado de los hijos, la tranquilidad familiar y el acompañamiento profesional que impulsa nuestro crecimiento.',
+                autores: 'Dra. Gálvez',
+                urlOriginal: 'https://www.facebook.com/share/r/1ATytWSLAJ/'
+            },
+            {
+                id: 'video-equipo-completo',
+                categoria: 'conferencia',
+                etiqueta: 'Conferencia',
+                plataforma: 'YouTube (pendiente migrar)',
+                youtubeId: '',
+                embedUrl: '',
+                miniatura: 'tv-equipo-completo.jpg',
+                titulo: 'Diferentes especialidades, un mismo compromiso',
+                descripcion: 'Presentación conjunta del equipo médico y de enfermería unido por un mismo propósito para las familias de Petén.',
+                autores: 'Dra. Fong, Dr. Palma, Lic. David Tzul y Dra. Gálvez',
+                urlOriginal: 'https://www.facebook.com/share/r/1ExUseMBVa/'
+            }
+            /*
+             * TODO (TEMPORAL): Fila de prueba para YouTube.
+             * Cuando ya tengas los 5 videos subidos en YouTube, elimina este bloque.
+             * {
+             *     id: 'prueba-yt',
+             *     categoria: 'informativo',
+             *     etiqueta: 'Prueba YT',
+             *     plataforma: 'YouTube',
+             *     youtubeId: 'TU_ID_AQUI',
+             *     embedUrl: '',
+             *     miniatura: 'policlinicacoex.jpeg',
+             *     titulo: 'Video de prueba en YouTube',
+             *     descripcion: 'Fila temporal para verificar la reproducción embebida.',
+             *     autores: 'Equipo Policlínica Familiar',
+             *     urlOriginal: ''
+             * }
+             */
+        ];
+
+        let catTVActiva = 'todos';
+
+        function obtenerEmbedYoutube(v) {
+            if (v.embedUrl) return v.embedUrl;
+            const cleanId = (v.youtubeId || '').trim();
+            return cleanId ? `https://www.youtube.com/embed/${cleanId}` : '';
+        }
+
+        function obtenerMiniatura(v) {
+            const cleanId = (v.youtubeId || '').trim();
+            if (cleanId) return `https://img.youtube.com/vi/${cleanId}/hqdefault.jpg`;
+            return v.miniatura || 'policlinicacoex.jpeg';
+        }
+
+        function seleccionarCategoriaTV(cat) {
+            catTVActiva = cat;
+            document.querySelectorAll('#filtros-tv .filter-chip').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.cat === cat);
+            });
+            renderVideosTV();
+        }
+
+        function renderVideosTV() {
+            const q = (document.getElementById('buscadorTV').value || '').toLowerCase().trim();
+            const filtrados = VIDEOS_TV.filter(v => {
+                const matchCat = catTVActiva === 'todos' || v.categoria === catTVActiva;
+                const matchTexto = !q || `${v.titulo} ${v.descripcion} ${v.autores} ${v.etiqueta} ${v.plataforma}`.toLowerCase().includes(q);
+                return matchCat && matchTexto;
+            });
+
+            const grid = document.getElementById('tv-grid');
+            if (!filtrados.length) {
+                grid.innerHTML = `<div class="col-span-full bg-white/95 border border-slate-200 rounded-2xl p-8 text-center text-slate-500 text-sm">No se encontraron videos con ese filtro.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtrados.map(v => {
+                const idx = VIDEOS_TV.findIndex(item => item.id === v.id);
+                const thumb = obtenerMiniatura(v);
+                const tieneEmbed = Boolean(obtenerEmbedYoutube(v));
+
+                return `
+                    <article class="tv-card">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-[#1F7A5E] bg-[#E9F8F2] px-3 py-1 rounded-full">
+                                ${v.etiqueta}
+                            </span>
+                            <span class="text-[11px] font-semibold text-slate-500 flex items-center gap-1.5">
+                                <i class="fa-brands ${tieneEmbed ? 'fa-youtube text-red-600' : 'fa-facebook text-[#008E9F]'}"></i> ${tieneEmbed ? 'YouTube' : v.plataforma}
+                            </span>
+                        </div>
+
+                        <div class="thumb-box" onclick="abrirTVModal(${idx})">
+                            <img src="${thumb}" alt="${v.titulo}" onerror="this.src='policlinicacoex.jpeg';">
+                            <div class="thumb-overlay">
+                                <span class="play-pill"><i class="fa-solid fa-play ml-0.5"></i></span>
+                                <span class="text-xs font-bold tracking-wide">${tieneEmbed ? 'Reproducir aquí' : 'Ver respaldo en Facebook'}</span>
+                            </div>
+                        </div>
+
+                        <div class="meta-compact">
+                            <div>
+                                <span class="meta-label">Título</span>
+                                <h2 class="font-extrabold text-base text-[#07292E] leading-snug">${v.titulo}</h2>
+                            </div>
+                            <div>
+                                <span class="meta-label">Autores del video</span>
+                                <p class="text-xs sm:text-sm font-semibold text-slate-700 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-user-doctor text-[#34B78F] shrink-0"></i>
+                                    <span>${v.autores}</span>
+                                </p>
+                            </div>
+                            <button type="button" onclick="abrirTVModal(${idx})" class="btn-desc">
+                                <i class="fa-solid fa-circle-info"></i> Ver descripción
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        const tvModal = document.getElementById('tvModal');
+
+        function abrirTVModal(idx) {
+            const v = VIDEOS_TV[idx];
+            if (!v) return;
+
+            const embedUrl = obtenerEmbedYoutube(v);
+            document.getElementById('tvModalBadge').textContent = `${v.etiqueta} · ${embedUrl ? 'YouTube' : v.plataforma}`;
+            document.getElementById('tvModalTitle').textContent = v.titulo;
+
+            const reproductorHtml = embedUrl
+                ? `<div class="relative w-full aspect-video rounded-xl overflow-hidden bg-[#07292E]">
+                       <iframe src="${embedUrl}" title="${v.titulo}" class="w-full h-full border-0"
+                               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                               allowfullscreen></iframe>
+                   </div>`
+                : `<div class="rounded-xl bg-[#07292E] text-white p-5 text-center space-y-2.5">
+                       <div class="text-xs text-[#91CEAA] font-bold uppercase tracking-wider">Pendiente de subir a YouTube</div>
+                       <p class="text-xs text-white/80 max-w-md mx-auto">
+                           Cuando agregues su <strong>youtubeId</strong> reproducirá aquí sin salir del portal. Mientras tanto, puedes abrir el respaldo en Facebook:
+                       </p>
+                       ${v.urlOriginal ? `<a href="${v.urlOriginal}" target="_blank" rel="noopener noreferrer"
+                          class="inline-flex items-center gap-2 bg-[#34B78F] hover:bg-[#2aa07c] text-[#07292E] font-extrabold text-xs px-4 py-2.5 rounded-full transition-colors">
+                           <i class="fa-brands fa-facebook-f"></i> Abrir respaldo en Facebook
+                       </a>` : ''}
+                   </div>`;
+
+            document.getElementById('tvModalBody').innerHTML = `
+                ${reproductorHtml}
+                <div class="bg-[#F8FAFC] border border-slate-200 rounded-xl p-4 space-y-2">
+                    <span class="meta-label">Descripción</span>
+                    <p class="text-sm text-slate-700 leading-relaxed">${v.descripcion}</p>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+                    <span><strong class="text-[#07292E]">Autores:</strong> ${v.autores}</span>
+                    ${v.urlOriginal ? `<a href="${v.urlOriginal}" target="_blank" rel="noopener noreferrer" class="font-bold text-[#008E9F] hover:underline">Respaldo Facebook <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a>` : ''}
+                </div>
+            `;
+
+            tvModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function cerrarTVModal() {
+            tvModal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        tvModal.addEventListener('click', (e) => { if (e.target === tvModal) cerrarTVModal(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && tvModal.classList.contains('active')) cerrarTVModal(); });
+
+        renderVideosTV();
+    </script>
+</body>
+</html>
