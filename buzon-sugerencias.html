@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buzón de Sugerencias | Policlínica Familiar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+        :root { --tiffany: #34B78F; --petroleo: #008E9F; --petroleo-dark: #07292E; }
+        html { min-height: 100%; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--tiffany);
+            color: #1e293b;
+            margin: 0;
+            min-height: 100vh;
+            position: relative;
+        }
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-color: var(--tiffany);
+            background-image:
+                linear-gradient(135deg, rgba(7, 41, 46, 0.72), rgba(52, 183, 143, 0.84)),
+                url("policlinicacoex.jpeg");
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+            pointer-events: none;
+        }
+        h1, h2, h3 { font-family: 'Montserrat', sans-serif; }
+        .card-glass {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.75);
+            border-radius: 1.5rem;
+            box-shadow: 0 18px 40px -20px rgba(7, 41, 46, 0.45);
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-6 lg:p-10">
+    <main class="max-w-3xl mx-auto space-y-6">
+        <section class="rounded-3xl p-7 sm:p-9 text-white shadow-lg"
+                 style="background: linear-gradient(135deg, #07292E 0%, #008E9F 60%, #34B78F 100%);">
+            <span class="inline-flex items-center gap-2 bg-white/15 border border-white/25 px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest">
+                <i class="fa-solid fa-envelope-open-text text-[#91CEAA]"></i> Participación Ciudadana
+            </span>
+            <h1 class="text-2xl sm:text-4xl font-extrabold mt-3">Buzón de Sugerencias</h1>
+            <p class="text-[#E9F8F2] text-sm sm:text-base mt-2">
+                Tu opinión nos ayuda a mejorar cada día. Puedes enviar tu comentario de forma anónima o dejar un número de contacto opcional como sugerencia.
+            </p>
+        </section>
+
+        <section class="card-glass p-6 sm:p-8">
+            <form id="buzonForm" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-[#07292E] mb-1.5">Tipo de mensaje</label>
+                        <select id="tipo" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:border-[#008E9F]">
+                            <option value="Sugerencia">Sugerencia</option>
+                            <option value="Felicitación">Felicitación</option>
+                            <option value="Queja / Observación">Queja / Observación</option>
+                            <option value="Consulta">Consulta</option>
+                            <option value="Otro">Otro</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-[#07292E] mb-1.5">Área relacionada</label>
+                        <select id="area" onchange="toggleAreaOtro()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:border-[#008E9F]">
+                            <option value="Recepción y Caja">Recepción y Caja</option>
+                            <option value="Consulta Externa">Consulta Externa</option>
+                            <option value="Emergencia 24/7">Emergencia 24/7</option>
+                            <option value="Hospitalización">Hospitalización</option>
+                            <option value="Farmacia / Enfermería">Farmacia / Enfermería</option>
+                            <option value="General">General</option>
+                            <option value="Otro">Otro</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="campoAreaOtro" class="hidden">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-[#07292E] mb-1.5">Especifica el área (opcional)</label>
+                    <input id="areaOtro" type="text" placeholder="Ej. Laboratorio, Parqueo, Limpieza..."
+                           class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#008E9F]">
+                </div>
+
+                <label class="flex items-center gap-2.5 text-sm text-slate-700 cursor-pointer pt-1">
+                    <input id="anonimo" type="checkbox" checked onchange="toggleContacto()" class="rounded border-slate-300 text-[#008E9F]">
+                    <span>Enviar de forma anónima (recomendado)</span>
+                </label>
+
+                <div id="camposContacto" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-[#07292E] mb-1.5">Nombre (opcional)</label>
+                        <input id="nombreContacto" type="text" placeholder="Ej. María López"
+                               class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#008E9F]">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-[#07292E] mb-1.5">Número de contacto opcional (sugerencia)</label>
+                        <input id="telefonoCorreo" type="text" placeholder="Ej. WhatsApp 5555-0000 o correo"
+                               class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#008E9F]">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-[#07292E] mb-1.5">Comentario o sugerencia *</label>
+                    <textarea id="comentario" rows="5" required placeholder="Escribe aquí tu mensaje con detalle..."
+                              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#008E9F]"></textarea>
+                </div>
+
+                <div id="estadoEnvio" class="hidden rounded-xl p-3.5 text-sm font-medium"></div>
+
+                <button id="btnEnviar" type="submit"
+                        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#07292E] hover:bg-[#008E9F] text-white font-bold text-sm px-6 py-3 rounded-xl transition-colors">
+                    <i class="fa-solid fa-paper-plane"></i> Enviar mensaje
+                </button>
+            </form>
+        </section>
+    </main>
+
+    <script>
+        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxSVTfLOC-DXBMo5gbEApZJAcZcPDvgosrKcQduEOKlnJIT_kufwgAgB9DhV8i6eVbQ1w/exec';
+
+        function toggleContacto() {
+            const esAnonimo = document.getElementById('anonimo').checked;
+            document.getElementById('camposContacto').classList.toggle('hidden', esAnonimo);
+        }
+
+        function toggleAreaOtro() {
+            const esOtro = document.getElementById('area').value === 'Otro';
+            document.getElementById('campoAreaOtro').classList.toggle('hidden', !esOtro);
+        }
+
+        document.getElementById('buzonForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('btnEnviar');
+            const estado = document.getElementById('estadoEnvio');
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Enviando...';
+
+            const areaSeleccionada = document.getElementById('area').value;
+            const areaDetalle = document.getElementById('areaOtro').value.trim();
+            const areaFinal = (areaSeleccionada === 'Otro' && areaDetalle) ? `Otro: ${areaDetalle}` : areaSeleccionada;
+
+            const payload = {
+                tipo: document.getElementById('tipo').value,
+                area: areaFinal,
+                anonimo: document.getElementById('anonimo').checked,
+                nombreContacto: document.getElementById('nombreContacto').value,
+                telefonoCorreo: document.getElementById('telefonoCorreo').value,
+                comentario: document.getElementById('comentario').value
+            };
+
+            try {
+                await fetch(APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+
+                estado.className = 'rounded-xl p-3.5 text-sm font-medium bg-[#E9F8F2] text-[#07292E] border border-[#91CEAA]';
+                estado.textContent = '¡Gracias! Tu mensaje fue enviado correctamente al buzón institucional.';
+                estado.classList.remove('hidden');
+                e.target.reset();
+                toggleContacto();
+                toggleAreaOtro();
+            } catch (err) {
+                estado.className = 'rounded-xl p-3.5 text-sm font-medium bg-red-50 text-red-700 border border-red-200';
+                estado.textContent = 'No se pudo enviar el mensaje. Intenta de nuevo en unos minutos.';
+                estado.classList.remove('hidden');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Enviar mensaje';
+            }
+        });
+    </script>
+</body>
+</html>
