@@ -30,8 +30,10 @@
        - PARA CAMBIAR EL NUMERO DE LA TARJETA:
          Editalo en la pildora <span> de la tarjeta en la SECCION 2.
 
-    4. ¿COMO CAMBIAR LA IMAGEN DE LA ESPECIALIDAD?
-       - En la SECCION 1 busca src="Imagen3.png" y pon el nombre exacto de
+    4. ¿COMO CAMBIAR LA IMAGEN DE FONDO O LA ESPECIALIDAD?
+       - Fondo/cortina: en body::before cambia url("coex_pediatria.jpg") y el
+         gradiente verde Tiffany/Petróleo.
+       - En la SECCION 1 busca src="Pediátrica.png" y pon el nombre exacto de
          tu imagen (guardada en la misma carpeta del proyecto).
     ==========================================================================
     -->
@@ -42,24 +44,46 @@
         @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
 
         :root {
+            --tiffany: #34B78F;
+            --petroleo: #008E9F;
+            --petroleo-deep: #07292E;
             --accent: #29A8C4;
             --accent-soft: #E8F6FA;
             --accent-dark: #1B7A90;
-            --petroleo-deep: #07292E;
         }
 
         * { -webkit-tap-highlight-color: transparent; }
+        html { min-height: 100%; }
         body {
             font-family: 'Inter', sans-serif;
-            background: #f1f5f9;
+            background-color: var(--tiffany);
             color: #1e293b;
             margin: 0;
+            min-height: 100vh;
+            position: relative;
+        }
+        /* Foto de fondo + cortina/velo verde Tiffany/Petróleo */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-color: var(--tiffany);
+            background-image:
+                linear-gradient(135deg, rgba(7, 41, 46, 0.72), rgba(0, 142, 159, 0.68) 52%, rgba(52, 183, 143, 0.80)),
+                url("coex_pediatria.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: -1;
+            pointer-events: none;
         }
         h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; }
 
         /* ============ ENCABEZADO (HERO) ============ */
         .hero-box {
-            background: linear-gradient(135deg, #07292E 0%, #1B7A90 55%, #29A8C4 100%);
+            background: linear-gradient(135deg, rgba(7, 41, 46, 0.90) 0%, rgba(27, 122, 144, 0.86) 55%, rgba(41, 168, 196, 0.84) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.22);
             position: relative;
             overflow: hidden;
         }
@@ -85,8 +109,9 @@
 
         /* ============ TARJETAS (MISMO DISEÑO Y ANIMACION QUE LOS DEMAS MODULOS) ============ */
         .info-card {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.75);
             border-radius: 1.5rem;
             padding: 1.5rem;
             display: flex;
@@ -96,12 +121,12 @@
             transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
                         box-shadow 0.3s ease,
                         border-color 0.3s ease;
-            box-shadow: 0 4px 18px -12px rgba(7, 41, 46, 0.12);
+            box-shadow: 0 14px 30px -16px rgba(7, 41, 46, 0.38);
         }
         .info-card:hover {
             transform: translateY(-6px);
             border-color: var(--c-accent, #29A8C4);
-            box-shadow: 0 22px 38px -18px rgba(7, 41, 46, 0.22);
+            box-shadow: 0 22px 38px -18px rgba(7, 41, 46, 0.45);
         }
 
         .icon-stage {
@@ -276,7 +301,7 @@
         <!-- ================================================================== -->
         <section>
             <div class="mb-5">
-                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800">Cartera de Atención</h2>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-white drop-shadow-sm">Cartera de Atención</h2>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -359,7 +384,7 @@
         <!-- BOTON PARA REGRESAR A ESPECIALIDADES -->
         <div class="pt-2">
             <a href="especialidades.html" onclick="return irAModulo('especialidades.html')"
-               class="inline-flex items-center gap-2 bg-[#07292E] hover:bg-[#29A8C4] text-white px-5 py-2.5 rounded-xl text-sm font-bold transition-colors shadow-sm">
+               class="inline-flex items-center gap-2 bg-[#07292E] hover:bg-[#29A8C4] text-white px-5 py-2.5 rounded-xl text-sm font-bold transition-colors shadow-sm border border-white/15">
                 <i class="fa-solid fa-arrow-left"></i> Regresar a Especialidades
             </a>
         </div>
