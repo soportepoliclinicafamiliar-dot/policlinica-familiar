@@ -10,15 +10,17 @@
     GUIA RAPIDA PARA EDITAR SIN SABER PROGRAMACION:
 
     1. Este archivo vive DENTRO de index.html (por eso no lleva menu ni footer).
-    2. ¿COMO CAMBIAR LA IMAGEN DE UNA ESPECIALIDAD?
+    2. Fondo/cortina: usa servios_varios.png con velo amarillo pastel suave
+       y traslúcido (#FFF6CC / #FDE68A / #FFFBEB).
+    3. ¿COMO CAMBIAR LA IMAGEN DE UNA ESPECIALIDAD?
        - Busca la tarjeta y cambia el nombre dentro de src="nombre.png"
          (asegurate de que la imagen este en la misma carpeta del proyecto).
        - Si una imagen aun no existe o falla al cargar, el codigo muestra
          automaticamente el icono de respaldo para que nunca quede vacio.
-    3. ¿COMO CAMBIAR EL TEXTO O LA DESCRIPCION?
+    4. ¿COMO CAMBIAR EL TEXTO O LA DESCRIPCION?
        - Edita solo lo que esta entre las etiquetas <h3>...</h3> (titulo)
          y <p>...</p> (descripcion corta).
-    4. ¿COMO AGREGAR UNA NUEVA ESPECIALIDAD?
+    5. ¿COMO AGREGAR UNA NUEVA ESPECIALIDAD?
        - Copia una tarjeta completa desde <article ...> hasta </article>.
        - Pegala antes del cierre del div grid.
        - Cambia el color (--c-accent), la imagen (src), el titulo, la
@@ -31,27 +33,52 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
 
-        /* COLORES OFICIALES DE POLICLINICA FAMILIAR */
+        /* COLORES OFICIALES DE POLICLINICA FAMILIAR + CORTINA AMARILLO PASTEL */
         :root {
             --tiffany: #34B78F;
             --tiffany-dark: #1F7A5E;
             --petroleo: #008E9F;
             --petroleo-deep: #07292E;
             --naranja: #F49020;
+            --amarillo-pastel: #FFF6CC;
+            --amarillo-suave: #FDE68A;
+            --amarillo-crema: #FFFBEB;
         }
 
         * { -webkit-tap-highlight-color: transparent; }
+        html { min-height: 100%; }
         body {
             font-family: 'Inter', sans-serif;
-            background: #f1f5f9;
+            background-color: var(--amarillo-crema);
             color: #1e293b;
             margin: 0;
+            min-height: 100vh;
+            position: relative;
         }
+
+        /* Foto de fondo + cortina amarillo pastel suave y traslúcida */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-color: rgba(255, 246, 204, 0.35);
+            background-image:
+                linear-gradient(135deg, rgba(253, 230, 138, 0.36), rgba(255, 251, 235, 0.72) 52%, rgba(255, 246, 204, 0.42)),
+                url("servicios_varios.jpeg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: -1;
+            pointer-events: none;
+        }
+
         h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; }
 
         /* ============ ENCABEZADO (HERO) ============ */
         .hero-box {
-            background: linear-gradient(135deg, #07292E 0%, #1F7A5E 58%, #34B78F 100%);
+            background: linear-gradient(135deg, rgba(7, 41, 46, 0.90) 0%, rgba(31, 122, 94, 0.86) 58%, rgba(52, 183, 143, 0.82) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.28);
             position: relative;
             overflow: hidden;
         }
@@ -61,14 +88,15 @@
             top: -80px; right: -80px;
             width: 260px; height: 260px;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(255,255,255,0.16) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(255,255,255,0.18) 0%, transparent 70%);
             pointer-events: none;
         }
 
         /* ============ TARJETAS (MISMO DISEÑO Y ANIMACION QUE SEGUROS Y SERVICIOS) ============ */
         .specialty-card {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
+            background: rgba(255, 255, 255, 0.84);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.82);
             border-radius: 1.5rem;
             padding: 1.5rem;
             display: flex;
@@ -78,12 +106,12 @@
             transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
                         box-shadow 0.3s ease,
                         border-color 0.3s ease;
-            box-shadow: 0 4px 18px -12px rgba(7, 41, 46, 0.12);
+            box-shadow: 0 10px 26px -14px rgba(7, 41, 46, 0.24);
         }
         .specialty-card:hover {
             transform: translateY(-6px);
             border-color: var(--c-accent, #34B78F);
-            box-shadow: 0 22px 38px -18px rgba(7, 41, 46, 0.22);
+            box-shadow: 0 22px 38px -18px rgba(7, 41, 46, 0.32);
         }
 
         .img-stage {
@@ -159,15 +187,15 @@
         <!-- SECCION 2: ESPECIALIDADES E INTERCONSULTAS (DISEÑO UNIFICADO)      -->
         <!-- ================================================================== -->
         <section>
-            <div class="mb-5">
-                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800">Nuestras Especialidades</h2>
+            <div class="mb-5 inline-flex items-center bg-[#07292E]/75 backdrop-blur-sm px-4 py-1.5 rounded-xl border border-white/20">
+                <h2 class="text-xl sm:text-2xl font-extrabold text-white">Nuestras Especialidades</h2>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
 
                 <!-- 1. GINECOLOGIA -->
                 <article class="specialty-card" style="--c-accent:#E2557F;">
-                    <div class="img-stage bg-[#FDEDF2] border border-pink-100">
+                    <div class="img-stage bg-[#FDEDF2]/90 border border-pink-100">
                         <img src="ginecología.png" alt="Ginecología"
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="hidden flex-col items-center justify-center text-[#E2557F]">
@@ -179,7 +207,7 @@
                         Salud de la Mujer
                     </span>
                     <h3 class="font-extrabold text-lg text-slate-800">Ginecología</h3>
-                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">
+                    <p class="text-xs text-slate-600 mt-1.5 mb-5 leading-relaxed">
                         Salud integral de la mujer, control preventivo y diagnóstico oportuno.
                     </p>
                     <a href="ginecologia.html" onclick="return irAModulo('ginecologia.html')" class="btn-card">
@@ -189,7 +217,7 @@
 
                 <!-- 2. OBSTETRICIA -->
                 <article class="specialty-card" style="--c-accent:#F49020;">
-                    <div class="img-stage bg-[#FEF3E6] border border-orange-100">
+                    <div class="img-stage bg-[#FEF3E6]/90 border border-orange-100">
                         <img src="obstetricia.png" alt="Obstetricia"
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="hidden flex-col items-center justify-center text-[#C56A0E]">
@@ -201,7 +229,7 @@
                         Materno-Fetal
                     </span>
                     <h3 class="font-extrabold text-lg text-slate-800">Obstetricia</h3>
-                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">
+                    <p class="text-xs text-slate-600 mt-1.5 mb-5 leading-relaxed">
                         Acompañamiento completo durante el embarazo, parto y puerperio.
                     </p>
                     <a href="Obstetricia.html" onclick="return irAModulo('Obstetricia.html')" class="btn-card">
@@ -211,7 +239,7 @@
 
                 <!-- 3. PEDIATRIA -->
                 <article class="specialty-card" style="--c-accent:#29A8C4;">
-                    <div class="img-stage bg-[#E8F6FA] border border-cyan-100">
+                    <div class="img-stage bg-[#E8F6FA]/90 border border-cyan-100">
                         <img src="pediatría.png" alt="Pediatría"
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="hidden flex-col items-center justify-center text-[#1B7A90]">
@@ -223,7 +251,7 @@
                         Atención Infantil
                     </span>
                     <h3 class="font-extrabold text-lg text-slate-800">Pediatría</h3>
-                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">
+                    <p class="text-xs text-slate-600 mt-1.5 mb-5 leading-relaxed">
                         Control del crecimiento y desarrollo integral de niños y adolescentes.
                     </p>
                     <a href="pediatria.html" onclick="return irAModulo('pediatria.html')" class="btn-card">
@@ -233,7 +261,7 @@
 
                 <!-- 4. MEDICINA GENERAL / FAMILIAR -->
                 <article class="specialty-card" style="--c-accent:#34B78F;">
-                    <div class="img-stage bg-[#E9F8F2] border border-emerald-100">
+                    <div class="img-stage bg-[#E9F8F2]/90 border border-emerald-100">
                         <img src="general.png" alt="Medicina General / Familiar"
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="hidden flex-col items-center justify-center text-[#1F7A5E]">
@@ -245,7 +273,7 @@
                         Atención Primaria
                     </span>
                     <h3 class="font-extrabold text-lg text-slate-800">Medicina General / Familiar</h3>
-                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">
+                    <p class="text-xs text-slate-600 mt-1.5 mb-5 leading-relaxed">
                         Atención primaria preventiva, diagnóstico inicial y cuidado familiar.
                     </p>
                     <a href="general.html" onclick="return irAModulo('general.html')" class="btn-card">
@@ -255,7 +283,7 @@
 
                 <!-- 5. MEDICINA INTERNA -->
                 <article class="specialty-card" style="--c-accent:#008E9F;">
-                    <div class="img-stage bg-[#E5F4F6] border border-teal-100">
+                    <div class="img-stage bg-[#E5F4F6]/90 border border-teal-100">
                         <img src="Interna.png" alt="Medicina Interna"
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="hidden flex-col items-center justify-center text-[#006D7A]">
@@ -267,7 +295,7 @@
                         Paciente Adulto
                     </span>
                     <h3 class="font-extrabold text-lg text-slate-800">Medicina Interna</h3>
-                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">
+                    <p class="text-xs text-slate-600 mt-1.5 mb-5 leading-relaxed">
                         Manejo integral de enfermedades crónicas y del paciente adulto.
                     </p>
                     <a href="interna.html" onclick="return irAModulo('interna.html')" class="btn-card">
@@ -277,7 +305,7 @@
 
                 <!-- 6. TRAUMATOLOGIA -->
                 <article class="specialty-card" style="--c-accent:#6C63E0;">
-                    <div class="img-stage bg-[#EEEDFB] border border-indigo-100">
+                    <div class="img-stage bg-[#EEEDFB]/90 border border-indigo-100">
                         <img src="Traumatología.png" alt="Traumatología"
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="hidden flex-col items-center justify-center text-[#4842B0]">
@@ -289,7 +317,7 @@
                         Sistema Óseo
                     </span>
                     <h3 class="font-extrabold text-lg text-slate-800">Traumatología</h3>
-                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">
+                    <p class="text-xs text-slate-600 mt-1.5 mb-5 leading-relaxed">
                         Diagnóstico y tratamiento de lesiones del sistema músculo-esquelético.
                     </p>
                     <a href="traumatologia.html" onclick="return irAModulo('traumatologia.html')" class="btn-card">
@@ -299,7 +327,7 @@
 
                 <!-- 7. CIRUGIA -->
                 <article class="specialty-card" style="--c-accent:#E4574C;">
-                    <div class="img-stage bg-[#FCEDEB] border border-red-100">
+                    <div class="img-stage bg-[#FCEDEB]/90 border border-red-100">
                         <img src="Cirugía.png" alt="Cirugía"
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="hidden flex-col items-center justify-center text-[#A83028]">
@@ -311,7 +339,7 @@
                         Área Quirúrgica
                     </span>
                     <h3 class="font-extrabold text-lg text-slate-800">Cirugía</h3>
-                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">
+                    <p class="text-xs text-slate-600 mt-1.5 mb-5 leading-relaxed">
                         Procedimientos quirúrgicos con equipo especializado y seguimiento post-operatorio.
                     </p>
                     <a href="cirugia.html" onclick="return irAModulo('cirugia.html')" class="btn-card">
@@ -321,7 +349,7 @@
 
                 <!-- 8. NUTRICION -->
                 <article class="specialty-card" style="--c-accent:#74B33C;">
-                    <div class="img-stage bg-[#F1F8E9] border border-lime-100">
+                    <div class="img-stage bg-[#F1F8E9]/90 border border-lime-100">
                         <img src="Nutrición.png" alt="Nutrición"
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="hidden flex-col items-center justify-center text-[#4F7D26]">
@@ -333,7 +361,7 @@
                         Salud Alimentaria
                     </span>
                     <h3 class="font-extrabold text-lg text-slate-800">Nutrición</h3>
-                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">
+                    <p class="text-xs text-slate-600 mt-1.5 mb-5 leading-relaxed">
                         Planes alimentarios personalizados y seguimiento nutricional continuo.
                     </p>
                     <a href="nutricion.html" onclick="return irAModulo('nutricion.html')" class="btn-card">
@@ -343,7 +371,7 @@
 
                 <!-- 9. PSICOLOGIA -->
                 <article class="specialty-card" style="--c-accent:#9B6BD6;">
-                    <div class="img-stage bg-[#F4EDFB] border border-purple-100">
+                    <div class="img-stage bg-[#F4EDFB]/90 border border-purple-100">
                         <img src="psicologia.png" alt="Psicología"
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="hidden flex-col items-center justify-center text-[#6E44A8]">
@@ -355,7 +383,7 @@
                         Salud Mental
                     </span>
                     <h3 class="font-extrabold text-lg text-slate-800">Psicología</h3>
-                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">
+                    <p class="text-xs text-slate-600 mt-1.5 mb-5 leading-relaxed">
                         Apoyo emocional y salud mental para toda la familia.
                     </p>
                     <a href="psicologia.html" onclick="return irAModulo('psicologia.html')" class="btn-card">
@@ -365,7 +393,7 @@
 
                 <!-- 10. ODONTOLOGIA -->
                 <article class="specialty-card" style="--c-accent:#008E9F;">
-                    <div class="img-stage bg-[#E5F4F6] border border-teal-100">
+                    <div class="img-stage bg-[#E5F4F6]/90 border border-teal-100">
                         <img src="Odontología.png" alt="Odontología"
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="hidden flex-col items-center justify-center text-[#006D7A]">
@@ -377,7 +405,7 @@
                         Salud Bucodental
                     </span>
                     <h3 class="font-extrabold text-lg text-slate-800">Odontología</h3>
-                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">
+                    <p class="text-xs text-slate-600 mt-1.5 mb-5 leading-relaxed">
                         Atención odontológica preventiva y cuidado dental para la familia.
                     </p>
                     <a href="odontologia.html" onclick="return irAModulo('odontologia.html')" class="btn-card">
@@ -387,7 +415,7 @@
 
                 <!-- 11. INTERCONSULTAS -->
                 <article class="specialty-card" style="--c-accent:#F49020;">
-                    <div class="img-stage bg-[#FEF3E6] border border-orange-100">
+                    <div class="img-stage bg-[#FEF3E6]/90 border border-orange-100">
                         <img src="Interconsultas.png" alt="Interconsultas"
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="hidden flex-col items-center justify-center text-[#C56A0E]">
@@ -399,7 +427,7 @@
                         Red de Apoyo
                     </span>
                     <h3 class="font-extrabold text-lg text-slate-800">Interconsultas</h3>
-                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">
+                    <p class="text-xs text-slate-600 mt-1.5 mb-5 leading-relaxed">
                         Psiquiatría, cardiología, neurología, neurocirugía, terapia respiratoria, fisioterapia y más.
                     </p>
                     <a href="interconsultas.html" onclick="return irAModulo('interconsultas.html')" class="btn-card">
