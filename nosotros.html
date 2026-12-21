@@ -7,10 +7,10 @@
     ==========================================================================
     MODULO: NOSOTROS.HTML (CARTA DE PRESENTACION + RECORRIDO DE INSTALACIONES)
     ==========================================================================
-    - Fondo: mosaico pequeño y translúcido del logo (logo-policlinica.png)
+    - Fondo: mosaico pequeño y translúcido de logo.png inclinado -45deg
       bajo cortina azul celeste + verde Tiffany / petróleo de la marca.
-    - Tarjetas y carta: blanco translúcido (~0.75) para que la marca de agua
-      se perciba en capturas sin forzar la lectura.
+    - Tarjetas y carta: blanco translúcido (~0.74–0.76) para que la marca de
+      agua se perciba en capturas sin forzar la lectura.
     - Dinámica por clic: cada interacción rota sutilmente el ángulo, tono y
       desplazamiento del fondo sin perder legibilidad.
     - Todas las fotos de INSTALACIONES_DATA usan formato .png.
@@ -51,44 +51,40 @@
             margin: 0;
             min-height: 100vh;
             position: relative;
+            overflow-x: hidden;
         }
 
-        /* Mosaico pequeño y translúcido de logos + cortina celeste/Tiffany */
+        /* Mosaico de logo.png inclinado 45° a la izquierda sin bordes vacíos */
         body::before {
             content: "";
             position: fixed;
-            inset: 0;
+            inset: -45vmax;
             background-color: var(--celeste-suave);
-            background-image:
+            background-image: url("logo.png");
+            background-size: clamp(68px, 7.5vw, 108px) auto;
+            background-position: var(--logo-pos);
+            background-repeat: repeat;
+            transform: rotate(-45deg);
+            transform-origin: center;
+            z-index: -2;
+            pointer-events: none;
+            transition: background-position 0.65s ease;
+        }
+
+        /* Cortina celeste/Tiffany + filigrana suave sobre el mosaico inclinado */
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background:
                 linear-gradient(
                     var(--bg-angle),
                     var(--bg-c1),
                     var(--bg-c2) 52%,
                     var(--bg-c3)
                 ),
-                url("logo.png");
-            background-size:
-                cover,
-                clamp(68px, 7.5vw, 108px) auto;
-            background-position:
-                center,
-                var(--logo-pos);
-            background-repeat:
-                no-repeat,
-                repeat;
-            opacity: 0.97;
-            z-index: -1;
-            pointer-events: none;
-            transition: background-position 0.65s ease, filter 0.65s ease;
-        }
-
-        /* Filigrana extra suave para que el logo nunca compita con el texto */
-        body::after {
-            content: "";
-            position: fixed;
-            inset: 0;
-            background: radial-gradient(circle at 18% 12%, rgba(91, 192, 235, 0.16), transparent 45%),
-                        radial-gradient(circle at 86% 78%, rgba(52, 183, 143, 0.15), transparent 48%);
+                radial-gradient(circle at 18% 12%, rgba(91, 192, 235, 0.16), transparent 45%),
+                radial-gradient(circle at 86% 78%, rgba(52, 183, 143, 0.15), transparent 48%);
             z-index: -1;
             pointer-events: none;
         }
@@ -286,11 +282,6 @@
                                 class="inline-flex items-center gap-2.5 bg-white hover:bg-[#EBF7FC] text-[#07292E] px-5 py-3 rounded-2xl text-xs sm:text-sm font-extrabold uppercase tracking-wider shadow-lg transition-all hover:-translate-y-0.5">
                             <i class="fa-solid fa-building text-[#008E9F]"></i>
                             <span>Conoce nuestras instalaciones</span>
-                        </button>
-                        <button type="button" onclick="rotarAtmosfera()"
-                                class="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 text-white border border-white/30 px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold transition-all">
-                            <i class="fa-solid fa-wand-magic-sparkles text-[#91CEAA]"></i>
-                            <span>Cambiar tono</span>
                         </button>
                     </div>
                 </div>
