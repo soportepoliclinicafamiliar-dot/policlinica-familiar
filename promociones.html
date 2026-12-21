@@ -11,7 +11,11 @@
 
     1. Este modulo es exclusivo para promociones y campañas (separado de
        guías de prevención y cuidados).
-    2. En const PROMOCIONES_DATA:
+    2. Fondo/cortina: mosaico pequeño de logo.png inclinado -45deg bajo
+       cortina verde menta/salvia suave y traslúcida, con variación por clic.
+    3. Tarjetas: capa tipo niebla (rgba blanco 0.68 + blur) para que el logo
+       se perciba mejor sin forzar la lectura.
+    4. En const PROMOCIONES_DATA:
        - origen: "archivo" o "drive" -> muestra la imagen directamente en la
          tarjeta y en el modal ampliado.
        - origen: "facebook", "instagram" o "tiktok" -> muestra una tarjeta
@@ -28,41 +32,93 @@
         :root {
             --tiffany: #34B78F;
             --menta: #91CEAA;
+            --menta-suave: #ECF7F2;
             --petroleo: #008E9F;
             --petroleo-dark: #07292E;
             --naranja: #F49020;
+
+            /* Variables dinámicas de cortina verde traslúcida y elegante */
+            --bg-angle: 135deg;
+            --bg-c1: rgba(145, 206, 170, 0.24);
+            --bg-c2: rgba(242, 250, 246, 0.78);
+            --bg-c3: rgba(167, 224, 200, 0.22);
+            --logo-pos: 0px 0px;
+            --accent-top: #34B78F;
         }
 
         * { -webkit-tap-highlight-color: transparent; }
+        html { min-height: 100%; }
         body {
             font-family: 'Inter', sans-serif;
-            background: #f1f5f9;
+            background-color: var(--menta-suave);
             color: #1e293b;
             margin: 0;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
         }
+
+        /* Mosaico de logo.png inclinado 45° a la izquierda sin bordes vacíos */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: -45vmax;
+            background-color: var(--menta-suave);
+            background-image: url("logo.png");
+            background-size: clamp(68px, 7.5vw, 108px) auto;
+            background-position: var(--logo-pos);
+            background-repeat: repeat;
+            transform: rotate(-45deg);
+            transform-origin: center;
+            z-index: -2;
+            pointer-events: none;
+            transition: background-position 0.65s ease;
+        }
+
+        /* Cortina verde suave y traslúcida sobre el mosaico inclinado */
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(
+                var(--bg-angle),
+                var(--bg-c1),
+                var(--bg-c2) 52%,
+                var(--bg-c3)
+            );
+            z-index: -1;
+            pointer-events: none;
+        }
+
         h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; }
 
         .hero-box {
-            background: linear-gradient(135deg, #07292E 0%, #008E9F 55%, #F49020 120%);
+            background: linear-gradient(135deg, rgba(7, 41, 46, 0.88) 0%, rgba(0, 142, 159, 0.82) 55%, rgba(52, 183, 143, 0.78) 120%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.30);
             position: relative;
             overflow: hidden;
         }
 
+        /* Capa tipo niebla sobre el mosaico */
         .promo-card {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-top: 5px solid var(--p-accent, #F49020);
+            background: rgba(255, 255, 255, 0.68);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.78);
+            border-top: 5px solid var(--p-accent, #34B78F);
             border-radius: 1.5rem;
             padding: 1.35rem;
             display: flex;
             flex-direction: column;
-            box-shadow: 0 6px 22px -14px rgba(7, 41, 46, 0.16);
-            transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+            box-shadow: 0 10px 26px -14px rgba(7, 41, 46, 0.20);
+            transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease, background-color 0.28s ease;
         }
         .promo-card:hover {
             transform: translateY(-5px);
-            border-color: var(--p-accent, #F49020);
-            box-shadow: 0 22px 38px -18px rgba(7, 41, 46, 0.24);
+            background: rgba(255, 255, 255, 0.78);
+            border-color: var(--p-accent, #34B78F);
+            box-shadow: 0 22px 38px -18px rgba(7, 41, 46, 0.26);
         }
 
         .promo-thumb {
@@ -70,8 +126,8 @@
             aspect-ratio: 4 / 3;
             border-radius: 1rem;
             overflow: hidden;
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
+            background: rgba(255, 255, 255, 0.65);
+            border: 1px solid rgba(226, 232, 240, 0.85);
             margin-bottom: 1rem;
             display: flex;
             align-items: center;
@@ -95,7 +151,7 @@
             gap: 0.45rem;
             padding: 0.72rem 1rem;
             border-radius: 0.85rem;
-            background-color: var(--p-accent, #F49020);
+            background-color: var(--p-accent, #34B78F);
             color: #ffffff;
             font-size: 0.76rem;
             font-weight: 800;
@@ -130,7 +186,8 @@
             pointer-events: auto;
         }
         .modal-panel {
-            background: #ffffff;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
             border-radius: 1.5rem;
             width: 100%;
             max-width: 56rem;
@@ -161,16 +218,24 @@
     <main class="max-w-6xl mx-auto space-y-8">
 
         <section class="hero-box rounded-3xl p-7 sm:p-10 text-white shadow-lg">
-            <div class="relative z-10 max-w-3xl">
-                <span class="inline-flex items-center gap-2 bg-white/15 border border-white/25 px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest">
-                    <i class="fa-solid fa-tags text-[#91CEAA]"></i> Campañas y Ofertas
-                </span>
-                <h1 class="text-3xl sm:text-4xl font-extrabold mt-4 tracking-tight leading-tight">
-                    Promociones Vigentes
-                </h1>
-                <p class="text-[#E9F8F2] text-sm sm:text-base mt-2 leading-relaxed">
-                    Espacio exclusivo para artes promocionales, paquetes médicos y publicaciones compartidas desde Google Drive, Facebook, Instagram o TikTok.
-                </p>
+            <div class="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-5">
+                <div class="max-w-3xl">
+                    <span class="inline-flex items-center gap-2 bg-white/15 border border-white/25 px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest">
+                        <i class="fa-solid fa-tags text-[#91CEAA]"></i> Campañas y Ofertas
+                    </span>
+                    <h1 class="text-3xl sm:text-4xl font-extrabold mt-4 tracking-tight leading-tight">
+                        Promociones Vigentes
+                    </h1>
+                    <p class="text-[#E9F8F2] text-sm sm:text-base mt-2 leading-relaxed">
+                        Espacio exclusivo para artes promocionales, paquetes médicos y publicaciones compartidas desde Google Drive, Facebook, Instagram o TikTok.
+                    </p>
+                </div>
+
+                <button type="button" onclick="rotarAtmosfera()"
+                        class="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 text-white border border-white/30 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all self-start md:self-auto shrink-0">
+                    <i class="fa-solid fa-wand-magic-sparkles text-[#91CEAA]"></i>
+                    <span>Cambiar tono</span>
+                </button>
             </div>
         </section>
 
@@ -193,7 +258,7 @@
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
-            <div id="pModalBody" class="modal-scroll p-4 sm:p-6 space-y-4 bg-slate-50/70"></div>
+            <div id="pModalBody" class="modal-scroll p-4 sm:p-6 space-y-4 bg-white/75"></div>
         </div>
     </div>
 
@@ -241,6 +306,34 @@
             }
         ];
 
+        const ATMOSFERAS_VERDE_SUAVE = [
+            { angle: '135deg', c1: 'rgba(145, 206, 170, 0.24)', c2: 'rgba(242, 250, 246, 0.78)', c3: 'rgba(167, 224, 200, 0.22)', top: '#34B78F' },
+            { angle: '160deg', c1: 'rgba(167, 224, 200, 0.24)', c2: 'rgba(244, 251, 248, 0.80)', c3: 'rgba(91, 192, 235, 0.14)', top: '#008E9F' },
+            { angle: '115deg', c1: 'rgba(186, 230, 210, 0.26)', c2: 'rgba(240, 249, 245, 0.78)', c3: 'rgba(145, 206, 170, 0.20)', top: '#91CEAA' },
+            { angle: '145deg', c1: 'rgba(145, 206, 170, 0.20)', c2: 'rgba(245, 252, 249, 0.82)', c3: 'rgba(0, 142, 159, 0.12)', top: '#5BC0EB' }
+        ];
+
+        let pasoAtmosfera = 0;
+        function rotarAtmosfera() {
+            pasoAtmosfera = (pasoAtmosfera + 1) % ATMOSFERAS_VERDE_SUAVE.length;
+            const a = ATMOSFERAS_VERDE_SUAVE[pasoAtmosfera];
+            const offsetX = (pasoAtmosfera * 28) % 112;
+            const offsetY = (pasoAtmosfera * 19) % 96;
+            const root = document.documentElement.style;
+            root.setProperty('--bg-angle', a.angle);
+            root.setProperty('--bg-c1', a.c1);
+            root.setProperty('--bg-c2', a.c2);
+            root.setProperty('--bg-c3', a.c3);
+            root.setProperty('--logo-pos', `${offsetX}px ${offsetY}px`);
+            root.setProperty('--accent-top', a.top);
+        }
+
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('.promo-card')) {
+                rotarAtmosfera();
+            }
+        });
+
         function iconoOrigen(origen) {
             if (origen === 'facebook') return 'fa-brands fa-facebook-f text-[#1877F2]';
             if (origen === 'instagram') return 'fa-brands fa-instagram text-[#E1306C]';
@@ -259,14 +352,14 @@
                 const tieneImagen = Boolean(item.imagen && item.imagen.trim());
                 const thumbHtml = tieneImagen
                     ? `<img src="${item.imagen}" alt="${item.titulo}" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');">
-                       <div class="hidden flex-col items-center justify-center gap-2 text-slate-500 p-4 text-center">
+                       <div class="hidden flex-col items-center justify-center gap-2 text-slate-600 p-4 text-center">
                            <i class="${iconoOrigen(item.origen)} text-3xl"></i>
                            <span class="text-xs font-bold">${item.badge}</span>
                        </div>`
-                    : `<div class="flex flex-col items-center justify-center gap-2 text-slate-500 p-4 text-center">
+                    : `<div class="flex flex-col items-center justify-center gap-2 text-slate-600 p-4 text-center">
                            <i class="${iconoOrigen(item.origen)} text-4xl"></i>
                            <span class="text-xs font-extrabold uppercase tracking-wider text-[#07292E]">Enlace de ${item.badge}</span>
-                           <span class="text-[11px] text-slate-400">Agrega imagen o abre el enlace</span>
+                           <span class="text-[11px] text-slate-500">Agrega imagen o abre el enlace</span>
                        </div>`;
 
                 const botonHtml = esRedExterna(item.origen) && !tieneImagen
@@ -282,11 +375,11 @@
                         <div class="promo-thumb" onclick="${tieneImagen ? `abrirPromoModal(${idx})` : `window.open('${item.enlace}','_blank','noopener,noreferrer')`}">
                             ${thumbHtml}
                         </div>
-                        <span class="text-[10px] font-bold uppercase tracking-widest text-[#07292E] bg-slate-100 px-3 py-1 rounded-full self-start mb-2">
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-[#07292E] bg-white/80 px-3 py-1 rounded-full self-start mb-2">
                             ${item.badge}
                         </span>
                         <h3 class="font-extrabold text-lg text-[#07292E]">${item.titulo}</h3>
-                        <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">${item.descripcion}</p>
+                        <p class="text-xs text-slate-700 mt-1.5 mb-5 leading-relaxed">${item.descripcion}</p>
                         ${botonHtml}
                     </article>
                 `;
@@ -303,7 +396,7 @@
             document.getElementById('pModalTitle').textContent = item.titulo;
 
             const imgHtml = item.imagen
-                ? `<div class="bg-white p-3 sm:p-4 rounded-2xl border border-slate-200">
+                ? `<div class="bg-white/90 p-3 sm:p-4 rounded-2xl border border-slate-200">
                        <img src="${item.imagen}" alt="${item.titulo}" class="promo-full-img">
                    </div>`
                 : '';
@@ -316,7 +409,7 @@
                 : '';
 
             document.getElementById('pModalBody').innerHTML = `
-                <p class="text-sm text-slate-600 leading-relaxed bg-white p-4 rounded-2xl border border-slate-200">${item.descripcion}</p>
+                <p class="text-sm text-slate-700 leading-relaxed bg-white/90 p-4 rounded-2xl border border-slate-200">${item.descripcion}</p>
                 ${imgHtml}
                 <div>${linkHtml}</div>
             `;
