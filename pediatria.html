@@ -7,35 +7,6 @@
     ==========================================================================
     MODULO: PEDIATRIA.HTML (ESPECIALIDAD MEDICA - VERSION EMBEBIBLE)
     ==========================================================================
-    GUIA RAPIDA PARA EDITAR SIN SABER PROGRAMACION:
-
-    1. Este archivo vive DENTRO de index.html (por eso no lleva menu ni footer).
-
-    2. ¿DONDE CAMBIAR LOS TEXTOS DE LAS 4 TARJETAS PRINCIPALES?
-       - Busca la "SECCION 2: LAS 4 TARJETAS DE PEDIATRIA" mas abajo.
-       - Solo cambia el texto que esta entre las etiquetas <h3>...</h3>,
-         <p>...</p> o <span>...</span>.
-
-    3. ¿COMO AGREGAR, EDITAR O QUITAR SERVICIOS DENTRO DE LOS MODALES?
-       - Ve a la "SECCION 4: INFORMACION EDITABLE DE CADA MODAL (const DATA = ...)".
-       - Busca la seccion que quieres editar:
-           * servicios       -> Servicios Pediatricos
-           * interconsultas  -> Interconsultas
-           * procedimientos  -> Procedimientos Menores
-           * estudios        -> Laboratorios / Estudios
-       - PARA AGREGAR UN ITEM: Copia una linea completa que empiece con
-         <li class="m-item"> y termine con </li>, pegala debajo y cambia
-         solo el texto del servicio.
-       - PARA QUITAR UN ITEM: Borra esa linea <li>...</li> completa.
-       - PARA CAMBIAR EL NUMERO DE LA TARJETA:
-         Editalo en la pildora <span> de la tarjeta en la SECCION 2.
-
-    4. ¿COMO CAMBIAR LA IMAGEN DE FONDO O LA ESPECIALIDAD?
-       - Fondo/cortina: en body::before cambia url("coex_pediatria.jpg") y el
-         gradiente verde Tiffany/Petróleo.
-       - En la SECCION 1 busca src="Pediátrica.png" y pon el nombre exacto de
-         tu imagen (guardada en la misma carpeta del proyecto).
-    ==========================================================================
     -->
     <title>Pediatría | Policlínica Familiar</title>
     <script src="https://cdn.tailwindcss.com"></script>
@@ -79,7 +50,6 @@
         }
         h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; }
 
-        /* ============ ENCABEZADO (HERO) ============ */
         .hero-box {
             background: linear-gradient(135deg, rgba(7, 41, 46, 0.90) 0%, rgba(27, 122, 144, 0.86) 55%, rgba(41, 168, 196, 0.84) 100%);
             backdrop-filter: blur(10px);
@@ -107,7 +77,6 @@
         }
         .hero-img-wrap:hover { transform: scale(1.04) rotate(-2deg); }
 
-        /* ============ TARJETAS (MISMO DISEÑO Y ANIMACION QUE LOS DEMAS MODULOS) ============ */
         .info-card {
             background: rgba(255, 255, 255, 0.96);
             backdrop-filter: blur(8px);
@@ -168,7 +137,6 @@
             transform: translateY(-2px);
         }
 
-        /* ============ MODAL EJECUTIVO ============ */
         .modal-backdrop {
             position: fixed; inset: 0;
             background: rgba(7, 41, 46, 0.65);
@@ -267,10 +235,7 @@
 
     <main class="max-w-6xl mx-auto space-y-8">
 
-        <!-- ================================================================== -->
-        <!-- SECCION 1: ENCABEZADO DE PEDIATRIA                                 -->
-        <!-- Que puedes cambiar: El titulo, la descripcion y la imagen.         -->
-        <!-- ================================================================== -->
+        <!-- SECCION 1: ENCABEZADO DE PEDIATRIA -->
         <section class="hero-box rounded-3xl p-7 sm:p-10 shadow-lg text-white">
             <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
                 <div class="max-w-2xl">
@@ -285,28 +250,23 @@
                     </p>
                 </div>
                 <div class="hero-img-wrap shrink-0 self-center md:self-auto">
-                    <img src="pediatría.png" alt="Pediatría"
+                    <img src="pediatria.png" alt="Pediatría"
                          class="w-24 h-24 sm:w-28 sm:h-28 object-cover rounded-2xl bg-white"
-                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                    <div class="hidden w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-white text-[#29A8C4] items-center justify-center text-4xl">
+                         onerror="this.remove(); document.getElementById('hero-pediatria-fallback').style.display='flex';">
+                    <div id="hero-pediatria-fallback" style="display:none;" class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-white text-[#29A8C4] items-center justify-center text-4xl">
                         <i class="fa-solid fa-child-reaching"></i>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ================================================================== -->
-        <!-- SECCION 2: LAS 4 TARJETAS DE PEDIATRIA                             -->
-        <!-- Que puedes cambiar: Titulo, pildora de cantidad y descripcion.     -->
-        <!-- ================================================================== -->
+        <!-- SECCION 2: LAS 4 TARJETAS DE PEDIATRIA -->
         <section>
             <div class="mb-5">
                 <h2 class="text-xl sm:text-2xl font-extrabold text-white drop-shadow-sm">Cartera de Atención</h2>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-
-                <!-- TARJETA 1: SERVICIOS PEDIATRICOS -->
                 <article class="info-card" style="--c-accent:#29A8C4;">
                     <div class="icon-stage bg-[#E8F6FA] border border-cyan-100">
                         <i class="fa-solid fa-child-reaching text-3xl text-[#1B7A90]"></i>
@@ -324,7 +284,6 @@
                     </button>
                 </article>
 
-                <!-- TARJETA 2: INTERCONSULTAS -->
                 <article class="info-card" style="--c-accent:#008E9F;">
                     <div class="icon-stage bg-[#E5F4F6] border border-teal-100">
                         <i class="fa-solid fa-user-doctor text-3xl text-[#006D7A]"></i>
@@ -342,7 +301,6 @@
                     </button>
                 </article>
 
-                <!-- TARJETA 3: PROCEDIMIENTOS MENORES -->
                 <article class="info-card" style="--c-accent:#F49020;">
                     <div class="icon-stage bg-[#FEF3E6] border border-orange-100">
                         <i class="fa-solid fa-syringe text-3xl text-[#C56A0E]"></i>
@@ -360,7 +318,6 @@
                     </button>
                 </article>
 
-                <!-- TARJETA 4: LABORATORIOS / ESTUDIOS -->
                 <article class="info-card" style="--c-accent:#B22625;">
                     <div class="icon-stage bg-[#FCEDEB] border border-red-100">
                         <i class="fa-solid fa-flask-vial text-3xl text-[#8C1D1C]"></i>
@@ -377,23 +334,18 @@
                         <i class="fa-solid fa-circle-info"></i> Ver Detalles
                     </button>
                 </article>
-
             </div>
         </section>
 
-        <!-- BOTON PARA REGRESAR A ESPECIALIDADES -->
         <div class="pt-2">
             <a href="especialidades.html" onclick="return irAModulo('especialidades.html')"
                class="inline-flex items-center gap-2 bg-[#07292E] hover:bg-[#29A8C4] text-white px-5 py-2.5 rounded-xl text-sm font-bold transition-colors shadow-sm border border-white/15">
                 <i class="fa-solid fa-arrow-left"></i> Regresar a Especialidades
             </a>
         </div>
-
     </main>
 
-    <!-- ================================================================== -->
-    <!-- SECCION 3: VENTANA MODAL (SE LLENA AUTOMATICAMENTE AL HACER CLIC)  -->
-    <!-- ================================================================== -->
+    <!-- MODAL -->
     <div id="modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
         <div class="modal-panel" id="modalPanel" style="--m-main:#29A8C4; --m-dark:#1B7A90; --m-soft:#E8F6FA;">
             <div class="m-header">
@@ -409,14 +361,10 @@
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
-            <div class="m-body" id="modalBody"><!-- Contenido dinamico --></div>
+            <div class="m-body" id="modalBody"></div>
         </div>
     </div>
 
-    <!-- ================================================================== -->
-    <!-- SECCION 4: INFORMACION EDITABLE DE CADA MODAL                      -->
-    <!-- Extraida de: 0. Ofertas Actuales.docx                             -->
-    <!-- ================================================================== -->
     <script>
         const DATA = {
             servicios: {
@@ -437,7 +385,6 @@
                             <li class="m-item"><i class="fa-solid fa-check"></i><span>Tamizajes de Enfermedades comunes</span></li>
                         </ul>
                     </div>
-
                     <div class="m-group">
                         <div class="m-group-title">Vacunación</div>
                         <div class="m-sub">
@@ -452,7 +399,6 @@
                             <span class="m-sub-line">Anti D</span>
                         </div>
                     </div>
-
                     <div class="m-group">
                         <div class="m-group-title">Asesoría, desarrollo y terapias</div>
                         <ul class="m-list">
@@ -465,7 +411,6 @@
                             <li class="m-item"><i class="fa-solid fa-check"></i><span>Terapia del habla</span></li>
                         </ul>
                     </div>
-
                     <div class="m-group">
                         <div class="m-group-title">Hospitalizaciones</div>
                         <div class="m-sub">
@@ -479,7 +424,6 @@
                     </div>
                 `
             },
-
             interconsultas: {
                 eyebrow: 'Interconsultas',
                 title:   'Subespecialidades pediátricas aliadas',
@@ -509,7 +453,6 @@
                     </div>
                 `
             },
-
             procedimientos: {
                 eyebrow: 'Procedimientos Menores',
                 title:   'Técnicas y soporte pediátrico',
@@ -531,7 +474,6 @@
                             <li class="m-item"><i class="fa-solid fa-check"></i><span>Sondaje Vesical</span></li>
                         </ul>
                     </div>
-
                     <div class="m-group">
                         <div class="m-group-title">Soporte respiratorio y otros procedimientos</div>
                         <ul class="m-list">
@@ -546,7 +488,6 @@
                     </div>
                 `
             },
-
             estudios: {
                 eyebrow: 'Laboratorios / Estudios',
                 title:   'Apoyo diagnóstico pediátrico',
