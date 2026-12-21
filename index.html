@@ -13,6 +13,10 @@
       Formas de Pago · Policlínica Familiar TV · Videos Educativos ·
       Guías de Prevención · Guías de Cuidados · Promociones ·
       Buzón de Sugerencias
+
+    CARRUSEL DE PORTADA (DESCANSA-PANTALLA):
+      - Edita el arreglo FOTOS_PORTADA al final del archivo.
+      - Por defecto usa imagen-1.png hasta imagen-10.png (formato .png).
     ==========================================================================
     -->
     <title>Policlínica Familiar | Portal Oficial</title>
@@ -42,18 +46,43 @@
             word-wrap: break-word;
         }
 
-        /* Fondo de portada con imagen de ejemplo y cortina verde Tiffany */
+        /* Fondo de portada con carrusel automatico tipo descansador + cortina Tiffany */
         .hero {
             position: relative;
             width: 100%;
-            overflow-x: hidden;
+            overflow: hidden;
             background-color: var(--tiffany);
-            background-image:
-                linear-gradient(135deg, rgba(7, 41, 46, 0.72), rgba(52, 183, 143, 0.84)),
-                url("policlinicacoex.jpeg");
+        }
+        .hero-slides {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .hero-slide {
+            position: absolute;
+            inset: 0;
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
+            opacity: 0;
+            transform: scale(1.03);
+            transition: opacity 1.1s ease, transform 6.2s ease;
+        }
+        .hero-slide.activa {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .hero-cortina {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background: linear-gradient(135deg, rgba(7, 41, 46, 0.72), rgba(52, 183, 143, 0.80));
+        }
+        .hero-contenido {
+            position: relative;
+            z-index: 2;
         }
 
         /* Animaciones conservadoras y elegantes del texto de bienvenida */
@@ -99,10 +128,26 @@
             transform: translateY(-4px);
         }
 
+        .slide-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.45);
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            transition: width 0.25s ease, background-color 0.25s ease;
+        }
+        .slide-dot.activa {
+            width: 22px;
+            background: #ffffff;
+        }
+
         @media (prefers-reduced-motion: reduce) {
-            .anim-entrada, .hero-logo-box, .lema-rotativo {
+            .anim-entrada, .hero-logo-box, .lema-rotativo, .hero-slide {
                 animation: none !important;
                 transition: none !important;
+                transform: none !important;
             }
         }
 
@@ -293,7 +338,11 @@
 
     <!-- SECCION 3A: PORTADA DE INICIO -->
     <main id="vista-inicio" class="hero flex-grow flex items-center justify-center py-12 sm:py-16 px-4 sm:px-6 text-center">
-        <div class="w-full max-w-4xl mx-auto flex flex-col items-center">
+        <!-- Carrusel automatico tipo descansador (10 imagenes configurables) -->
+        <div id="hero-slides" class="hero-slides" aria-hidden="true"></div>
+        <div class="hero-cortina" aria-hidden="true"></div>
+
+        <div class="hero-contenido w-full max-w-4xl mx-auto flex flex-col items-center">
             <span class="anim-entrada inline-flex items-center gap-2 bg-white/20 border border-white/30 px-4 py-1.5 rounded-full text-white text-xs font-bold tracking-widest uppercase mb-6">
                 <i class="fa-solid fa-hospital-user"></i> Portal Oficial
             </span>
@@ -333,8 +382,11 @@
                 </a>
             </div>
 
+            <!-- Indicadores discretos del carrusel -->
+            <div id="hero-dots" class="flex items-center justify-center gap-1.5 mt-7" aria-label="Selector de imágenes de portada"></div>
+
             <!-- REDES SOCIALES -->
-            <div class="mt-10 pt-6 border-t border-white/25 w-full max-w-md">
+            <div class="mt-7 pt-6 border-t border-white/25 w-full max-w-md">
                 <p class="text-[#E9F8F2] text-xs font-bold uppercase tracking-widest mb-4">Contáctanos y síguenos</p>
                 <div class="flex justify-center flex-wrap gap-3">
                     <a href="https://wa.me/50237603574" target="_blank" title="WhatsApp" class="social-btn bg-[#25D366]"><i class="fa-brands fa-whatsapp"></i></a>
@@ -408,8 +460,79 @@
         <p class="text-xs text-[#91CEAA] mt-1 break-words">6A. Calle y 1A. Avenida “A”, Zona 6, Barrio El Porvenir, San Benito, Petén</p>
     </footer>
 
-    <!-- SECCION 5: CONTROL DEL MENU, HISTORIAL Y VISOR EMBEBIDO -->
+    <!-- SECCION 5: CONTROL DEL MENU, CARRUSEL, HISTORIAL Y VISOR EMBEBIDO -->
     <script>
+        // Elige y nombra aquí las 10 imágenes (ejemplo: lobby 2.º nivel, habitaciones, quirófanos)
+        const FOTOS_PORTADA = [
+            'policlinicacoex.jpeg',
+            'hospitalizacion_servicios.png',
+            'servicios_varios.jpeg',
+            'sala_segundo.jpeg'
+        ];
+        const INTERVALO_PORTADA_MS = 5500;
+
+        const slidesContenedor = document.getElementById('hero-slides');
+        const dotsContenedor   = document.getElementById('hero-dots');
+        let indiceSlide = 0;
+        let temporizadorPortada = null;
+
+        function inicializarCarruselPortada() {
+            if (!slidesContenedor || !FOTOS_PORTADA.length) return;
+
+            slidesContenedor.innerHTML = '';
+            dotsContenedor.innerHTML = '';
+
+            FOTOS_PORTADA.forEach((archivo, idx) => {
+                const slide = document.createElement('div');
+                slide.className = 'hero-slide' + (idx === 0 ? ' activa' : '');
+                slide.style.backgroundImage = `url("${archivo}")`;
+
+                // Si algún archivo aún no existe o falla, se oculta para que se vea la cortina Tiffany
+                const sonda = new Image();
+                sonda.onerror = () => { slide.style.display = 'none'; };
+                sonda.src = archivo;
+
+                slidesContenedor.appendChild(slide);
+
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.className = 'slide-dot' + (idx === 0 ? ' activa' : '');
+                dot.setAttribute('aria-label', `Imagen ${idx + 1} de ${FOTOS_PORTADA.length}`);
+                dot.addEventListener('click', () => {
+                    irASlide(idx);
+                    reiniciarTemporizadorPortada();
+                });
+                dotsContenedor.appendChild(dot);
+            });
+
+            reiniciarTemporizadorPortada();
+        }
+
+        function irASlide(idx) {
+            const slides = slidesContenedor ? slidesContenedor.querySelectorAll('.hero-slide') : [];
+            const dots   = dotsContenedor ? dotsContenedor.querySelectorAll('.slide-dot') : [];
+            if (!slides.length) return;
+
+            indiceSlide = ((idx % slides.length) + slides.length) % slides.length;
+            slides.forEach((s, i) => s.classList.toggle('activa', i === indiceSlide));
+            dots.forEach((d, i) => d.classList.toggle('activa', i === indiceSlide));
+        }
+
+        function detenerTemporizadorPortada() {
+            if (temporizadorPortada) {
+                clearInterval(temporizadorPortada);
+                temporizadorPortada = null;
+            }
+        }
+
+        function reiniciarTemporizadorPortada() {
+            detenerTemporizadorPortada();
+            if (document.getElementById('vista-inicio').classList.contains('hidden')) return;
+            temporizadorPortada = setInterval(() => {
+                irASlide(indiceSlide + 1);
+            }, INTERVALO_PORTADA_MS);
+        }
+
         const historialVistas = [{ tipo: 'inicio', archivo: '', botonId: 'btn-menu-inicio' }];
 
         // Rotacion suave de frases bajo el lema
@@ -456,7 +579,9 @@
                 visor.classList.add('hidden');
                 visor.src = '';
                 marcarMenuActivo('btn-menu-inicio');
+                reiniciarTemporizadorPortada();
             } else {
+                detenerTemporizadorPortada();
                 document.getElementById('vista-inicio').classList.add('hidden');
                 visor.src = estado.archivo;
                 visor.classList.remove('hidden');
@@ -546,6 +671,8 @@
                 cerrarMenu();
             }
         });
+
+        inicializarCarruselPortada();
     </script>
 </body>
 </html>
