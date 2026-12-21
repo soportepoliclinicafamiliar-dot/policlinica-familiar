@@ -10,8 +10,8 @@
     GUIA RAPIDA PARA EDITAR SIN SABER PROGRAMACION:
 
     1. Este archivo vive DENTRO de index.html (por eso no lleva menu ni footer).
-    2. Fondo/cortina: mosaico pequeño y translúcido de logo-policlinica.png
-       bajo cortina azul celeste + verde Tiffany/petróleo, con variación por clic.
+    2. Fondo/cortina: mosaico pequeño de logo.png inclinado -45deg bajo
+       cortina azul celeste + verde Tiffany/petróleo, con variación por clic.
     3. Todas las fotos están estandarizadas en formato .png.
     4. Cada tarjeta tiene un comentario de INICIO y otro de FIN para que
        sepas exactamente donde copiar, pegar o borrar sin romper nada.
@@ -52,44 +52,40 @@
             margin: 0;
             min-height: 100vh;
             position: relative;
+            overflow-x: hidden;
         }
 
-        /* Mosaico pequeño y translúcido de logos + cortina celeste/Tiffany */
+        /* Mosaico de logo.png inclinado 45° a la izquierda sin bordes vacíos */
         body::before {
             content: "";
             position: fixed;
-            inset: 0;
+            inset: -45vmax;
             background-color: var(--celeste-suave);
-            background-image:
+            background-image: url("logo.png");
+            background-size: clamp(68px, 7.5vw, 108px) auto;
+            background-position: var(--logo-pos);
+            background-repeat: repeat;
+            transform: rotate(-45deg);
+            transform-origin: center;
+            z-index: -2;
+            pointer-events: none;
+            transition: background-position 0.65s ease;
+        }
+
+        /* Cortina celeste/Tiffany + filigrana suave sobre el mosaico inclinado */
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background:
                 linear-gradient(
                     var(--bg-angle),
                     var(--bg-c1),
                     var(--bg-c2) 52%,
                     var(--bg-c3)
                 ),
-                url("logo.png");
-            background-size:
-                cover,
-                clamp(68px, 7.5vw, 108px) auto;
-            background-position:
-                center,
-                var(--logo-pos);
-            background-repeat:
-                no-repeat,
-                repeat;
-            opacity: 0.97;
-            z-index: -1;
-            pointer-events: none;
-            transition: background-position 0.65s ease, filter 0.65s ease;
-        }
-
-        /* Filigrana extra suave para que el logo nunca compita con el texto */
-        body::after {
-            content: "";
-            position: fixed;
-            inset: 0;
-            background: radial-gradient(circle at 18% 12%, rgba(91, 192, 235, 0.16), transparent 45%),
-                        radial-gradient(circle at 86% 78%, rgba(52, 183, 143, 0.15), transparent 48%);
+                radial-gradient(circle at 18% 12%, rgba(91, 192, 235, 0.16), transparent 45%),
+                radial-gradient(circle at 86% 78%, rgba(52, 183, 143, 0.15), transparent 48%);
             z-index: -1;
             pointer-events: none;
         }
