@@ -7,18 +7,10 @@
     ==========================================================================
     MODULO: FORMAS-DE-PAGO.HTML (OPCIONES DE PAGO - VERSION EMBEBIBLE)
     ==========================================================================
-    GUIA RAPIDA PARA EDITAR SIN SABER PROGRAMACION:
-
     1. Este archivo vive DENTRO de Index.html (por eso no lleva menu ni footer).
-    2. ¿COMO PONER UNA IMAGEN EN CADA TARJETA DE PAGO?
-       - Guarda la imagen en la misma carpeta del proyecto.
-       - Cambia src="pago-efectivo.png", src="banrural.png" o src="visa-cuotas.png"
-         por el nombre exacto de tu archivo.
-       - Si aun no subes la imagen o falla al cargar, se muestran automaticamente
-         los iconos de respaldo para que la tarjeta no quede vacia.
-    3. ¿COMO EDITAR LOS DATOS DE BANRURAL O VISA CUOTAS?
-       - Cambia los textos de ejemplo dentro de las etiquetas <span> o <p>
-         sin borrar los simbolos HTML.
+    2. Fondo/cortina: mosaico pequeño y translúcido de logo.png bajo cortina
+       azul celeste + verde Tiffany/petróleo, con variación por clic.
+    3. Tarjetas: conservan exactamente el texto de la captura + Cuik.
     ==========================================================================
     -->
     <title>Formas de Pago | Policlínica Familiar</title>
@@ -30,24 +22,79 @@
         :root {
             --tiffany: #34B78F;
             --menta: #91CEAA;
+            --celeste: #5BC0EB;
+            --celeste-suave: #EBF7FC;
             --petroleo: #008E9F;
             --petroleo-dark: #07292E;
             --naranja: #F49020;
             --amarillo: #FAB543;
+
+            /* Variables dinámicas que cambian con cada clic */
+            --bg-angle: 135deg;
+            --bg-c1: rgba(91, 192, 235, 0.24);
+            --bg-c2: rgba(235, 247, 252, 0.84);
+            --bg-c3: rgba(52, 183, 143, 0.20);
+            --logo-pos: 0px 0px;
+            --accent-top: #5BC0EB;
         }
 
         * { -webkit-tap-highlight-color: transparent; }
+        html { min-height: 100%; }
         body {
             font-family: 'Inter', sans-serif;
-            background: #f1f5f9;
+            background-color: var(--celeste-suave);
             color: #1e293b;
             margin: 0;
+            min-height: 100vh;
+            position: relative;
         }
+
+        /* Mosaico pequeño y translúcido de logos + cortina celeste/Tiffany */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-color: var(--celeste-suave);
+            background-image:
+                linear-gradient(
+                    var(--bg-angle),
+                    var(--bg-c1),
+                    var(--bg-c2) 52%,
+                    var(--bg-c3)
+                ),
+                url("logo.png");
+            background-size:
+                cover,
+                clamp(68px, 7.5vw, 108px) auto;
+            background-position:
+                center,
+                var(--logo-pos);
+            background-repeat:
+                no-repeat,
+                repeat;
+            opacity: 0.97;
+            z-index: -1;
+            pointer-events: none;
+            transition: background-position 0.65s ease, filter 0.65s ease;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 18% 12%, rgba(91, 192, 235, 0.16), transparent 45%),
+                        radial-gradient(circle at 86% 78%, rgba(52, 183, 143, 0.15), transparent 48%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
         h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; }
 
         /* Encabezado principal */
         .hero-box {
-            background: linear-gradient(135deg, #07292E 0%, #008E9F 55%, #34B78F 100%);
+            background: linear-gradient(135deg, rgba(7, 41, 46, 0.92) 0%, rgba(0, 142, 159, 0.88) 55%, rgba(52, 183, 143, 0.84) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.30);
             position: relative;
             overflow: hidden;
         }
@@ -59,20 +106,21 @@
             width: 270px;
             height: 270px;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(145, 206, 170, 0.22) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(91, 192, 235, 0.28) 0%, transparent 70%);
             pointer-events: none;
         }
 
         /* Tarjetas de formas de pago */
         .payment-card {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
+            background: rgba(255, 255, 255, 0.80);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.84);
             border-top: 5px solid var(--c-accent, #34B78F);
             border-radius: 1.5rem;
             padding: 1.6rem;
             display: flex;
             flex-direction: column;
-            box-shadow: 0 6px 22px -14px rgba(7, 41, 46, 0.16);
+            box-shadow: 0 10px 26px -14px rgba(7, 41, 46, 0.22);
             transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
                         box-shadow 0.3s ease,
                         border-color 0.3s ease;
@@ -80,7 +128,7 @@
         .payment-card:hover {
             transform: translateY(-5px);
             border-color: var(--c-accent, #34B78F);
-            box-shadow: 0 22px 38px -18px rgba(7, 41, 46, 0.24);
+            box-shadow: 0 22px 38px -18px rgba(7, 41, 46, 0.30);
         }
 
         .bill-stage {
@@ -101,42 +149,13 @@
             object-fit: contain;
             border-radius: 0.6rem;
         }
-
-        .detail-list {
-            list-style: none;
-            padding: 0;
-            margin: 0.85rem 0 0;
-            display: flex;
-            flex-direction: column;
-            gap: 0.55rem;
-        }
-        .detail-list li {
-            display: flex;
-            align-items: flex-start;
-            gap: 0.55rem;
-            font-size: 0.82rem;
-            color: #475569;
-            line-height: 1.45;
-            background: #f8fafc;
-            border: 1px solid #eef2f6;
-            padding: 0.6rem 0.75rem;
-            border-radius: 0.75rem;
-        }
-        .detail-list li i {
-            color: var(--c-accent, #34B78F);
-            margin-top: 0.2rem;
-            font-size: 0.75rem;
-            flex-shrink: 0;
-        }
     </style>
 </head>
 <body class="p-4 sm:p-6 lg:p-10">
 
     <main class="max-w-6xl mx-auto space-y-8">
 
-        <!-- ================================================================== -->
-        <!-- SECCION 1: ENCABEZADO Y LEMA DE TRANSPARENCIA                      -->
-        <!-- ================================================================== -->
+        <!-- SECCION 1: ENCABEZADO -->
         <section class="hero-box rounded-3xl p-7 sm:p-10 text-white shadow-lg">
             <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                 <div class="max-w-2xl">
@@ -146,42 +165,26 @@
                     <h1 class="text-3xl sm:text-4xl font-extrabold mt-4 tracking-tight leading-tight">
                         Formas de Pago
                     </h1>
-                    <p class="text-[#E9F8F2] text-sm sm:text-base mt-2 leading-relaxed">
-                        Contamos con opciones prácticas y accesibles para cubrir tus consultas, exámenes, procedimientos y tratamientos en Policlínica Familiar.
-                    </p>
                 </div>
 
-                <!-- Lema de seguridad y transparencia -->
-                <div class="bg-[#07292E]/90 border border-[#91CEAA]/45 rounded-2xl p-4 sm:p-5 max-w-sm shrink-0">
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#91CEAA] block mb-1">
-                        Nuestro Compromiso
-                    </span>
-                    <p class="text-base sm:text-lg font-extrabold italic text-white leading-snug">
-                        "Sin cobros ocultos, con la transparencia que nos caracteriza."
-                    </p>
-                </div>
+                <button type="button" onclick="rotarAtmosfera()"
+                        class="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 text-white border border-white/30 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all self-start lg:self-auto shrink-0">
+                    <i class="fa-solid fa-wand-magic-sparkles text-[#91CEAA]"></i>
+                    <span>Cambiar tono</span>
+                </button>
             </div>
         </section>
 
-        <!-- ================================================================== -->
-        <!-- SECCION 2: OPCIONES DE PAGO                                        -->
-        <!-- ================================================================== -->
+        <!-- SECCION 2: OPCIONES DE PAGO -->
         <section class="space-y-5">
-            <div>
-                <h2 class="text-xl sm:text-2xl font-extrabold text-[#07292E]">Métodos Disponibles</h2>
-                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-                    Elige la modalidad que mejor se adapte a tu comodidad al momento de tu atención.
-                </p>
-            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-
-                <!-- 1. PAGO EN EFECTIVO (CON OPCION DE IMAGEN E ICONOS DE BILLETES) -->
+                <!-- 1. PAGO EN EFECTIVO -->
                 <article class="payment-card" style="--c-accent:#34B78F;">
-                    <div class="bill-stage bg-[#E9F8F2] border border-[#91CEAA]/50 text-[#1F7A5E]">
+                    <div class="bill-stage bg-[#E9F8F2]/90 border border-[#91CEAA]/50 text-[#1F7A5E]">
                         <img src="pago-efectivo.png" alt="Pago en Efectivo"
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                        <div class="flex items-center justify-center gap-3">
+                        <div class="hidden items-center justify-center gap-3">
                             <i class="fa-solid fa-money-bill-wave text-4xl"></i>
                             <i class="fa-solid fa-money-bills text-4xl text-[#34B78F]"></i>
                         </div>
@@ -191,28 +194,17 @@
                         Caja y Recepción
                     </span>
                     <h3 class="font-extrabold text-lg text-[#07292E]">Pago en Efectivo</h3>
-                    <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
+                    <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
                         Pago directo en efectivo al momento de tu consulta o servicio, con información clara y comprobante correspondiente.
                     </p>
-
-                    <ul class="detail-list">
-                        <li>
-                            <i class="fa-solid fa-check"></i>
-                            <span>Atención directa en recepción o caja al realizar tu trámite.</span>
-                        </li>
-                        <li>
-                            <i class="fa-solid fa-check"></i>
-                            <span>Montos informados previamente antes de cada servicio.</span>
-                        </li>
-                    </ul>
                 </article>
 
                 <!-- 2. TRANSFERENCIA BANCARIA BANRURAL -->
                 <article class="payment-card" style="--c-accent:#008E9F;">
-                    <div class="bill-stage bg-[#E5F4F6] border border-[#7BCEE0]/50 text-[#006D7A]">
+                    <div class="bill-stage bg-[#E5F4F6]/90 border border-[#7BCEE0]/50 text-[#006D7A]">
                         <img src="banrural.png" alt="Transferencia Bancaria Banrural"
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                        <div class="flex items-center justify-center gap-3">
+                        <div class="hidden items-center justify-center gap-3">
                             <i class="fa-solid fa-building-columns text-4xl"></i>
                             <i class="fa-solid fa-arrow-right-arrow-left text-2xl text-[#008E9F]"></i>
                         </div>
@@ -222,32 +214,17 @@
                         Banca en Línea
                     </span>
                     <h3 class="font-extrabold text-lg text-[#07292E]">Transferencia Bancaria Banrural</h3>
-                    <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
+                    <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
                         Realiza tu pago mediante transferencia electrónica a nuestra cuenta en <strong>Banrural</strong>.
                     </p>
-
-                    <ul class="detail-list">
-                        <li>
-                            <i class="fa-solid fa-university"></i>
-                            <span><strong>Banco:</strong> Banrural</span>
-                        </li>
-                        <li>
-                            <i class="fa-solid fa-hashtag"></i>
-                            <span><strong>Cuenta:</strong> (Colocar número y tipo de cuenta aquí)</span>
-                        </li>
-                        <li>
-                            <i class="fa-solid fa-user-check"></i>
-                            <span><strong>A nombre de:</strong> Policlínica Familiar (editar si aplica)</span>
-                        </li>
-                    </ul>
                 </article>
 
                 <!-- 3. VISA CUOTAS -->
                 <article class="payment-card" style="--c-accent:#F49020;">
-                    <div class="bill-stage bg-[#FEF3E6] border border-[#FAB543]/50 text-[#C56A0E]">
+                    <div class="bill-stage bg-[#FEF3E6]/90 border border-[#FAB543]/50 text-[#C56A0E]">
                         <img src="visa-cuotas.png" alt="Visa Cuotas"
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                        <div class="flex items-center justify-center gap-3">
+                        <div class="hidden items-center justify-center gap-3">
                             <i class="fa-brands fa-cc-visa text-4xl"></i>
                             <i class="fa-solid fa-calendar-days text-3xl text-[#F49020]"></i>
                         </div>
@@ -257,45 +234,64 @@
                         Tarjeta de Crédito
                     </span>
                     <h3 class="font-extrabold text-lg text-[#07292E]">Visa Cuotas</h3>
-                    <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
+                    <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
                         Facilidad para fraccionar tus pagos en cuotas con tarjetas Visa participantes según condiciones vigentes.
                     </p>
+                </article>
 
-                    <ul class="detail-list">
-                        <li>
-                            <i class="fa-solid fa-credit-card"></i>
-                            <span><strong>Modalidad:</strong> Visa Cuotas (editar plazos disponibles en clínica)</span>
-                        </li>
-                        <li>
-                            <i class="fa-solid fa-circle-info"></i>
-                            <span>Consulta en recepción el monto mínimo y opciones vigentes.</span>
-                        </li>
-                    </ul>
+                <!-- 4. TRANSFERENCIA CON CUIK -->
+                <article class="payment-card" style="--c-accent:#5BC0EB;">
+                    <div class="bill-stage bg-[#EBF7FC]/90 border border-[#5BC0EB]/50 text-[#006D7A]">
+                        <img src="cuik.png" alt="Transferencia con Cuik"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="hidden items-center justify-center gap-3">
+                            <i class="fa-solid fa-qrcode text-4xl text-[#008E9F]"></i>
+                            <i class="fa-solid fa-mobile-screen-button text-3xl text-[#34B78F]"></i>
+                        </div>
+                    </div>
+
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#006D7A] bg-[#EBF7FC] px-3 py-1 rounded-full self-start mb-2">
+                        Pago Móvil / QR
+                    </span>
+                    <h3 class="font-extrabold text-lg text-[#07292E]">Transferencia con Cuik</h3>
+                    <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                        Paga al instante desde tu app bancaria mediante transferencia o código QR con Cuik.
+                    </p>
                 </article>
 
             </div>
         </section>
 
-        <!-- ================================================================== -->
-        <!-- SECCION 3: MENSAJE DE RESPALDO Y CONFIANZA                         -->
-        <!-- ================================================================== -->
-        <section class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div class="flex items-start gap-3.5">
-                <div class="w-10 h-10 rounded-xl bg-[#E9F8F2] text-[#1F7A5E] flex items-center justify-center text-lg shrink-0">
-                    <i class="fa-solid fa-lock"></i>
-                </div>
-                <div>
-                    <h3 class="font-extrabold text-sm sm:text-base text-[#07292E]">
-                        Sin cobros ocultos, con la transparencia que nos caracteriza
-                    </h3>
-                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5 leading-relaxed">
-                        Si tienes dudas antes de realizar tu pago o necesitas confirmar algún dato, nuestro equipo en recepción te orientará con gusto.
-                    </p>
-                </div>
-            </div>
-        </section>
-
     </main>
 
+    <script>
+        const ATMOSFERAS = [
+            { angle: '135deg', c1: 'rgba(91, 192, 235, 0.24)', c2: 'rgba(235, 247, 252, 0.84)', c3: 'rgba(52, 183, 143, 0.20)', top: '#5BC0EB' },
+            { angle: '160deg', c1: 'rgba(52, 183, 143, 0.22)', c2: 'rgba(233, 248, 242, 0.86)', c3: 'rgba(0, 142, 159, 0.18)', top: '#34B78F' },
+            { angle: '115deg', c1: 'rgba(0, 142, 159, 0.20)', c2: 'rgba(229, 244, 246, 0.86)', c3: 'rgba(91, 192, 235, 0.24)', top: '#008E9F' },
+            { angle: '145deg', c1: 'rgba(145, 206, 170, 0.24)', c2: 'rgba(241, 249, 252, 0.86)', c3: 'rgba(250, 181, 67, 0.12)', top: '#91CEAA' }
+        ];
+
+        let pasoAtmosfera = 0;
+        function rotarAtmosfera() {
+            pasoAtmosfera = (pasoAtmosfera + 1) % ATMOSFERAS.length;
+            const a = ATMOSFERAS[pasoAtmosfera];
+            const offsetX = (pasoAtmosfera * 28) % 112;
+            const offsetY = (pasoAtmosfera * 19) % 96;
+            const root = document.documentElement.style;
+            root.setProperty('--bg-angle', a.angle);
+            root.setProperty('--bg-c1', a.c1);
+            root.setProperty('--bg-c2', a.c2);
+            root.setProperty('--bg-c3', a.c3);
+            root.setProperty('--logo-pos', `${offsetX}px ${offsetY}px`);
+            root.setProperty('--accent-top', a.top);
+        }
+
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('.payment-card')) {
+                rotarAtmosfera();
+            }
+        });
+    </script>
 </body>
 </html>
