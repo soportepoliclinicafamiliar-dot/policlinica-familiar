@@ -10,9 +10,10 @@
     GUIA RAPIDA PARA EDITAR SIN SABER PROGRAMACION:
 
     1. Este archivo vive DENTRO de index.html (por eso no lleva menu ni footer).
-    2. Todas las referencias de imagen usan formato .png.
-    3. Fondo/cortina: usa hospitalizacion_servicios.png con velo anaranjado
-       suave y traslúcido (#F49020 / #B36209).
+    2. Fondo/cortina: usa hospitalizacion_servicios.png (.png) con velo
+       anaranjado suave y traslúcido (#F49020 / #B36209).
+    3. Imágenes de galerías: configuradas en .jpeg para no renombrar tus
+       archivos manualmente.
     4. Cada tarjeta incluye "Ver Detalles" y "Ver Imágenes", y dentro del
        modal tambien puedes abrir el carrusel de instalaciones.
     ==========================================================================
@@ -44,7 +45,7 @@
             min-height: 100vh;
             position: relative;
         }
-        /* Foto de fondo + cortina/velo anaranjado suave y traslúcido */
+        /* Foto de fondo (.png) + cortina/velo anaranjado suave y traslúcido */
         body::before {
             content: "";
             position: fixed;
@@ -118,7 +119,7 @@
 
         /* Fondo fotografico para Consulta Externa con velo para legibilidad */
         .bg-coex-foto {
-            background-image: linear-gradient(135deg, rgba(7, 41, 46, 0.65), rgba(31, 122, 94, 0.58)), url("policlinicacoex.png");
+            background-image: linear-gradient(135deg, rgba(7, 41, 46, 0.65), rgba(31, 122, 94, 0.58)), url("inst-consulta-externa.jpeg");
             background-size: cover;
             background-position: center;
         }
@@ -549,41 +550,49 @@
 
     <!-- SECCION 4: INFORMACION EDITABLE DE CADA MODAL Y GALERIA -->
     <script>
-        // Todas las referencias de imagen en formato .png
+        // Inventario actualizado de imágenes (.jpeg) por galería (fondo: hospitalizacion_servicios.png)
         const GALERIAS_SERVICIOS = {
             consulta: {
                 etiqueta: 'Galería · Consulta Externa',
                 titulo: 'Instalaciones de Consulta Externa',
                 items: [
-                    { titulo: 'Fachada y Acceso a Clínicas', foto: 'policlinicacoex.png', icono: 'fa-building', desc: 'Fachada principal del área de clínicas y consulta externa.' },
-                    { titulo: 'Lobby y Recepción Principal', foto: 'inst-lobby-recepcion.png', icono: 'fa-concierge-bell', desc: 'Recepción principal, orientación y registro para pacientes.' },
-                    { titulo: 'Enfermería, Farmacia y Caja', foto: 'inst-enfermeria-farmacia-caja.png', icono: 'fa-notes-medical', desc: 'Área integrada para pagos en caja, controles de enfermería y farmacia.' },
-                    { titulo: 'Ingreso a Consulta Externa (Clínicas 1 a 5)', foto: 'inst-consulta-externa.png', icono: 'fa-stethoscope', desc: 'Clínicas 1 a 5 de consulta externa. Edita aquí el nombre y especialidad de cada clínica.' },
-                    { titulo: 'Salas de Espera', foto: 'inst-salas-espera-1.png', icono: 'fa-chair', desc: 'Salas de espera cómodas para consulta externa.' },
-                    { titulo: 'Área de Juegos para Niños', foto: 'inst-juegos-ninos.png', icono: 'fa-shapes', desc: 'Espacio infantil seguro durante la espera.' },
-                    { titulo: 'Sanitarios de Consulta Externa', foto: 'inst-sanitario-accesible.png', icono: 'fa-restroom', desc: 'Sanitarios con accesibilidad para silla de ruedas y cambiador de pañales.' }
+                    { titulo: 'Lobby y Recepción Principal', foto: 'inst-lobby-recepcion.jpeg', icono: 'fa-concierge-bell', desc: 'Recepción principal, orientación y registro para pacientes.' },
+                    { titulo: 'Lobby y Recepción Principal (Vista 2)', foto: 'inst-lobby-recepcion1.jpeg', icono: 'fa-concierge-bell', desc: 'Vista complementaria del lobby y recepción principal.' },
+                    { titulo: 'Farmacia y Caja', foto: 'inst-farmacia-caja.jpeg', icono: 'fa-cash-register', desc: 'Área de dispensación farmacéutica y pagos en caja.' },
+                    { titulo: 'Enfermería', foto: 'inst-enfermeria.jpeg', icono: 'fa-user-nurse', desc: 'Atención inicial, triaje y controles de enfermería.' },
+                    { titulo: 'Ingreso a Consulta Externa (Clínicas 1 a 5)', foto: 'inst-consulta-externa.jpeg', icono: 'fa-stethoscope', desc: 'Clínicas 1 a 5 de consulta externa para atención ambulatoria.' },
+                    { titulo: 'Salas de Espera', foto: 'inst-salas-espera-1.jpeg', icono: 'fa-chair', desc: 'Salas de espera cómodas para consulta externa.' },
+                    { titulo: 'Área de Juegos para Niños', foto: 'inst-juegos-ninos.jpeg', icono: 'fa-shapes', desc: 'Espacio infantil seguro durante la espera.' },
+                    { titulo: 'Sanitarios de Consulta Externa', foto: 'inst-sanitario-accesible.jpeg', icono: 'fa-restroom', desc: 'Sanitarios con accesibilidad para silla de ruedas y cambiador de pañales.' },
+                    { titulo: 'Pasillos de Instalaciones (1)', foto: 'Inst-pasillo1.jpeg', icono: 'fa-route', desc: 'Circulación interna y señalización de consulta externa.' },
+                    { titulo: 'Pasillos de Instalaciones (2)', foto: 'Inst-pasillo2.jpeg', icono: 'fa-route', desc: 'Pasillo de conexión entre áreas asistenciales.' },
+                    { titulo: 'Pasillos de Instalaciones (3)', foto: 'Inst-pasillo3.jpeg', icono: 'fa-route', desc: 'Vista adicional de los pasillos institucionales.' }
                 ]
             },
             emergencia: {
                 etiqueta: 'Galería · Urgencias y Quirófanos',
                 titulo: 'Emergencia, Quirófanos y Central de Equipos',
                 items: [
-                    { titulo: 'Área de Emergencia 24/7', foto: 'Emergencia.png', icono: 'fa-truck-medical', desc: 'Atención inmediata y estabilización de urgencias las 24 horas.' },
-                    { titulo: 'Quirófano 1 (Procedimientos Mayores)', foto: 'inst-quirofano-1.png', icono: 'fa-syringe', desc: 'Sala de operaciones principal, de mayor amplitud para cirugías mayores.' },
-                    { titulo: 'Quirófano 2 (Procedimientos y Parto Natural)', foto: 'inst-quirofano-2.png', icono: 'fa-baby', desc: 'Sala con equipamiento equivalente al Quirófano 1, enfocada en procedimientos de menor complejidad y parto natural.' },
-                    { titulo: 'Central de Equipos y Esterilización', foto: 'inst-esterilizacion.png', icono: 'fa-pump-medical', desc: 'Esterilización integral del instrumental y material médico.' }
+                    { titulo: 'Área de Emergencia 24/7', foto: 'Emergencia.jpeg', icono: 'fa-truck-medical', desc: 'Atención inmediata y estabilización de urgencias las 24 horas.' },
+                    { titulo: 'Quirófano 1 (Procedimientos Mayores)', foto: 'inst-quirofano-1.jpeg', icono: 'fa-syringe', desc: 'Sala de operaciones principal, de mayor amplitud para cirugías mayores.' },
+                    { titulo: 'Quirófano 2 (Procedimientos y Parto Natural)', foto: 'inst-quirofano-2.jpeg', icono: 'fa-baby', desc: 'Sala con equipamiento equivalente al Quirófano 1, enfocada en procedimientos de menor complejidad y parto natural.' },
+                    { titulo: 'Central de Equipos y Esterilización', foto: 'inst-esterilizacion.jpeg', icono: 'fa-pump-medical', desc: 'Esterilización integral del instrumental y material médico.' }
                 ]
             },
             hospitalizacion: {
-                etiqueta: 'Galería · Segundo Nivel (Sin Quirófanos)',
+                etiqueta: 'Galería · Hospitalización',
                 titulo: 'Instalaciones de Hospitalización',
                 items: [
-                    { titulo: 'Hospitalización General', foto: 'hospitalizacion_servicios.png', icono: 'fa-bed-pulse', desc: 'Atención continua y seguimiento intrahospitalario.' },
-                    { titulo: 'Recepción y Espera del Segundo Nivel', foto: 'inst-recepcion-n2.png', icono: 'fa-hotel', desc: 'Recepción y sala de espera para visitantes y familiares.' },
-                    { titulo: 'Estación de Enfermería', foto: 'inst-estacion-enfermeria.png', icono: 'fa-user-nurse', desc: 'Monitoreo y coordinación del cuidado de enfermería.' },
-                    { titulo: 'Habitaciones 1 a 5 (Incluye 202 VIP)', foto: 'inst-habitaciones-n2.png', icono: 'fa-bed-pulse', desc: 'Habitaciones 1 a 5; la 202 VIP está equipada para cuidados críticos.' },
-                    { titulo: 'Baños Sanitarios Generales y Privados', foto: 'inst-banos-n2.png', icono: 'fa-bath', desc: 'Baño privado en cada habitación y sanitarios generales en el nivel.' },
-                    { titulo: 'Área de Cocina', foto: 'inst-cocina-n2.png', icono: 'fa-utensils', desc: 'Preparación de alimentos y dietas hospitalarias.' }
+                    { titulo: 'Hospitalización General', foto: 'Hospitalización.jpeg', icono: 'fa-bed-pulse', desc: 'Atención continua y seguimiento intrahospitalario.' },
+                    { titulo: 'Recepción y Espera del Segundo Nivel', foto: 'hospitalizacion_servicios.jpeg', icono: 'fa-hotel', desc: 'Recepción y sala de espera para visitantes y familiares en el segundo nivel.' },
+                    { titulo: 'Estación de Enfermería', foto: 'inst-estacion-enfermeria.jpeg', icono: 'fa-user-nurse', desc: 'Monitoreo y coordinación del cuidado de enfermería.' },
+                    { titulo: 'Habitaciones 1 a 5 (Incluye 202 VIP)', foto: 'servicios_varios.jpeg', icono: 'fa-bed-pulse', desc: 'Habitaciones 1 a 5; la 202 VIP está equipada para cuidados críticos.' },
+                    { titulo: 'Baños Sanitarios Generales Hombres', foto: 'inst-banos-n1.jpeg', icono: 'fa-restroom', desc: 'Servicio sanitario general para caballeros.' },
+                    { titulo: 'Baños Sanitarios Generales Mujeres', foto: 'inst-banos-n2.jpeg', icono: 'fa-restroom', desc: 'Servicio sanitario general para damas.' },
+                    { titulo: 'Baños Sanitarios Privados', foto: 'inst-banos-n3.jpeg', icono: 'fa-bath', desc: 'Baños sanitarios privados de hospitalización.' },
+                    { titulo: 'Área de Cocina', foto: 'inst-cocina-n2.jpeg', icono: 'fa-utensils', desc: 'Preparación de alimentos y dietas hospitalarias.' },
+                    { titulo: 'Rampa de Acceso (1)', foto: 'inst-Rampa-1.jpeg', icono: 'fa-wheelchair', desc: 'Rampa de acceso para movilidad segura.' },
+                    { titulo: 'Rampa de Acceso (2)', foto: 'inst-Rampa-2.jpeg', icono: 'fa-wheelchair', desc: 'Vista adicional de rampa de acceso.' }
                 ]
             }
         };
