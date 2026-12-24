@@ -8,8 +8,8 @@
     MODULO: FORMAS-DE-PAGO.HTML (OPCIONES DE PAGO - VERSION EMBEBIBLE)
     ==========================================================================
     1. Este archivo vive DENTRO de Index.html (por eso no lleva menu ni footer).
-    2. Fondo/cortina: mosaico pequeño y translúcido de logo.png bajo cortina
-       azul celeste + verde Tiffany/petróleo, con variación por clic.
+    2. Fondo/cortina: mosaico animado de logo.png inclinado -45deg con
+       retorno corto (salto suave de ida y regreso) bajo cortina celeste/Tiffany.
     3. Tarjetas: conservan exactamente el texto de la captura + Cuik.
     ==========================================================================
     -->
@@ -28,14 +28,6 @@
             --petroleo-dark: #07292E;
             --naranja: #F49020;
             --amarillo: #FAB543;
-
-            /* Variables dinámicas que cambian con cada clic */
-            --bg-angle: 135deg;
-            --bg-c1: rgba(91, 192, 235, 0.24);
-            --bg-c2: rgba(235, 247, 252, 0.84);
-            --bg-c3: rgba(52, 183, 143, 0.20);
-            --logo-pos: 0px 0px;
-            --accent-top: #5BC0EB;
         }
 
         * { -webkit-tap-highlight-color: transparent; }
@@ -47,43 +39,54 @@
             margin: 0;
             min-height: 100vh;
             position: relative;
+            overflow-x: hidden;
         }
 
-        /* Mosaico pequeño y translúcido de logos + cortina celeste/Tiffany */
-        body::before {
-            content: "";
+        /* Mosaico inclinado 45° con retorno corto tipo salto suave */
+        .mosaico-wrap {
             position: fixed;
-            inset: 0;
-            background-color: var(--celeste-suave);
-            background-image:
-                linear-gradient(
-                    var(--bg-angle),
-                    var(--bg-c1),
-                    var(--bg-c2) 52%,
-                    var(--bg-c3)
-                ),
-                url("logo.png");
-            background-size:
-                cover,
-                clamp(68px, 7.5vw, 108px) auto;
-            background-position:
-                center,
-                var(--logo-pos);
-            background-repeat:
-                no-repeat,
-                repeat;
-            opacity: 0.97;
-            z-index: -1;
+            inset: -50vmax;
+            z-index: -2;
             pointer-events: none;
-            transition: background-position 0.65s ease, filter 0.65s ease;
+            transform: rotate(-45deg);
+            transform-origin: center;
         }
 
+        .mosaico-track {
+            width: 100%;
+            height: 100%;
+            background-color: var(--celeste-suave);
+            background-image: url("logo.png");
+            background-repeat: repeat;
+            background-size: clamp(68px, 7.5vw, 108px) auto;
+            opacity: 0.30;
+            animation: saltoSuave 6s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        @keyframes saltoSuave {
+            0%, 100% { transform: translate3d(0, 0, 0); }
+            50%      { transform: translate3d(14px, 0, 0); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .mosaico-track { animation: none; }
+        }
+
+        /* Cortina suave y traslúcida sobre el mosaico animado */
         body::after {
             content: "";
             position: fixed;
             inset: 0;
-            background: radial-gradient(circle at 18% 12%, rgba(91, 192, 235, 0.16), transparent 45%),
-                        radial-gradient(circle at 86% 78%, rgba(52, 183, 143, 0.15), transparent 48%);
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(91, 192, 235, 0.16),
+                    rgba(235, 247, 252, 0.54) 52%,
+                    rgba(52, 183, 143, 0.16)
+                ),
+                radial-gradient(circle at 18% 12%, rgba(91, 192, 235, 0.14), transparent 45%),
+                radial-gradient(circle at 86% 78%, rgba(52, 183, 143, 0.14), transparent 48%);
             z-index: -1;
             pointer-events: none;
         }
@@ -110,23 +113,24 @@
             pointer-events: none;
         }
 
-        /* Tarjetas de formas de pago */
+        /* Tarjetas semitransparentes para que se note el logo como marca de agua */
         .payment-card {
-            background: rgba(255, 255, 255, 0.80);
-            backdrop-filter: blur(6px);
-            border: 1px solid rgba(255, 255, 255, 0.84);
+            background: rgba(255, 255, 255, 0.56);
+            border: 1px solid rgba(255, 255, 255, 0.88);
             border-top: 5px solid var(--c-accent, #34B78F);
             border-radius: 1.5rem;
             padding: 1.6rem;
             display: flex;
             flex-direction: column;
-            box-shadow: 0 10px 26px -14px rgba(7, 41, 46, 0.22);
+            box-shadow: 0 10px 26px -14px rgba(7, 41, 46, 0.24);
             transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
                         box-shadow 0.3s ease,
-                        border-color 0.3s ease;
+                        border-color 0.3s ease,
+                        background-color 0.3s ease;
         }
         .payment-card:hover {
             transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.70);
             border-color: var(--c-accent, #34B78F);
             box-shadow: 0 22px 38px -18px rgba(7, 41, 46, 0.30);
         }
@@ -153,25 +157,21 @@
 </head>
 <body class="p-4 sm:p-6 lg:p-10">
 
+    <div class="mosaico-wrap" aria-hidden="true">
+        <div class="mosaico-track"></div>
+    </div>
+
     <main class="max-w-6xl mx-auto space-y-8">
 
         <!-- SECCION 1: ENCABEZADO -->
         <section class="hero-box rounded-3xl p-7 sm:p-10 text-white shadow-lg">
-            <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-                <div class="max-w-2xl">
-                    <span class="inline-flex items-center gap-2 bg-white/15 border border-white/25 backdrop-blur px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest">
-                        <i class="fa-solid fa-shield-halved text-[#91CEAA]"></i> Atención Clara y Segura
-                    </span>
-                    <h1 class="text-3xl sm:text-4xl font-extrabold mt-4 tracking-tight leading-tight">
-                        Formas de Pago
-                    </h1>
-                </div>
-
-                <button type="button" onclick="rotarAtmosfera()"
-                        class="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 text-white border border-white/30 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all self-start lg:self-auto shrink-0">
-                    <i class="fa-solid fa-wand-magic-sparkles text-[#91CEAA]"></i>
-                    <span>Cambiar tono</span>
-                </button>
+            <div class="relative z-10 max-w-2xl">
+                <span class="inline-flex items-center gap-2 bg-white/15 border border-white/25 backdrop-blur px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest">
+                    <i class="fa-solid fa-shield-halved text-[#91CEAA]"></i> Atención Clara y Segura
+                </span>
+                <h1 class="text-3xl sm:text-4xl font-extrabold mt-4 tracking-tight leading-tight">
+                    Formas de Pago
+                </h1>
             </div>
         </section>
 
@@ -181,7 +181,7 @@
 
                 <!-- 1. PAGO EN EFECTIVO -->
                 <article class="payment-card" style="--c-accent:#34B78F;">
-                    <div class="bill-stage bg-[#E9F8F2]/90 border border-[#91CEAA]/50 text-[#1F7A5E]">
+                    <div class="bill-stage bg-[#E9F8F2]/85 border border-[#91CEAA]/50 text-[#1F7A5E]">
                         <img src="pago-efectivo.png" alt="Pago en Efectivo"
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="hidden items-center justify-center gap-3">
@@ -190,18 +190,18 @@
                         </div>
                     </div>
 
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#1F7A5E] bg-[#E9F8F2] px-3 py-1 rounded-full self-start mb-2">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#1F7A5E] bg-[#E9F8F2]/90 px-3 py-1 rounded-full self-start mb-2">
                         Caja y Recepción
                     </span>
                     <h3 class="font-extrabold text-lg text-[#07292E]">Pago en Efectivo</h3>
-                    <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                    <p class="text-xs text-slate-800 mt-1.5 leading-relaxed">
                         Pago directo en efectivo al momento de tu consulta o servicio, con información clara y comprobante correspondiente.
                     </p>
                 </article>
 
                 <!-- 2. TRANSFERENCIA BANCARIA BANRURAL -->
                 <article class="payment-card" style="--c-accent:#008E9F;">
-                    <div class="bill-stage bg-[#E5F4F6]/90 border border-[#7BCEE0]/50 text-[#006D7A]">
+                    <div class="bill-stage bg-[#E5F4F6]/85 border border-[#7BCEE0]/50 text-[#006D7A]">
                         <img src="banrural.png" alt="Transferencia Bancaria Banrural"
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="hidden items-center justify-center gap-3">
@@ -210,18 +210,18 @@
                         </div>
                     </div>
 
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#006D7A] bg-[#E5F4F6] px-3 py-1 rounded-full self-start mb-2">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#006D7A] bg-[#E5F4F6]/90 px-3 py-1 rounded-full self-start mb-2">
                         Banca en Línea
                     </span>
                     <h3 class="font-extrabold text-lg text-[#07292E]">Transferencia Bancaria Banrural</h3>
-                    <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                    <p class="text-xs text-slate-800 mt-1.5 leading-relaxed">
                         Realiza tu pago mediante transferencia electrónica a nuestra cuenta en <strong>Banrural</strong>.
                     </p>
                 </article>
 
                 <!-- 3. VISA CUOTAS -->
                 <article class="payment-card" style="--c-accent:#F49020;">
-                    <div class="bill-stage bg-[#FEF3E6]/90 border border-[#FAB543]/50 text-[#C56A0E]">
+                    <div class="bill-stage bg-[#FEF3E6]/85 border border-[#FAB543]/50 text-[#C56A0E]">
                         <img src="visa-cuotas.png" alt="Visa Cuotas"
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="hidden items-center justify-center gap-3">
@@ -230,18 +230,18 @@
                         </div>
                     </div>
 
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#C56A0E] bg-[#FEF3E6] px-3 py-1 rounded-full self-start mb-2">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#C56A0E] bg-[#FEF3E6]/90 px-3 py-1 rounded-full self-start mb-2">
                         Tarjeta de Crédito
                     </span>
                     <h3 class="font-extrabold text-lg text-[#07292E]">Visa Cuotas</h3>
-                    <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                    <p class="text-xs text-slate-800 mt-1.5 leading-relaxed">
                         Facilidad para fraccionar tus pagos en cuotas con tarjetas Visa participantes según condiciones vigentes.
                     </p>
                 </article>
 
                 <!-- 4. TRANSFERENCIA CON CUIK -->
                 <article class="payment-card" style="--c-accent:#5BC0EB;">
-                    <div class="bill-stage bg-[#EBF7FC]/90 border border-[#5BC0EB]/50 text-[#006D7A]">
+                    <div class="bill-stage bg-[#EBF7FC]/85 border border-[#5BC0EB]/50 text-[#006D7A]">
                         <img src="cuik.png" alt="Transferencia con Cuik"
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="hidden items-center justify-center gap-3">
@@ -250,11 +250,11 @@
                         </div>
                     </div>
 
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#006D7A] bg-[#EBF7FC] px-3 py-1 rounded-full self-start mb-2">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#006D7A] bg-[#EBF7FC]/90 px-3 py-1 rounded-full self-start mb-2">
                         Pago Móvil / QR
                     </span>
                     <h3 class="font-extrabold text-lg text-[#07292E]">Transferencia con Cuik</h3>
-                    <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                    <p class="text-xs text-slate-800 mt-1.5 leading-relaxed">
                         Paga al instante desde tu app bancaria mediante transferencia o código QR con Cuik.
                     </p>
                 </article>
@@ -263,35 +263,5 @@
         </section>
 
     </main>
-
-    <script>
-        const ATMOSFERAS = [
-            { angle: '135deg', c1: 'rgba(91, 192, 235, 0.24)', c2: 'rgba(235, 247, 252, 0.84)', c3: 'rgba(52, 183, 143, 0.20)', top: '#5BC0EB' },
-            { angle: '160deg', c1: 'rgba(52, 183, 143, 0.22)', c2: 'rgba(233, 248, 242, 0.86)', c3: 'rgba(0, 142, 159, 0.18)', top: '#34B78F' },
-            { angle: '115deg', c1: 'rgba(0, 142, 159, 0.20)', c2: 'rgba(229, 244, 246, 0.86)', c3: 'rgba(91, 192, 235, 0.24)', top: '#008E9F' },
-            { angle: '145deg', c1: 'rgba(145, 206, 170, 0.24)', c2: 'rgba(241, 249, 252, 0.86)', c3: 'rgba(250, 181, 67, 0.12)', top: '#91CEAA' }
-        ];
-
-        let pasoAtmosfera = 0;
-        function rotarAtmosfera() {
-            pasoAtmosfera = (pasoAtmosfera + 1) % ATMOSFERAS.length;
-            const a = ATMOSFERAS[pasoAtmosfera];
-            const offsetX = (pasoAtmosfera * 28) % 112;
-            const offsetY = (pasoAtmosfera * 19) % 96;
-            const root = document.documentElement.style;
-            root.setProperty('--bg-angle', a.angle);
-            root.setProperty('--bg-c1', a.c1);
-            root.setProperty('--bg-c2', a.c2);
-            root.setProperty('--bg-c3', a.c3);
-            root.setProperty('--logo-pos', `${offsetX}px ${offsetY}px`);
-            root.setProperty('--accent-top', a.top);
-        }
-
-        document.addEventListener('click', (e) => {
-            if (e.target.closest('.payment-card')) {
-                rotarAtmosfera();
-            }
-        });
-    </script>
 </body>
 </html>
