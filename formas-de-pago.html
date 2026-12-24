@@ -8,8 +8,8 @@
     MODULO: FORMAS-DE-PAGO.HTML (OPCIONES DE PAGO - VERSION EMBEBIBLE)
     ==========================================================================
     1. Este archivo vive DENTRO de Index.html (por eso no lleva menu ni footer).
-    2. Fondo/cortina: mosaico animado de logo.png inclinado -45deg con
-       retorno corto (salto suave de ida y regreso) bajo cortina celeste/Tiffany.
+    2. Fondo/cortina: mosaico fijo de logo.png inclinado -45deg sin movimiento
+       bajo cortina celeste/Tiffany.
     3. Tarjetas: conservan exactamente el texto de la captura + Cuik.
     ==========================================================================
     -->
@@ -42,7 +42,7 @@
             overflow-x: hidden;
         }
 
-        /* Mosaico inclinado 45° con retorno corto tipo salto suave */
+        /* Mosaico fijo de logo.png inclinado 45° sin movimiento */
         .mosaico-wrap {
             position: fixed;
             inset: -50vmax;
@@ -60,20 +60,9 @@
             background-repeat: repeat;
             background-size: clamp(68px, 7.5vw, 108px) auto;
             opacity: 0.30;
-            animation: saltoSuave 6s ease-in-out infinite;
-            will-change: transform;
         }
 
-        @keyframes saltoSuave {
-            0%, 100% { transform: translate3d(0, 0, 0); }
-            50%      { transform: translate3d(14px, 0, 0); }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .mosaico-track { animation: none; }
-        }
-
-        /* Cortina suave y traslúcida sobre el mosaico animado */
+        /* Cortina suave y traslúcida sobre el mosaico fijo */
         body::after {
             content: "";
             position: fixed;
