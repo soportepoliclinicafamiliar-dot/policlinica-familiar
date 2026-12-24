@@ -10,14 +10,17 @@
     GUIA RAPIDA PARA EDITAR SIN SABER PROGRAMACION:
 
     1. Este archivo vive DENTRO de Index.html (por eso no lleva menu ni footer).
-    2. ¿COMO CONFIGURAR CADA GUIA EN const CUIDADOS_DATA (SECCION 4)?
+    2. Fondo/cortina: mosaico fijo de logo.png inclinado -45deg sin movimiento
+       bajo cortina suave.
+    3. ¿COMO CONFIGURAR CADA GUIA EN const CUIDADOS_DATA (SECCION 4)?
+       - id: identificador unico (ej. "cuidado1", "cuidado4").
        - tipo: "auto" (detecta por extension), "imagen", "pdf", "oficina",
                "texto", "audio", "video" o "otro".
        - archivo: nombre del archivo en la carpeta o URL completa.
-       - titulo, tag, resumen, puntos: textos visibles en tarjeta y modal.
-    3. ¿COMO AGREGAR UNA NUEVA GUIA DE CUIDADOS?
-       - Copia un bloque <article class="care-card" ...>...</article> en la
-         SECCION 2 y agrega su entrada correspondiente en const CUIDADOS_DATA.
+       - titulo, tag, resumen, puntos: textos visibles en tarjeta, buscador y modal.
+       - accent: color superior de la tarjeta (ej. "#34B78F").
+       - thumbType: "imagen" | "pdf" | "multiformato" (opcional).
+       - thumbSrc: URL o nombre de portada (opcional).
     ==========================================================================
     -->
     <title>Guía de Cuidados | Policlínica Familiar</title>
@@ -32,19 +35,62 @@
             --petroleo: #008E9F;
             --petroleo-dark: #07292E;
             --naranja: #F49020;
+            --fondo-base: #eef6f7;
         }
 
         * { -webkit-tap-highlight-color: transparent; }
+        html { min-height: 100%; }
         body {
             font-family: 'Inter', sans-serif;
-            background: #f1f5f9;
+            background-color: var(--fondo-base);
             color: #1e293b;
             margin: 0;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
         }
+
+        /* Mosaico fijo de logo.png inclinado 45° sin movimiento */
+        .mosaico-wrap {
+            position: fixed;
+            inset: -50vmax;
+            z-index: -2;
+            pointer-events: none;
+            transform: rotate(-45deg);
+            transform-origin: center;
+        }
+
+        .mosaico-track {
+            width: 100%;
+            height: 100%;
+            background-color: var(--fondo-base);
+            background-image: url("logo.png");
+            background-repeat: repeat;
+            background-size: clamp(68px, 7.5vw, 108px) auto;
+            opacity: 0.36;
+        }
+
+        /* Cortina suave y traslúcida sobre el mosaico fijo */
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(
+                135deg,
+                rgba(0, 142, 159, 0.14),
+                rgba(241, 245, 249, 0.56) 52%,
+                rgba(52, 183, 143, 0.16)
+            );
+            z-index: -1;
+            pointer-events: none;
+        }
+
         h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; }
 
         .hero-box {
-            background: linear-gradient(135deg, #07292E 0%, #008E9F 55%, #34B78F 100%);
+            background: linear-gradient(135deg, rgba(7, 41, 46, 0.92) 0%, rgba(0, 142, 159, 0.88) 55%, rgba(52, 183, 143, 0.84) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.30);
             position: relative;
             overflow: hidden;
         }
@@ -60,23 +106,54 @@
             pointer-events: none;
         }
 
+        .search-shell {
+            background: rgba(255, 255, 255, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.92);
+            border-radius: 1.15rem;
+            padding: 0.35rem 0.5rem 0.35rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            box-shadow: 0 8px 22px -14px rgba(7, 41, 46, 0.22);
+            transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .search-shell:focus-within {
+            background: rgba(255, 255, 255, 0.92);
+            border-color: #008E9F;
+            box-shadow: 0 12px 26px -14px rgba(0, 142, 159, 0.35);
+        }
+        .search-input {
+            width: 100%;
+            background: transparent;
+            border: 0;
+            outline: none;
+            font-size: 0.9rem;
+            color: #0f172a;
+            padding: 0.55rem 0;
+        }
+        .search-input::placeholder {
+            color: #475569;
+        }
+
         .care-card {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
+            background: rgba(255, 255, 255, 0.56);
+            border: 1px solid rgba(255, 255, 255, 0.88);
             border-top: 5px solid var(--c-accent, #34B78F);
             border-radius: 1.5rem;
             padding: 1.45rem;
             display: flex;
             flex-direction: column;
-            box-shadow: 0 6px 22px -14px rgba(7, 41, 46, 0.16);
+            box-shadow: 0 10px 26px -14px rgba(7, 41, 46, 0.22);
             transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
                         box-shadow 0.3s ease,
-                        border-color 0.3s ease;
+                        border-color 0.3s ease,
+                        background-color 0.3s ease;
         }
         .care-card:hover {
             transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.70);
             border-color: var(--c-accent, #34B78F);
-            box-shadow: 0 22px 38px -18px rgba(7, 41, 46, 0.24);
+            box-shadow: 0 22px 38px -18px rgba(7, 41, 46, 0.28);
         }
 
         .care-thumb {
@@ -84,8 +161,8 @@
             height: 210px;
             border-radius: 1rem;
             overflow: hidden;
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
+            background: rgba(248, 250, 252, 0.82);
+            border: 1px solid rgba(226, 232, 240, 0.9);
             margin-bottom: 1.1rem;
             display: flex;
             align-items: center;
@@ -231,6 +308,10 @@
 </head>
 <body class="p-4 sm:p-6 lg:p-10">
 
+    <div class="mosaico-wrap" aria-hidden="true">
+        <div class="mosaico-track"></div>
+    </div>
+
     <main class="max-w-6xl mx-auto space-y-8">
 
         <!-- SECCION 1: ENCABEZADO -->
@@ -248,98 +329,33 @@
             </div>
         </section>
 
-        <!-- SECCION 2: TARJETAS DE GUIAS DE CUIDADOS -->
+        <!-- SECCION 2: BUSCADOR Y TARJETAS DE GUIAS DE CUIDADOS -->
         <section class="space-y-5">
-            <div>
-                <h2 class="text-xl sm:text-2xl font-extrabold text-[#07292E]">Guías y Archivos de Cuidados</h2>
-                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-                    Abre cualquier archivo en un visor adaptable a teléfono, tablet y computadora.
-                </p>
+            <div class="bg-white/65 border border-white/85 rounded-2xl px-5 py-4 shadow-sm space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-[#07292E]">Guías y Archivos de Cuidados</h2>
+                    <span id="contadorGuias" class="text-xs font-bold text-[#006D7A] bg-[#E5F4F6]/90 px-3 py-1 rounded-full self-start sm:self-auto"></span>
+                </div>
+
+                <div class="search-shell">
+                    <i class="fa-solid fa-magnifying-glass text-[#008E9F] text-sm shrink-0" aria-hidden="true"></i>
+                    <input id="buscadorGuias"
+                           type="search"
+                           class="search-input"
+                           placeholder="Buscar por palabra clave (ej. recién nacido, PDF, postoperatorio)..."
+                           aria-label="Buscar guías de cuidados por palabra clave"
+                           oninput="filtrarGuias()">
+                    <button id="btnLimpiarBusqueda"
+                            type="button"
+                            onclick="limpiarBusqueda()"
+                            aria-label="Limpiar búsqueda"
+                            class="hidden w-8 h-8 rounded-lg text-slate-500 hover:text-[#07292E] hover:bg-slate-200/70 flex items-center justify-center transition-colors shrink-0">
+                        <i class="fa-solid fa-xmark text-sm"></i>
+                    </button>
+                </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-
-                <!-- GUIA 1: CUIDADOS EN IMAGEN -->
-                <article class="care-card" style="--c-accent:#34B78F;">
-                    <div class="care-thumb" onclick="abrirCuidado('cuidado1')">
-                        <img src="https://drive.google.com/thumbnail?id=1zvTIIwFPfanVXeEDVQ78IYdZgZifFl30&sz=w1200"
-                             alt="Señales de Peligro del Recién Nacido"
-                             onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');">
-                        <div class="hidden flex-col items-center justify-center gap-2 p-4 text-[#1F7A5E] text-center">
-                            <i class="fa-solid fa-house-medical text-4xl"></i>
-                            <span class="text-xs font-extrabold uppercase tracking-wider">Señales de Peligro del Recién Nacido</span>
-                            <span class="text-[11px] text-slate-500">Imagen / JPG / PNG / WEBP</span>
-                        </div>
-                    </div>
-
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#1F7A5E] bg-[#E9F8F2] px-3 py-1 rounded-full self-start mb-2">
-                        Imagen
-                    </span>
-                    <h3 class="font-extrabold text-lg text-[#07292E]">Señales de Peligro del Recién Nacido</h3>
-                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">
-                        Indicaciones visuales de cuidado y señales de alarma para la atención oportuna del recién nacido en casa.
-                    </p>
-
-                    <button type="button" onclick="abrirCuidado('cuidado1')" class="btn-care">
-                        <i class="fa-solid fa-up-right-and-down-left-from-center"></i> Abrir Guía
-                    </button>
-                </article>
-
-                <!-- GUIA 2: DOCUMENTO PDF -->
-                <article class="care-card" style="--c-accent:#008E9F;">
-                    <div class="care-thumb" onclick="abrirCuidado('cuidado2')">
-                        <img src="cuidado-pdf.jpg" alt="Instructivo de cuidados en PDF"
-                             onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');">
-                        <div class="flex flex-col items-center justify-center gap-2 p-4 text-[#006D7A] text-center">
-                            <i class="fa-solid fa-file-pdf text-4xl text-[#B22625]"></i>
-                            <span class="text-xs font-extrabold uppercase tracking-wider">Instructivo PDF</span>
-                            <span class="text-[11px] text-slate-500">Archivos .pdf</span>
-                        </div>
-                    </div>
-
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#006D7A] bg-[#E5F4F6] px-3 py-1 rounded-full self-start mb-2">
-                        PDF
-                    </span>
-                    <h3 class="font-extrabold text-lg text-[#07292E]">Instructivo de Cuidados (PDF)</h3>
-                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">
-                        Documento PDF con pautas de recuperación, cuidados post-consulta y recomendaciones de seguimiento.
-                    </p>
-
-                    <button type="button" onclick="abrirCuidado('cuidado2')" class="btn-care">
-                        <i class="fa-solid fa-file-pdf"></i> Abrir PDF
-                    </button>
-                </article>
-
-                <!-- GUIA 3: ARCHIVOS WORD / POWERPOINT / OTROS -->
-                <article class="care-card" style="--c-accent:#F49020;">
-                    <div class="care-thumb" onclick="abrirCuidado('cuidado3')">
-                        <img src="cuidado-archivos.jpg" alt="Documentos de cuidados en varios formatos"
-                             onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');">
-                        <div class="flex flex-col items-center justify-center gap-2 p-4 text-[#C56A0E] text-center">
-                            <div class="flex items-center gap-2.5 text-3xl">
-                                <i class="fa-solid fa-file-word text-[#008E9F]"></i>
-                                <i class="fa-solid fa-file-powerpoint text-[#F49020]"></i>
-                                <i class="fa-solid fa-file-lines text-[#34B78F]"></i>
-                            </div>
-                            <span class="text-xs font-extrabold uppercase tracking-wider">Word / PPT / Texto / Media</span>
-                            <span class="text-[11px] text-slate-500">Multiformato</span>
-                        </div>
-                    </div>
-
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#C56A0E] bg-[#FEF3E6] px-3 py-1 rounded-full self-start mb-2">
-                        Multiformato
-                    </span>
-                    <h3 class="font-extrabold text-lg text-[#07292E]">Documentos y Recursos de Cuidado</h3>
-                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">
-                        Soporte para archivos Word (.doc/.docx), PowerPoint (.ppt/.pptx), texto (.txt/.md), audio, video o descargas.
-                    </p>
-
-                    <button type="button" onclick="abrirCuidado('cuidado3')" class="btn-care">
-                        <i class="fa-solid fa-folder-open"></i> Abrir Archivo
-                    </button>
-                </article>
-
-            </div>
+            <div id="gridGuias" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
         </section>
 
     </main>
@@ -366,6 +382,12 @@
         const CUIDADOS_DATA = {
             cuidado1: {
                 tag: 'Imagen',
+                tagBg: 'text-[#1F7A5E] bg-[#E9F8F2]/90',
+                accent: '#34B78F',
+                btnIcon: 'fa-up-right-and-down-left-from-center',
+                btnText: 'Abrir Guía',
+                thumbType: 'imagen',
+                thumbSrc: 'https://drive.google.com/thumbnail?id=1zvTIIwFPfanVXeEDVQ78IYdZgZifFl30&sz=w1200',
                 titulo: 'Señales de Peligro del Recién Nacido',
                 tipo: 'imagen',
                 archivo: 'https://drive.google.com/thumbnail?id=1zvTIIwFPfanVXeEDVQ78IYdZgZifFl30&sz=w1200',
@@ -377,6 +399,12 @@
             },
             cuidado2: {
                 tag: 'PDF',
+                tagBg: 'text-[#006D7A] bg-[#E5F4F6]/90',
+                accent: '#008E9F',
+                btnIcon: 'fa-file-pdf',
+                btnText: 'Abrir PDF',
+                thumbType: 'pdf',
+                thumbSrc: 'cuidado-pdf.jpg',
                 titulo: 'Instructivo de Cuidados (PDF)',
                 tipo: 'auto',
                 archivo: 'guia-cuidados.pdf',
@@ -388,6 +416,12 @@
             },
             cuidado3: {
                 tag: 'Multiformato',
+                tagBg: 'text-[#C56A0E] bg-[#FEF3E6]/90',
+                accent: '#F49020',
+                btnIcon: 'fa-folder-open',
+                btnText: 'Abrir Archivo',
+                thumbType: 'multiformato',
+                thumbSrc: 'cuidado-archivos.jpg',
                 titulo: 'Documentos y Recursos de Cuidado',
                 tipo: 'auto',
                 archivo: 'guia-cuidados.docx',
@@ -400,6 +434,138 @@
         };
 
         const cModal = document.getElementById('careModal');
+        const gridGuias = document.getElementById('gridGuias');
+        const buscadorGuias = document.getElementById('buscadorGuias');
+        const btnLimpiarBusqueda = document.getElementById('btnLimpiarBusqueda');
+        const contadorGuias = document.getElementById('contadorGuias');
+
+        function escaparHtml(texto) {
+            return String(texto || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function normalizarTexto(texto) {
+            return String(texto || '')
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase()
+                .trim();
+        }
+
+        function construirPortadaTarjeta(clave, item) {
+            const tituloSafe = escaparHtml(item.titulo);
+            const srcSafe = escaparHtml(item.thumbSrc || item.archivo || '');
+
+            if (item.thumbType === 'pdf') {
+                return `
+                    <div class="care-thumb" onclick="abrirCuidado('${clave}')">
+                        <img src="${srcSafe}" alt="Instructivo de cuidados en PDF"
+                             onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');">
+                        <div class="flex flex-col items-center justify-center gap-2 p-4 text-[#006D7A] text-center">
+                            <i class="fa-solid fa-file-pdf text-4xl text-[#B22625]"></i>
+                            <span class="text-xs font-extrabold uppercase tracking-wider">Instructivo PDF</span>
+                            <span class="text-[11px] text-slate-600">Archivos .pdf</span>
+                        </div>
+                    </div>`;
+            }
+
+            if (item.thumbType === 'multiformato') {
+                return `
+                    <div class="care-thumb" onclick="abrirCuidado('${clave}')">
+                        <img src="${srcSafe}" alt="Documentos de cuidados en varios formatos"
+                             onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');">
+                        <div class="flex flex-col items-center justify-center gap-2 p-4 text-[#C56A0E] text-center">
+                            <div class="flex items-center gap-2.5 text-3xl">
+                                <i class="fa-solid fa-file-word text-[#008E9F]"></i>
+                                <i class="fa-solid fa-file-powerpoint text-[#F49020]"></i>
+                                <i class="fa-solid fa-file-lines text-[#34B78F]"></i>
+                            </div>
+                            <span class="text-xs font-extrabold uppercase tracking-wider">Word / PPT / Texto / Media</span>
+                            <span class="text-[11px] text-slate-600">Multiformato</span>
+                        </div>
+                    </div>`;
+            }
+
+            return `
+                <div class="care-thumb" onclick="abrirCuidado('${clave}')">
+                    <img src="${srcSafe}" alt="${tituloSafe}"
+                         onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');">
+                    <div class="hidden flex-col items-center justify-center gap-2 p-4 text-[#1F7A5E] text-center">
+                        <i class="fa-solid fa-house-medical text-4xl"></i>
+                        <span class="text-xs font-extrabold uppercase tracking-wider">${tituloSafe}</span>
+                        <span class="text-[11px] text-slate-600">Imagen / JPG / PNG / WEBP</span>
+                    </div>
+                </div>`;
+        }
+
+        function renderGuias(filtro = '') {
+            const consulta = normalizarTexto(filtro);
+            const entradas = Object.entries(CUIDADOS_DATA);
+
+            const filtradas = entradas.filter(([clave, item]) => {
+                if (!consulta) return true;
+                const textoBusqueda = normalizarTexto([
+                    clave,
+                    item.titulo,
+                    item.tag,
+                    item.tipo,
+                    item.archivo,
+                    item.resumen,
+                    ...(item.puntos || [])
+                ].join(' '));
+                return textoBusqueda.includes(consulta);
+            });
+
+            btnLimpiarBusqueda.classList.toggle('hidden', !filtro.trim());
+            contadorGuias.textContent = filtradas.length === entradas.length
+                ? `${entradas.length} ${entradas.length === 1 ? 'guía' : 'guías'}`
+                : `${filtradas.length} de ${entradas.length} ${entradas.length === 1 ? 'resultado' : 'resultados'}`;
+
+            if (!filtradas.length) {
+                gridGuias.innerHTML = `
+                    <div class="col-span-full bg-white/75 border border-white/90 rounded-2xl p-8 text-center space-y-2 shadow-sm">
+                        <i class="fa-solid fa-magnifying-glass text-2xl text-[#008E9F]"></i>
+                        <p class="font-extrabold text-[#07292E]">No se encontraron guías con "${escaparHtml(filtro)}"</p>
+                        <p class="text-xs text-slate-600">Intenta con otra palabra clave o borra el filtro para ver todas las guías.</p>
+                    </div>`;
+                return;
+            }
+
+            gridGuias.innerHTML = filtradas.map(([clave, item]) => {
+                const accent = escaparHtml(item.accent || '#34B78F');
+                const tagBg = escaparHtml(item.tagBg || 'text-[#1F7A5E] bg-[#E9F8F2]/90');
+                const btnIcon = escaparHtml(item.btnIcon || 'fa-folder-open');
+                const btnText = escaparHtml(item.btnText || 'Abrir Guía');
+
+                return `
+                    <article class="care-card" style="--c-accent:${accent};">
+                        ${construirPortadaTarjeta(clave, item)}
+                        <span class="text-[10px] font-bold uppercase tracking-widest ${tagBg} px-3 py-1 rounded-full self-start mb-2">
+                            ${escaparHtml(item.tag || 'Guía')}
+                        </span>
+                        <h3 class="font-extrabold text-lg text-[#07292E]">${escaparHtml(item.titulo)}</h3>
+                        <p class="text-xs text-slate-800 mt-1.5 mb-5 leading-relaxed">
+                            ${escaparHtml(item.resumen)}
+                        </p>
+                        <button type="button" onclick="abrirCuidado('${clave}')" class="btn-care">
+                            <i class="fa-solid ${btnIcon}"></i> ${btnText}
+                        </button>
+                    </article>`;
+            }).join('');
+        }
+
+        function filtrarGuias() {
+            renderGuias(buscadorGuias.value);
+        }
+
+        function limpiarBusqueda() {
+            buscadorGuias.value = '';
+            renderGuias('');
+            buscadorGuias.focus();
+        }
 
         function detectarTipoArchivo(ruta, tipoForzado) {
             if (tipoForzado && tipoForzado !== 'auto') return tipoForzado;
@@ -422,12 +588,12 @@
         async function construirVisorHtml(item) {
             const tipo = detectarTipoArchivo(item.archivo, item.tipo);
             const listaHtml = (item.puntos && item.puntos.length)
-                ? `<ul class="c-list">${item.puntos.map(p => `<li class="c-item"><i class="fa-solid fa-check"></i><span>${p}</span></li>`).join('')}</ul>`
+                ? `<ul class="c-list">${item.puntos.map(p => `<li class="c-item"><i class="fa-solid fa-check"></i><span>${escaparHtml(p)}</span></li>`).join('')}</ul>`
                 : '';
 
             const botonArchivo = item.archivo
                 ? `<div class="pt-1">
-                       <a href="${item.archivo}" target="_blank" rel="noopener noreferrer"
+                       <a href="${escaparHtml(item.archivo)}" target="_blank" rel="noopener noreferrer"
                           class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#07292E] hover:bg-[#008E9F] text-white px-5 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider transition-colors">
                            <i class="fa-solid fa-arrow-up-right-from-square"></i> Abrir / Descargar Archivo
                        </a>
@@ -435,7 +601,7 @@
                 : '';
 
             const resumenHtml = item.resumen
-                ? `<p class="text-sm text-slate-600 leading-relaxed bg-white p-4 rounded-2xl border border-slate-200/80">${item.resumen}</p>`
+                ? `<p class="text-sm text-slate-600 leading-relaxed bg-white p-4 rounded-2xl border border-slate-200/80">${escaparHtml(item.resumen)}</p>`
                 : '';
 
             let bloqueArchivo = '';
@@ -443,7 +609,7 @@
             if (tipo === 'imagen') {
                 bloqueArchivo = `
                     <div class="bg-white p-2 sm:p-4 rounded-2xl border border-slate-200/80">
-                        <img src="${item.archivo}" alt="${item.titulo}" class="doc-image-full"
+                        <img src="${escaparHtml(item.archivo)}" alt="${escaparHtml(item.titulo)}" class="doc-image-full"
                              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');">
                         <div class="hidden flex-col items-center justify-center py-10 px-4 text-center text-slate-500 gap-2">
                             <i class="fa-solid fa-circle-exclamation text-3xl text-[#F49020]"></i>
@@ -451,12 +617,12 @@
                         </div>
                     </div>`;
             } else if (tipo === 'pdf') {
-                bloqueArchivo = `<iframe src="${item.archivo}" class="doc-frame" title="${item.titulo}"></iframe>`;
+                bloqueArchivo = `<iframe src="${escaparHtml(item.archivo)}" class="doc-frame" title="${escaparHtml(item.titulo)}"></iframe>`;
             } else if (tipo === 'oficina') {
                 bloqueArchivo = esUrlPublica(item.archivo)
-                    ? `<iframe src="https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(item.archivo)}" class="doc-frame" title="${item.titulo}"></iframe>`
+                    ? `<iframe src="https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(item.archivo)}" class="doc-frame" title="${escaparHtml(item.titulo)}"></iframe>`
                     : `<div class="bg-white border border-slate-200 rounded-2xl p-5 text-sm text-slate-600 space-y-1.5">
-                           <p class="font-bold text-[#07292E]"><i class="fa-solid fa-file-lines text-[#008E9F] mr-1.5"></i> Documento de oficina (${item.archivo})</p>
+                           <p class="font-bold text-[#07292E]"><i class="fa-solid fa-file-lines text-[#008E9F] mr-1.5"></i> Documento de oficina (${escaparHtml(item.archivo)})</p>
                            <p class="text-xs sm:text-sm leading-relaxed">Usa el botón de abajo para abrir o descargar el archivo en tu dispositivo, o súbelo a una URL pública para previsualizarlo en el visor web.</p>
                        </div>`;
             } else if (tipo === 'texto') {
@@ -468,24 +634,24 @@
                     } catch (_) {}
                 }
                 bloqueArchivo = contenidoTexto
-                    ? `<div class="text-reader">${contenidoTexto.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</div>`
+                    ? `<div class="text-reader">${escaparHtml(contenidoTexto)}</div>`
                     : `<div class="bg-white border border-slate-200 rounded-2xl p-5 text-xs sm:text-sm text-slate-600">
-                           Abre o descarga <strong>${item.archivo}</strong> directamente desde el botón inferior.
+                           Abre o descarga <strong>${escaparHtml(item.archivo)}</strong> directamente desde el botón inferior.
                        </div>`;
             } else if (tipo === 'audio') {
                 bloqueArchivo = `
                     <div class="bg-white border border-slate-200 rounded-2xl p-5">
-                        <audio controls class="w-full" src="${item.archivo}">Tu navegador no soporta audio integrado.</audio>
+                        <audio controls class="w-full" src="${escaparHtml(item.archivo)}">Tu navegador no soporta audio integrado.</audio>
                     </div>`;
             } else if (tipo === 'video') {
                 bloqueArchivo = `
                     <div class="bg-white border border-slate-200 rounded-2xl p-3">
-                        <video controls playsinline class="w-full max-h-[65vh] rounded-xl bg-black" src="${item.archivo}">Tu navegador no soporta video integrado.</video>
+                        <video controls playsinline class="w-full max-h-[65vh] rounded-xl bg-black" src="${escaparHtml(item.archivo)}">Tu navegador no soporta video integrado.</video>
                     </div>`;
             } else {
                 bloqueArchivo = `
                     <div class="bg-white border border-slate-200 rounded-2xl p-5 text-xs sm:text-sm text-slate-600">
-                        <p class="font-bold text-[#07292E] mb-1"><i class="fa-solid fa-file text-[#34B78F] mr-1.5"></i> Archivo adjunto: ${item.archivo || 'Sin archivo'}</p>
+                        <p class="font-bold text-[#07292E] mb-1"><i class="fa-solid fa-file text-[#34B78F] mr-1.5"></i> Archivo adjunto: ${escaparHtml(item.archivo || 'Sin archivo')}</p>
                         <p>Puedes abrirlo o descargarlo en una nueva pestaña mediante el botón de abajo.</p>
                     </div>`;
             }
@@ -518,6 +684,8 @@
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape' && cModal.classList.contains('active')) cerrarCuidado();
         });
+
+        renderGuias();
     </script>
 </body>
 </html>
