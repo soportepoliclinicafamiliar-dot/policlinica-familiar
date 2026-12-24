@@ -11,7 +11,8 @@
 
     1. Este archivo vive DENTRO de index.html (por eso no lleva menu ni footer).
     2. Es un catalogo informativo tipo vitrina (sin precios ni compras).
-    3. Guarda las imagenes en la misma carpeta del proyecto con los nombres
+    3. Fondo: mosaico de logo.png inclinado -45deg bajo cortina suave.
+    4. Guarda las imagenes en la misma carpeta del proyecto con los nombres
        indicados en cada tarjeta (ej. tech-planta-respaldo-cargador.png).
     ==========================================================================
     -->
@@ -27,19 +28,59 @@
             --petroleo: #008E9F;
             --petroleo-dark: #07292E;
             --naranja: #F49020;
+            --fondo-base: #eef6f7;
         }
 
         * { -webkit-tap-highlight-color: transparent; }
+        html { min-height: 100%; }
         body {
             font-family: 'Inter', sans-serif;
-            background: #f1f5f9;
+            background-color: var(--fondo-base);
             color: #1e293b;
             margin: 0;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
         }
+
+        /* Mosaico de logo.png inclinado 45° a la izquierda sin bordes vacíos */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: -45vmax;
+            background-color: var(--fondo-base);
+            background-image: url("logo.png");
+            background-size: clamp(68px, 7.5vw, 108px) auto;
+            background-position: 0px 0px;
+            background-repeat: repeat;
+            opacity: 0.42;
+            transform: rotate(-45deg);
+            transform-origin: center;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        /* Cortina suave y traslúcida sobre el mosaico inclinado */
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(
+                135deg,
+                rgba(0, 142, 159, 0.14),
+                rgba(241, 245, 249, 0.56) 52%,
+                rgba(52, 183, 143, 0.16)
+            );
+            z-index: -1;
+            pointer-events: none;
+        }
+
         h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; }
 
         .hero-tech {
-            background: linear-gradient(135deg, #07292E 0%, #008E9F 60%, #34B78F 100%);
+            background: linear-gradient(135deg, rgba(7, 41, 46, 0.92) 0%, rgba(0, 142, 159, 0.88) 60%, rgba(52, 183, 143, 0.84) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.28);
             position: relative;
             overflow: hidden;
         }
@@ -58,15 +99,16 @@
             border-radius: 999px;
             font-size: 0.78rem;
             font-weight: 700;
-            border: 1px solid #cbd5e1;
-            background: #ffffff;
-            color: #334155;
+            border: 1px solid rgba(148, 163, 184, 0.75);
+            background: rgba(255, 255, 255, 0.64);
+            color: #1e293b;
             cursor: pointer;
             transition: all 0.2s ease;
         }
         .filter-chip:hover {
             border-color: #008E9F;
             color: #008E9F;
+            background: rgba(255, 255, 255, 0.82);
         }
         .filter-chip.active {
             background: #07292E;
@@ -75,29 +117,31 @@
         }
 
         .catalog-card {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
+            background: rgba(255, 255, 255, 0.56);
+            border: 1px solid rgba(255, 255, 255, 0.88);
             border-radius: 1.5rem;
             padding: 1.25rem;
             display: flex;
             flex-direction: column;
-            box-shadow: 0 8px 24px -16px rgba(7, 41, 46, 0.2);
+            box-shadow: 0 10px 26px -16px rgba(7, 41, 46, 0.24);
             transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
                         box-shadow 0.28s ease,
-                        border-color 0.28s ease;
+                        border-color 0.28s ease,
+                        background-color 0.28s ease;
         }
         .catalog-card:hover {
             transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.70);
             border-color: #34B78F;
-            box-shadow: 0 22px 38px -18px rgba(7, 41, 46, 0.26);
+            box-shadow: 0 22px 38px -18px rgba(7, 41, 46, 0.30);
         }
 
         .media-stage {
             width: 100%;
             aspect-ratio: 4 / 3;
             border-radius: 1.1rem;
-            background: linear-gradient(180deg, #f8fafc 0%, #eef6f7 100%);
-            border: 1px solid #e2e8f0;
+            background: linear-gradient(180deg, rgba(248, 250, 252, 0.68) 0%, rgba(238, 246, 247, 0.68) 100%);
+            border: 1px solid rgba(226, 232, 240, 0.85);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -230,7 +274,7 @@
                     <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
                     <input id="buscadorEquipo" type="search" oninput="renderCatalogo()"
                            placeholder="Buscar equipo..."
-                           class="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-[#008E9F]">
+                           class="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-300 bg-white/70 text-sm focus:outline-none focus:border-[#008E9F]">
                 </div>
             </div>
 
@@ -560,7 +604,7 @@
 
             const grid = document.getElementById('catalogo-grid');
             if (!filtrados.length) {
-                grid.innerHTML = `<div class="col-span-full bg-white border border-slate-200 rounded-2xl p-8 text-center text-slate-500 text-sm">No se encontraron equipos con ese filtro.</div>`;
+                grid.innerHTML = `<div class="col-span-full bg-white/70 border border-slate-200 rounded-2xl p-8 text-center text-slate-600 text-sm">No se encontraron equipos con ese filtro.</div>`;
                 return;
             }
 
@@ -577,13 +621,13 @@
                             </div>
                         </div>
                         <div class="flex items-center justify-between gap-2 mb-2">
-                            <span class="text-[10px] font-bold uppercase tracking-widest text-[#1F7A5E] bg-[#E9F8F2] px-3 py-1 rounded-full">
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-[#1F7A5E] bg-[#E9F8F2]/85 px-3 py-1 rounded-full">
                                 ${eq.etiqueta}
                             </span>
-                            <span class="text-[11px] text-slate-400 font-medium truncate">${eq.area}</span>
+                            <span class="text-[11px] text-slate-600 font-medium truncate">${eq.area}</span>
                         </div>
                         <h3 class="font-extrabold text-lg text-[#07292E] leading-snug">${eq.nombre}</h3>
-                        <p class="text-xs sm:text-sm text-slate-600 mt-2 mb-5 leading-relaxed">${eq.paraQueSirve}</p>
+                        <p class="text-xs sm:text-sm text-slate-800 mt-2 mb-5 leading-relaxed">${eq.paraQueSirve}</p>
                         <button type="button" onclick="abrirEquipoModal(${idxOriginal})" class="btn-inspect">
                             <i class="fa-solid fa-eye"></i> Ver Ficha
                         </button>
