@@ -10,9 +10,9 @@
     GUIA RAPIDA PARA EDITAR SIN SABER PROGRAMACION:
 
     1. Este archivo vive DENTRO de index.html (por eso no lleva menu ni footer).
-    2. Fondo/cortina: mosaico pequeño de logo.png inclinado -45deg bajo
-       cortina azul celeste + verde Tiffany/petróleo, con variación por clic.
-    3. Todas las fotos están estandarizadas en formato .png.
+    2. Fondo/cortina: mosaico fijo de logo.png inclinado -45deg sin movimiento
+       bajo cortina azul celeste + verde Tiffany/petróleo.
+    3. Todas las fotos están estandarizadas en formato .png/.jpg.
     4. Cada tarjeta tiene un comentario de INICIO y otro de FIN para que
        sepas exactamente donde copiar, pegar o borrar sin romper nada.
     5. Todas las fotos usan object-fit: contain para no cortar rostros.
@@ -34,11 +34,10 @@
             --petroleo-deep: #07292E;
             --naranja: #F49020;
 
-            /* Variables dinámicas que cambian con cada clic */
             --bg-angle: 135deg;
-            --bg-c1: rgba(91, 192, 235, 0.24);
-            --bg-c2: rgba(235, 247, 252, 0.84);
-            --bg-c3: rgba(52, 183, 143, 0.20);
+            --bg-c1: rgba(91, 192, 235, 0.16);
+            --bg-c2: rgba(235, 247, 252, 0.56);
+            --bg-c3: rgba(52, 183, 143, 0.16);
             --logo-pos: 0px 0px;
             --accent-top: #5BC0EB;
         }
@@ -55,24 +54,28 @@
             overflow-x: hidden;
         }
 
-        /* Mosaico de logo.png inclinado 45° a la izquierda sin bordes vacíos */
-        body::before {
-            content: "";
+        /* Mosaico fijo de logo.png inclinado 45° a la izquierda sin movimiento */
+        .mosaico-wrap {
             position: fixed;
-            inset: -45vmax;
-            background-color: var(--celeste-suave);
-            background-image: url("logo.png");
-            background-size: clamp(68px, 7.5vw, 108px) auto;
-            background-position: var(--logo-pos);
-            background-repeat: repeat;
-            transform: rotate(-45deg);
-            transform-origin: center;
+            inset: -50vmax;
             z-index: -2;
             pointer-events: none;
-            transition: background-position 0.65s ease;
+            transform: rotate(-45deg);
+            transform-origin: center;
         }
 
-        /* Cortina celeste/Tiffany + filigrana suave sobre el mosaico inclinado */
+        .mosaico-track {
+            width: 100%;
+            height: 100%;
+            background-color: var(--celeste-suave);
+            background-image: url("logo.png");
+            background-position: var(--logo-pos);
+            background-repeat: repeat;
+            background-size: clamp(68px, 7.5vw, 108px) auto;
+            opacity: 0.36;
+        }
+
+        /* Cortina celeste/Tiffany + filigrana suave sobre el mosaico fijo */
         body::after {
             content: "";
             position: fixed;
@@ -84,8 +87,8 @@
                     var(--bg-c2) 52%,
                     var(--bg-c3)
                 ),
-                radial-gradient(circle at 18% 12%, rgba(91, 192, 235, 0.16), transparent 45%),
-                radial-gradient(circle at 86% 78%, rgba(52, 183, 143, 0.15), transparent 48%);
+                radial-gradient(circle at 18% 12%, rgba(91, 192, 235, 0.14), transparent 45%),
+                radial-gradient(circle at 86% 78%, rgba(52, 183, 143, 0.14), transparent 48%);
             z-index: -1;
             pointer-events: none;
         }
@@ -110,19 +113,17 @@
         }
 
         .section-banner {
-            background: rgba(255, 255, 255, 0.82);
-            backdrop-filter: blur(6px);
-            border: 1px solid rgba(255, 255, 255, 0.82);
+            background: rgba(255, 255, 255, 0.62);
+            border: 1px solid rgba(255, 255, 255, 0.88);
             border-left: 6px solid var(--sec-color, #008E9F);
             border-radius: 1.25rem;
             padding: 1.1rem 1.4rem;
-            box-shadow: 0 8px 22px -14px rgba(7, 41, 46, 0.18);
+            box-shadow: 0 8px 22px -14px rgba(7, 41, 46, 0.20);
         }
 
         .staff-card {
-            background: rgba(255, 255, 255, 0.78);
-            backdrop-filter: blur(6px);
-            border: 1px solid rgba(255, 255, 255, 0.82);
+            background: rgba(255, 255, 255, 0.56);
+            border: 1px solid rgba(255, 255, 255, 0.88);
             border-top: 4px solid var(--accent-top);
             border-radius: 1.5rem;
             padding: 1.5rem;
@@ -130,13 +131,15 @@
             flex-direction: column;
             transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
                         box-shadow 0.3s ease,
-                        border-color 0.3s ease;
-            box-shadow: 0 10px 24px -14px rgba(7, 41, 46, 0.20);
+                        border-color 0.3s ease,
+                        background-color 0.3s ease;
+            box-shadow: 0 10px 26px -14px rgba(7, 41, 46, 0.24);
         }
         .staff-card:hover {
             transform: translateY(-6px);
+            background: rgba(255, 255, 255, 0.70);
             border-color: var(--c-accent, #008E9F);
-            box-shadow: 0 22px 38px -18px rgba(7, 41, 46, 0.28);
+            box-shadow: 0 22px 38px -18px rgba(7, 41, 46, 0.30);
         }
 
         .photo-box {
@@ -173,7 +176,7 @@
             align-items: flex-start;
             gap: 0.5rem;
             font-size: 0.78rem;
-            color: #334155;
+            color: #1e293b;
             line-height: 1.45;
         }
         .criteria-list li i {
@@ -205,43 +208,28 @@
             background-color: #07292E;
             transform: translateY(-2px);
         }
-
-        .fila-nota {
-            background: rgba(255, 255, 255, 0.82);
-            backdrop-filter: blur(6px);
-            border: 1px dashed #94a3b8;
-            border-radius: 1rem;
-            padding: 0.85rem 1.1rem;
-            font-size: 0.78rem;
-            color: #334155;
-            line-height: 1.5;
-        }
     </style>
 </head>
 <body class="p-4 sm:p-6 lg:p-10">
+
+    <div class="mosaico-wrap" aria-hidden="true">
+        <div class="mosaico-track"></div>
+    </div>
 
     <main class="max-w-6xl mx-auto space-y-12">
 
         <!-- SECCION 1: ENCABEZADO PRINCIPAL -->
         <section class="hero-box rounded-3xl p-7 sm:p-10 shadow-lg text-white">
-            <div class="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-5">
-                <div class="max-w-3xl">
-                    <span class="inline-flex items-center gap-2 bg-white/15 border border-white/25 backdrop-blur px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest">
-                        <i class="fa-solid fa-users text-[#91CEAA]"></i> Recursos Humanos y Equipo
-                    </span>
-                    <h1 class="text-3xl sm:text-4xl font-extrabold mt-4 tracking-tight leading-tight">
-                        Nuestro Equipo Institucional
-                    </h1>
-                    <p class="text-[#EBF7FC] text-sm sm:text-base mt-2 leading-relaxed">
-                        Conoce al equipo médico, de enfermería, administrativo y operativo que hace posible la atención en Policlínica Familiar.
-                    </p>
-                </div>
-
-                <button type="button" onclick="rotarAtmosfera()"
-                        class="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 text-white border border-white/30 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all self-start md:self-auto shrink-0">
-                    <i class="fa-solid fa-wand-magic-sparkles text-[#91CEAA]"></i>
-                    <span>Cambiar tono</span>
-                </button>
+            <div class="relative z-10 max-w-3xl">
+                <span class="inline-flex items-center gap-2 bg-white/15 border border-white/25 backdrop-blur px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest">
+                    <i class="fa-solid fa-users text-[#91CEAA]"></i> Recursos Humanos y Equipo
+                </span>
+                <h1 class="text-3xl sm:text-4xl font-extrabold mt-4 tracking-tight leading-tight">
+                    Nuestro Equipo Institucional
+                </h1>
+                <p class="text-[#EBF7FC] text-sm sm:text-base mt-2 leading-relaxed">
+                    Conoce al equipo médico, de enfermería, administrativo y operativo que hace posible la atención en Policlínica Familiar.
+                </p>
             </div>
         </section>
 
@@ -255,8 +243,8 @@
                         <i class="fa-solid fa-user-doctor"></i>
                     </div>
                     <div>
-                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800">Personal Médico</h2>
-                        <p class="text-xs sm:text-sm text-slate-600">Especialistas médicos con sus criterios de atención y acceso directo a los servicios de su especialidad.</p>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Personal Médico</h2>
+                        <p class="text-xs sm:text-sm text-slate-700">Especialistas médicos con sus criterios de atención y acceso directo a los servicios de su especialidad.</p>
                     </div>
                 </div>
             </div>
@@ -265,7 +253,7 @@
 
                 <!-- ===== INICIO MEDICO 1 ===== -->
                 <article class="staff-card" style="--c-accent:#E2557F;">
-                    <div class="photo-box bg-[#FDEDF2]/90 border border-pink-100">
+                    <div class="photo-box bg-[#FDEDF2]/85 border border-pink-100">
                         <img src="dr-carlos-palma.jpg" alt="Dr. Carlos Fabrizio Palma Tobar"
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="hidden flex-col items-center justify-center text-[#B72650]">
@@ -273,10 +261,10 @@
                             <span class="text-[11px] font-bold">Fotografía</span>
                         </div>
                     </div>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#B72650] bg-[#FDEDF2] px-3 py-1 rounded-full self-start mb-2">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#B72650] bg-[#FDEDF2]/90 px-3 py-1 rounded-full self-start mb-2">
                         Ginecología y Obstetricia
                     </span>
-                    <h3 class="font-extrabold text-lg text-slate-800">Dr. Carlos Fabrizio Palma Tobar</h3>
+                    <h3 class="font-extrabold text-lg text-slate-900">Dr. Carlos Fabrizio Palma Tobar</h3>
                     <p class="text-xs font-bold text-[#B72650] mt-0.5">Ginecólogo y Obstetra</p>
 
                     <ul class="criteria-list">
@@ -299,7 +287,7 @@
 
                 <!-- ===== INICIO MEDICO 2 ===== -->
                 <article class="staff-card" style="--c-accent:#29A8C4;">
-                    <div class="photo-box bg-[#E8F6FA]/90 border border-cyan-100">
+                    <div class="photo-box bg-[#E8F6FA]/85 border border-cyan-100">
                         <img src="Dra.galvez.jpg" alt="Dra. Midler Galvez"
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="hidden flex-col items-center justify-center text-[#1B7A90]">
@@ -307,10 +295,10 @@
                             <span class="text-[11px] font-bold">Fotografía</span>
                         </div>
                     </div>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#1B7A90] bg-[#E8F6FA] px-3 py-1 rounded-full self-start mb-2">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#1B7A90] bg-[#E8F6FA]/90 px-3 py-1 rounded-full self-start mb-2">
                         Pediatría
                     </span>
-                    <h3 class="font-extrabold text-lg text-slate-800">Dra. Midler Galvez</h3>
+                    <h3 class="font-extrabold text-lg text-slate-900">Dra. Midler Galvez</h3>
                     <p class="text-xs font-bold text-[#1B7A90] mt-0.5">Pediatra</p>
 
                     <ul class="criteria-list">
@@ -327,7 +315,7 @@
 
                 <!-- ===== INICIO MEDICO 3 ===== -->
                 <article class="staff-card" style="--c-accent:#008E9F;">
-                    <div class="photo-box bg-[#E5F4F6]/90 border border-teal-100">
+                    <div class="photo-box bg-[#E5F4F6]/85 border border-teal-100">
                         <img src="Dra.gavez.png" alt="Especialista"
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="hidden flex-col items-center justify-center text-[#006D7A]">
@@ -335,10 +323,10 @@
                             <span class="text-[11px] font-bold">Fotografía</span>
                         </div>
                     </div>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#006D7A] bg-[#E5F4F6] px-3 py-1 rounded-full self-start mb-2">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#006D7A] bg-[#E5F4F6]/90 px-3 py-1 rounded-full self-start mb-2">
                         Especialidad Médica
                     </span>
-                    <h3 class="font-extrabold text-lg text-slate-800">Dra. / Dr. (Nombre del Especialista)</h3>
+                    <h3 class="font-extrabold text-lg text-slate-900">Dra. / Dr. (Nombre del Especialista)</h3>
                     <p class="text-xs font-bold text-[#006D7A] mt-0.5">Especialidad (ej. Medicina Interna / Cirugía / Traumatología)</p>
 
                     <ul class="criteria-list">
@@ -354,7 +342,7 @@
 
                 <!-- ===== INICIO MEDICO 4 ===== -->
                 <article class="staff-card" style="--c-accent:#008E9F;">
-                    <div class="photo-box bg-[#E5F4F6]/90 border border-teal-100">
+                    <div class="photo-box bg-[#E5F4F6]/85 border border-teal-100">
                         <img src="dr-medicina-interna.png" alt="Dr. / Dra. Medicina Interna"
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="hidden flex-col items-center justify-center text-[#006D7A]">
@@ -362,10 +350,10 @@
                             <span class="text-[11px] font-bold">Fotografía</span>
                         </div>
                     </div>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#006D7A] bg-[#E5F4F6] px-3 py-1 rounded-full self-start mb-2">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#006D7A] bg-[#E5F4F6]/90 px-3 py-1 rounded-full self-start mb-2">
                         Medicina Interna
                     </span>
-                    <h3 class="font-extrabold text-lg text-slate-800">Dr. / Dra. (Nombre Medicina Interna)</h3>
+                    <h3 class="font-extrabold text-lg text-slate-900">Dr. / Dra. (Nombre Medicina Interna)</h3>
                     <p class="text-xs font-bold text-[#006D7A] mt-0.5">Especialista en Medicina Interna</p>
 
                     <ul class="criteria-list">
@@ -382,7 +370,7 @@
 
                 <!-- ===== INICIO MEDICO 5 ===== -->
                 <article class="staff-card" style="--c-accent:#07292E;">
-                    <div class="photo-box bg-slate-100/90 border border-slate-200">
+                    <div class="photo-box bg-slate-100/85 border border-slate-200">
                         <img src="dr-cirugia.png" alt="Dr. / Dra. Cirugía General"
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="hidden flex-col items-center justify-center text-[#07292E]">
@@ -390,10 +378,10 @@
                             <span class="text-[11px] font-bold">Fotografía</span>
                         </div>
                     </div>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#07292E] bg-slate-100 px-3 py-1 rounded-full self-start mb-2">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#07292E] bg-slate-100/90 px-3 py-1 rounded-full self-start mb-2">
                         Cirugía General
                     </span>
-                    <h3 class="font-extrabold text-lg text-slate-800">Dr. / Dra. (Nombre Cirugía)</h3>
+                    <h3 class="font-extrabold text-lg text-slate-900">Dr. / Dra. (Nombre Cirugía)</h3>
                     <p class="text-xs font-bold text-[#07292E] mt-0.5">Cirujano General</p>
 
                     <ul class="criteria-list">
@@ -410,7 +398,7 @@
 
                 <!-- ===== INICIO MEDICO 6 ===== -->
                 <article class="staff-card" style="--c-accent:#F49020;">
-                    <div class="photo-box bg-[#FEF3E6]/90 border border-orange-100">
+                    <div class="photo-box bg-[#FEF3E6]/85 border border-orange-100">
                         <img src="dr-traumatologia.png" alt="Dr. / Dra. Traumatología"
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="hidden flex-col items-center justify-center text-[#C56A0E]">
@@ -418,10 +406,10 @@
                             <span class="text-[11px] font-bold">Fotografía</span>
                         </div>
                     </div>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#C56A0E] bg-[#FEF3E6] px-3 py-1 rounded-full self-start mb-2">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#C56A0E] bg-[#FEF3E6]/90 px-3 py-1 rounded-full self-start mb-2">
                         Traumatología y Ortopedia
                     </span>
-                    <h3 class="font-extrabold text-lg text-slate-800">Dr. / Dra. (Nombre Traumatología)</h3>
+                    <h3 class="font-extrabold text-lg text-slate-900">Dr. / Dra. (Nombre Traumatología)</h3>
                     <p class="text-xs font-bold text-[#C56A0E] mt-0.5">Traumatólogo y Ortopedista</p>
 
                     <ul class="criteria-list">
@@ -438,7 +426,7 @@
 
                 <!-- ===== INICIO MEDICO 7 ===== -->
                 <article class="staff-card" style="--c-accent:#34B78F;">
-                    <div class="photo-box bg-[#E9F8F2]/90 border border-emerald-100">
+                    <div class="photo-box bg-[#E9F8F2]/85 border border-emerald-100">
                         <img src="dra-odontologia.png" alt="Dr. / Dra. Odontología"
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="hidden flex-col items-center justify-center text-[#1F7A5E]">
@@ -446,10 +434,10 @@
                             <span class="text-[11px] font-bold">Fotografía</span>
                         </div>
                     </div>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#1F7A5E] bg-[#E9F8F2] px-3 py-1 rounded-full self-start mb-2">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#1F7A5E] bg-[#E9F8F2]/90 px-3 py-1 rounded-full self-start mb-2">
                         Odontología
                     </span>
-                    <h3 class="font-extrabold text-lg text-slate-800">Dr. / Dra. (Nombre Odontología)</h3>
+                    <h3 class="font-extrabold text-lg text-slate-900">Dr. / Dra. (Nombre Odontología)</h3>
                     <p class="text-xs font-bold text-[#1F7A5E] mt-0.5">Cirujano Dentista</p>
 
                     <ul class="criteria-list">
@@ -466,7 +454,7 @@
 
                 <!-- ===== INICIO MEDICO 8 ===== -->
                 <article class="staff-card" style="--c-accent:#6C63E0;">
-                    <div class="photo-box bg-[#EEEDFB]/90 border border-indigo-100">
+                    <div class="photo-box bg-[#EEEDFB]/85 border border-indigo-100">
                         <img src="lic-nutricion.png" alt="Lic. / Licda. Nutrición"
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="hidden flex-col items-center justify-center text-[#4842B0]">
@@ -474,10 +462,10 @@
                             <span class="text-[11px] font-bold">Fotografía</span>
                         </div>
                     </div>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#4842B0] bg-[#EEEDFB] px-3 py-1 rounded-full self-start mb-2">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#4842B0] bg-[#EEEDFB]/90 px-3 py-1 rounded-full self-start mb-2">
                         Nutrición Clínica
                     </span>
-                    <h3 class="font-extrabold text-lg text-slate-800">Lic. / Licda. (Nombre Nutrición)</h3>
+                    <h3 class="font-extrabold text-lg text-slate-900">Lic. / Licda. (Nombre Nutrición)</h3>
                     <p class="text-xs font-bold text-[#4842B0] mt-0.5">Nutricionista Clínico</p>
 
                     <ul class="criteria-list">
@@ -493,10 +481,6 @@
                 <!-- ===== FIN MEDICO 8 ===== -->
 
             </div>
-
-            <div class="fila-nota">
-                <strong>Qué se escribe en esta fila (Personal Médico):</strong> nombre exacto de la foto (<code>src</code>), especialidad (etiqueta), nombre completo del doctor/a (<code>h3</code>), título/subtítulo, criterios de atención (<code>li</code>) y el archivo HTML de destino en <code>href</code> y <code>irAModulo('...')</code>.
-            </div>
         </section>
 
         <!-- ================================================================== -->
@@ -509,8 +493,8 @@
                         <i class="fa-solid fa-user-nurse"></i>
                     </div>
                     <div>
-                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800">Personal de Enfermería</h2>
-                        <p class="text-xs sm:text-sm text-slate-600">Dirección del cuidado de enfermería, jefatura técnica y auxiliares de enfermería.</p>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Personal de Enfermería</h2>
+                        <p class="text-xs sm:text-sm text-slate-700">Dirección del cuidado de enfermería, jefatura técnica y auxiliares de enfermería.</p>
                     </div>
                 </div>
             </div>
@@ -519,7 +503,7 @@
 
                 <!-- ===== INICIO ENFERMERO 1 ===== -->
                 <article class="staff-card" style="--c-accent:#34B78F;">
-                    <div class="photo-box bg-[#E9F8F2]/90 border border-emerald-100">
+                    <div class="photo-box bg-[#E9F8F2]/85 border border-emerald-100">
                         <img src="lic-gerson-tzul.png" alt="Lic. Gerson David Tzul Mijango"
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="hidden flex-col items-center justify-center text-[#1F7A5E]">
@@ -527,12 +511,12 @@
                             <span class="text-[11px] font-bold">Fotografía</span>
                         </div>
                     </div>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#1F7A5E] bg-[#E9F8F2] px-3 py-1 rounded-full self-start mb-2">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#1F7A5E] bg-[#E9F8F2]/90 px-3 py-1 rounded-full self-start mb-2">
                         Licenciado en Enfermería
                     </span>
-                    <h3 class="font-extrabold text-lg text-slate-800">Lic. Gerson David Tzul Mijango</h3>
+                    <h3 class="font-extrabold text-lg text-slate-900">Lic. Gerson David Tzul Mijango</h3>
                     <p class="text-xs font-bold text-[#1F7A5E] mt-1">Cargo: Gerente Administrativo del Cuidado de Enfermería</p>
-                    <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                    <p class="text-xs text-slate-800 mt-2 leading-relaxed">
                         Gestión administrativa y calidad del cuidado de enfermería en toda la institución.
                     </p>
                 </article>
@@ -540,7 +524,7 @@
 
                 <!-- ===== INICIO ENFERMERO 2 ===== -->
                 <article class="staff-card" style="--c-accent:#008E9F;">
-                    <div class="photo-box bg-[#E5F4F6]/90 border border-teal-100">
+                    <div class="photo-box bg-[#E5F4F6]/85 border border-teal-100">
                         <img src="jefe-enfermeria.png" alt="Nombre de Jefe / Jefa de Enfermería"
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="hidden flex-col items-center justify-center text-[#006D7A]">
@@ -548,12 +532,12 @@
                             <span class="text-[11px] font-bold">Fotografía</span>
                         </div>
                     </div>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#006D7A] bg-[#E5F4F6] px-3 py-1 rounded-full self-start mb-2">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#006D7A] bg-[#E5F4F6]/90 px-3 py-1 rounded-full self-start mb-2">
                         Técnico en Enfermería
                     </span>
-                    <h3 class="font-extrabold text-lg text-slate-800">Nombre de Jefe / Jefa de Enfermería</h3>
+                    <h3 class="font-extrabold text-lg text-slate-900">Nombre de Jefe / Jefa de Enfermería</h3>
                     <p class="text-xs font-bold text-[#006D7A] mt-1">Cargo: Jefe de Enfermería</p>
-                    <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                    <p class="text-xs text-slate-800 mt-2 leading-relaxed">
                         Coordinación de turnos, protocolos asistenciales y supervisión del equipo de enfermería.
                     </p>
                 </article>
@@ -561,7 +545,7 @@
 
                 <!-- ===== INICIO ENFERMERO 3 ===== -->
                 <article class="staff-card" style="--c-accent:#F49020;">
-                    <div class="photo-box bg-[#FEF3E6]/90 border border-orange-100">
+                    <div class="photo-box bg-[#FEF3E6]/85 border border-orange-100">
                         <img src="aux-enfermeria.png" alt="Nombre de Auxiliar de Enfermería"
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="hidden flex-col items-center justify-center text-[#C56A0E]">
@@ -569,21 +553,17 @@
                             <span class="text-[11px] font-bold">Fotografía</span>
                         </div>
                     </div>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#C56A0E] bg-[#FEF3E6] px-3 py-1 rounded-full self-start mb-2">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#C56A0E] bg-[#FEF3E6]/90 px-3 py-1 rounded-full self-start mb-2">
                         Auxiliar de Enfermería
                     </span>
-                    <h3 class="font-extrabold text-lg text-slate-800">Nombre de Auxiliar de Enfermería</h3>
+                    <h3 class="font-extrabold text-lg text-slate-900">Nombre de Auxiliar de Enfermería</h3>
                     <p class="text-xs font-bold text-[#C56A0E] mt-1">Cargo: Auxiliar de Enfermería</p>
-                    <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                    <p class="text-xs text-slate-800 mt-2 leading-relaxed">
                         Asistencia directa al paciente, toma de signos vitales y apoyo en procedimientos.
                     </p>
                 </article>
                 <!-- ===== FIN ENFERMERO 3 ===== -->
 
-            </div>
-
-            <div class="fila-nota">
-                <strong>Qué se escribe en esta fila (Personal de Enfermería):</strong> nombre del archivo de foto (<code>src</code>), nivel o categoría (etiqueta), nombre completo (<code>h3</code>), cargo exacto y una descripción breve de funciones.
             </div>
         </section>
 
@@ -597,8 +577,8 @@
                         <i class="fa-solid fa-briefcase"></i>
                     </div>
                     <div>
-                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800">Personal Administrativo</h2>
-                        <p class="text-xs sm:text-sm text-slate-600">Gerencia y auxiliares administrativos (secretaría/o, recepción, orientación y apoyo).</p>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Personal Administrativo</h2>
+                        <p class="text-xs sm:text-sm text-slate-700">Gerencia y auxiliares administrativos (secretaría/o, recepción, orientación y apoyo).</p>
                     </div>
                 </div>
             </div>
@@ -607,7 +587,7 @@
 
                 <!-- ===== INICIO ADMINISTRATIVO 1 ===== -->
                 <article class="staff-card" style="--c-accent:#07292E;">
-                    <div class="photo-box bg-slate-100/90 border border-slate-200">
+                    <div class="photo-box bg-slate-100/85 border border-slate-200">
                         <img src="admin-gerente.png" alt="Nombre del Gerente"
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="hidden flex-col items-center justify-center text-[#07292E]">
@@ -615,12 +595,12 @@
                             <span class="text-[11px] font-bold">Fotografía</span>
                         </div>
                     </div>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#07292E] bg-slate-100 px-3 py-1 rounded-full self-start mb-2">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#07292E] bg-slate-100/90 px-3 py-1 rounded-full self-start mb-2">
                         Gerencia
                     </span>
-                    <h3 class="font-extrabold text-lg text-slate-800">Nombre del Gerente</h3>
+                    <h3 class="font-extrabold text-lg text-slate-900">Nombre del Gerente</h3>
                     <p class="text-xs font-bold text-[#008E9F] mt-1">Cargo: Gerente General</p>
-                    <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                    <p class="text-xs text-slate-800 mt-2 leading-relaxed">
                         Dirección administrativa, gestión institucional y coordinación operativa de la clínica.
                     </p>
                 </article>
@@ -628,7 +608,7 @@
 
                 <!-- ===== INICIO ADMINISTRATIVO 2 ===== -->
                 <article class="staff-card" style="--c-accent:#008E9F;">
-                    <div class="photo-box bg-[#E5F4F6]/90 border border-teal-100">
+                    <div class="photo-box bg-[#E5F4F6]/85 border border-teal-100">
                         <img src="admin-secretaria.png" alt="Nombre de Secretaría / Secretario"
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="hidden flex-col items-center justify-center text-[#006D7A]">
@@ -636,12 +616,12 @@
                             <span class="text-[11px] font-bold">Fotografía</span>
                         </div>
                     </div>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#006D7A] bg-[#E5F4F6] px-3 py-1 rounded-full self-start mb-2">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#006D7A] bg-[#E5F4F6]/90 px-3 py-1 rounded-full self-start mb-2">
                         Auxiliar Administrativo
                     </span>
-                    <h3 class="font-extrabold text-lg text-slate-800">Nombre de Secretaría / Secretario</h3>
+                    <h3 class="font-extrabold text-lg text-slate-900">Nombre de Secretaría / Secretario</h3>
                     <p class="text-xs font-bold text-[#006D7A] mt-1">Cargo: Secretaría / Secretario</p>
-                    <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                    <p class="text-xs text-slate-800 mt-2 leading-relaxed">
                         Gestión documental, agenda administrativa y soporte a gerencia y áreas clínicas.
                     </p>
                 </article>
@@ -649,7 +629,7 @@
 
                 <!-- ===== INICIO ADMINISTRATIVO 3 ===== -->
                 <article class="staff-card" style="--c-accent:#34B78F;">
-                    <div class="photo-box bg-[#E9F8F2]/90 border border-emerald-100">
+                    <div class="photo-box bg-[#E9F8F2]/85 border border-emerald-100">
                         <img src="admin-recepcion.png" alt="Nombre de Recepcionista"
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="hidden flex-col items-center justify-center text-[#1F7A5E]">
@@ -657,12 +637,12 @@
                             <span class="text-[11px] font-bold">Fotografía</span>
                         </div>
                     </div>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#1F7A5E] bg-[#E9F8F2] px-3 py-1 rounded-full self-start mb-2">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#1F7A5E] bg-[#E9F8F2]/90 px-3 py-1 rounded-full self-start mb-2">
                         Auxiliar Administrativo
                     </span>
-                    <h3 class="font-extrabold text-lg text-slate-800">Nombre de Recepcionista</h3>
+                    <h3 class="font-extrabold text-lg text-slate-900">Nombre de Recepcionista</h3>
                     <p class="text-xs font-bold text-[#1F7A5E] mt-1">Cargo: Recepcionista</p>
-                    <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                    <p class="text-xs text-slate-800 mt-2 leading-relaxed">
                         Bienvenida a pacientes, registro, orientación inicial de citas y atención en recepción.
                     </p>
                 </article>
@@ -670,7 +650,7 @@
 
                 <!-- ===== INICIO ADMINISTRATIVO 4 ===== -->
                 <article class="staff-card" style="--c-accent:#F49020;">
-                    <div class="photo-box bg-[#FEF3E6]/90 border border-orange-100">
+                    <div class="photo-box bg-[#FEF3E6]/85 border border-orange-100">
                         <img src="admin-orientador.png" alt="Nombre de Orientador / Orientadora"
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="hidden flex-col items-center justify-center text-[#C56A0E]">
@@ -678,21 +658,17 @@
                             <span class="text-[11px] font-bold">Fotografía</span>
                         </div>
                     </div>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#C56A0E] bg-[#FEF3E6] px-3 py-1 rounded-full self-start mb-2">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#C56A0E] bg-[#FEF3E6]/90 px-3 py-1 rounded-full self-start mb-2">
                         Auxiliar Administrativo
                     </span>
-                    <h3 class="font-extrabold text-lg text-slate-800">Nombre de Orientador / Orientadora</h3>
+                    <h3 class="font-extrabold text-lg text-slate-900">Nombre de Orientador / Orientadora</h3>
                     <p class="text-xs font-bold text-[#C56A0E] mt-1">Cargo: Orientador Administrativo</p>
-                    <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                    <p class="text-xs text-slate-800 mt-2 leading-relaxed">
                         Guía y acompañamiento al paciente y su familia en procesos, servicios y seguros.
                     </p>
                 </article>
                 <!-- ===== FIN ADMINISTRATIVO 4 ===== -->
 
-            </div>
-
-            <div class="fila-nota">
-                <strong>Qué se escribe en esta fila (Personal Administrativo):</strong> archivo de foto (<code>src</code>), área (etiqueta), nombre completo (<code>h3</code>), puesto exacto y resumen corto de atención.
             </div>
         </section>
 
@@ -706,8 +682,8 @@
                         <i class="fa-solid fa-screwdriver-wrench"></i>
                     </div>
                     <div>
-                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800">Personal Operativo</h2>
-                        <p class="text-xs sm:text-sm text-slate-600">Mantenimiento, servicios de intendencia, cocina, seguridad, mensajería y transporte.</p>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Personal Operativo</h2>
+                        <p class="text-xs sm:text-sm text-slate-700">Mantenimiento, servicios de intendencia, cocina, seguridad, mensajería y transporte.</p>
                     </div>
                 </div>
             </div>
@@ -716,7 +692,7 @@
 
                 <!-- ===== INICIO OPERATIVO 1 ===== -->
                 <article class="staff-card" style="--c-accent:#008E9F;">
-                    <div class="photo-box bg-[#E5F4F6]/90 border border-teal-100">
+                    <div class="photo-box bg-[#E5F4F6]/85 border border-teal-100">
                         <img src="op-mantenimiento.png" alt="Pedro López"
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="hidden flex-col items-center justify-center text-[#006D7A]">
@@ -724,17 +700,17 @@
                             <span class="text-[11px] font-bold">Fotografía</span>
                         </div>
                     </div>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#006D7A] bg-[#E5F4F6] px-3 py-1 rounded-full self-start mb-2">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#006D7A] bg-[#E5F4F6]/90 px-3 py-1 rounded-full self-start mb-2">
                         Mantenimiento
                     </span>
-                    <h3 class="font-extrabold text-lg text-slate-800">Pedro López</h3>
+                    <h3 class="font-extrabold text-lg text-slate-900">Pedro López</h3>
                     <p class="text-xs font-bold text-[#006D7A] mt-1">Cargo: Operativo de Mantenimiento</p>
                 </article>
                 <!-- ===== FIN OPERATIVO 1 ===== -->
 
                 <!-- ===== INICIO OPERATIVO 2 ===== -->
                 <article class="staff-card" style="--c-accent:#34B78F;">
-                    <div class="photo-box bg-[#E9F8F2]/90 border border-emerald-100">
+                    <div class="photo-box bg-[#E9F8F2]/85 border border-emerald-100">
                         <img src="op-intendencia.png" alt="María López"
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="hidden flex-col items-center justify-center text-[#1F7A5E]">
@@ -742,17 +718,17 @@
                             <span class="text-[11px] font-bold">Fotografía</span>
                         </div>
                     </div>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#1F7A5E] bg-[#E9F8F2] px-3 py-1 rounded-full self-start mb-2">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#1F7A5E] bg-[#E9F8F2]/90 px-3 py-1 rounded-full self-start mb-2">
                         Intendencia
                     </span>
-                    <h3 class="font-extrabold text-lg text-slate-800">María López</h3>
+                    <h3 class="font-extrabold text-lg text-slate-900">María López</h3>
                     <p class="text-xs font-bold text-[#1F7A5E] mt-1">Cargo: Operativo de Servicios de Intendencia</p>
                 </article>
                 <!-- ===== FIN OPERATIVO 2 ===== -->
 
                 <!-- ===== INICIO OPERATIVO 3 ===== -->
                 <article class="staff-card" style="--c-accent:#F49020;">
-                    <div class="photo-box bg-[#FEF3E6]/90 border border-orange-100">
+                    <div class="photo-box bg-[#FEF3E6]/85 border border-orange-100">
                         <img src="op-cocina.png" alt="Josefa Prado"
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="hidden flex-col items-center justify-center text-[#C56A0E]">
@@ -760,17 +736,17 @@
                             <span class="text-[11px] font-bold">Fotografía</span>
                         </div>
                     </div>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#C56A0E] bg-[#FEF3E6] px-3 py-1 rounded-full self-start mb-2">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#C56A0E] bg-[#FEF3E6]/90 px-3 py-1 rounded-full self-start mb-2">
                         Cocina
                     </span>
-                    <h3 class="font-extrabold text-lg text-slate-800">Josefa Prado</h3>
+                    <h3 class="font-extrabold text-lg text-slate-900">Josefa Prado</h3>
                     <p class="text-xs font-bold text-[#C56A0E] mt-1">Cargo: Operativo de Cocina</p>
                 </article>
                 <!-- ===== FIN OPERATIVO 3 ===== -->
 
                 <!-- ===== INICIO OPERATIVO 4 ===== -->
                 <article class="staff-card" style="--c-accent:#07292E;">
-                    <div class="photo-box bg-slate-100/90 border border-slate-200">
+                    <div class="photo-box bg-slate-100/85 border border-slate-200">
                         <img src="op-seguridad.png" alt="Nombre de Personal de Seguridad"
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="hidden flex-col items-center justify-center text-[#07292E]">
@@ -778,17 +754,17 @@
                             <span class="text-[11px] font-bold">Fotografía</span>
                         </div>
                     </div>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#07292E] bg-slate-100 px-3 py-1 rounded-full self-start mb-2">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#07292E] bg-slate-100/90 px-3 py-1 rounded-full self-start mb-2">
                         Seguridad
                     </span>
-                    <h3 class="font-extrabold text-lg text-slate-800">Nombre de Personal de Seguridad</h3>
+                    <h3 class="font-extrabold text-lg text-slate-900">Nombre de Personal de Seguridad</h3>
                     <p class="text-xs font-bold text-[#07292E] mt-1">Cargo: Operativo de Seguridad</p>
                 </article>
                 <!-- ===== FIN OPERATIVO 4 ===== -->
 
                 <!-- ===== INICIO OPERATIVO 5 ===== -->
                 <article class="staff-card" style="--c-accent:#6C63E0;">
-                    <div class="photo-box bg-[#EEEDFB]/90 border border-indigo-100">
+                    <div class="photo-box bg-[#EEEDFB]/85 border border-indigo-100">
                         <img src="op-mensajeria.png" alt="Nombre de Personal de Mensajería"
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="hidden flex-col items-center justify-center text-[#4842B0]">
@@ -796,17 +772,17 @@
                             <span class="text-[11px] font-bold">Fotografía</span>
                         </div>
                     </div>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#4842B0] bg-[#EEEDFB] px-3 py-1 rounded-full self-start mb-2">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#4842B0] bg-[#EEEDFB]/90 px-3 py-1 rounded-full self-start mb-2">
                         Mensajería
                     </span>
-                    <h3 class="font-extrabold text-lg text-slate-800">Nombre de Personal de Mensajería</h3>
+                    <h3 class="font-extrabold text-lg text-slate-900">Nombre de Personal de Mensajería</h3>
                     <p class="text-xs font-bold text-[#4842B0] mt-1">Cargo: Operativo de Mensajería</p>
                 </article>
                 <!-- ===== FIN OPERATIVO 5 ===== -->
 
                 <!-- ===== INICIO OPERATIVO 6 ===== -->
                 <article class="staff-card" style="--c-accent:#B22625;">
-                    <div class="photo-box bg-[#FCEDEB]/90 border border-red-100">
+                    <div class="photo-box bg-[#FCEDEB]/85 border border-red-100">
                         <img src="op-transporte.png" alt="Nombre de Personal de Transporte"
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="hidden flex-col items-center justify-center text-[#8C1D1C]">
@@ -814,18 +790,14 @@
                             <span class="text-[11px] font-bold">Fotografía</span>
                         </div>
                     </div>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#8C1D1C] bg-[#FCEDEB] px-3 py-1 rounded-full self-start mb-2">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#8C1D1C] bg-[#FCEDEB]/90 px-3 py-1 rounded-full self-start mb-2">
                         Transporte
                     </span>
-                    <h3 class="font-extrabold text-lg text-slate-800">Nombre de Personal de Transporte</h3>
+                    <h3 class="font-extrabold text-lg text-slate-900">Nombre de Personal de Transporte</h3>
                     <p class="text-xs font-bold text-[#8C1D1C] mt-1">Cargo: Operativo de Transporte</p>
                 </article>
                 <!-- ===== FIN OPERATIVO 6 ===== -->
 
-            </div>
-
-            <div class="fila-nota">
-                <strong>Qué se escribe en esta fila (Personal Operativo):</strong> archivo de foto (<code>src</code>), área operativa (etiqueta), nombre completo (<code>h3</code>) y cargo asignado.
             </div>
         </section>
 
@@ -833,10 +805,10 @@
 
     <script>
         const ATMOSFERAS = [
-            { angle: '135deg', c1: 'rgba(91, 192, 235, 0.24)', c2: 'rgba(235, 247, 252, 0.84)', c3: 'rgba(52, 183, 143, 0.20)', top: '#5BC0EB' },
-            { angle: '160deg', c1: 'rgba(52, 183, 143, 0.22)', c2: 'rgba(233, 248, 242, 0.86)', c3: 'rgba(0, 142, 159, 0.18)', top: '#34B78F' },
-            { angle: '115deg', c1: 'rgba(0, 142, 159, 0.20)', c2: 'rgba(229, 244, 246, 0.86)', c3: 'rgba(91, 192, 235, 0.24)', top: '#008E9F' },
-            { angle: '145deg', c1: 'rgba(145, 206, 170, 0.24)', c2: 'rgba(241, 249, 252, 0.86)', c3: 'rgba(250, 181, 67, 0.12)', top: '#91CEAA' }
+            { angle: '135deg', c1: 'rgba(91, 192, 235, 0.16)', c2: 'rgba(235, 247, 252, 0.56)', c3: 'rgba(52, 183, 143, 0.16)', top: '#5BC0EB' },
+            { angle: '160deg', c1: 'rgba(52, 183, 143, 0.16)', c2: 'rgba(233, 248, 242, 0.58)', c3: 'rgba(0, 142, 159, 0.15)', top: '#34B78F' },
+            { angle: '115deg', c1: 'rgba(0, 142, 159, 0.16)', c2: 'rgba(229, 244, 246, 0.58)', c3: 'rgba(91, 192, 235, 0.18)', top: '#008E9F' },
+            { angle: '145deg', c1: 'rgba(145, 206, 170, 0.18)', c2: 'rgba(241, 249, 252, 0.58)', c3: 'rgba(250, 181, 67, 0.12)', top: '#91CEAA' }
         ];
 
         let pasoAtmosfera = 0;
