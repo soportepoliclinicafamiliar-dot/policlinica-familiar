@@ -11,9 +11,10 @@
 
     1. Guarda cada logo en la misma carpeta del proyecto con nombres simples
        en minusculas y sin espacios (ejemplo: mawdy.png).
-    2. Cambia el href="https://drive.google.com/..." de cada tarjeta por el
+    2. Fondo: mosaico de logo.png inclinado -45deg bajo cortina suave.
+    3. Cambia el href="https://drive.google.com/..." de cada tarjeta por el
        PDF de requisitos correspondiente de esa aseguradora.
-    3. Si un logo aun no se sube, el respaldo muestra su icono y nombre.
+    4. Si un logo aun no se sube, el respaldo muestra su icono y nombre.
     ==========================================================================
     -->
     <title>Seguros Médicos | Policlínica Familiar</title>
@@ -27,18 +28,59 @@
             --petroleo: #008E9F;
             --petroleo-deep: #07292E;
             --naranja: #F49020;
+            --fondo-base: #f5efe6;
         }
 
+        * { -webkit-tap-highlight-color: transparent; }
+        html { min-height: 100%; }
         body {
             font-family: 'Inter', sans-serif;
-            background: #f1f5f9;
+            background-color: var(--fondo-base);
             color: #1e293b;
             margin: 0;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
         }
+
+        /* Mosaico de logo.png inclinado 45° a la izquierda sin bordes vacíos */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: -45vmax;
+            background-color: var(--fondo-base);
+            background-image: url("logo.png");
+            background-size: clamp(68px, 7.5vw, 108px) auto;
+            background-position: 0px 0px;
+            background-repeat: repeat;
+            opacity: 0.42;
+            transform: rotate(-45deg);
+            transform-origin: center;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        /* Cortina suave y traslúcida sobre el mosaico inclinado */
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(
+                135deg,
+                rgba(244, 144, 32, 0.14),
+                rgba(248, 250, 252, 0.56) 52%,
+                rgba(0, 142, 159, 0.15)
+            );
+            z-index: -1;
+            pointer-events: none;
+        }
+
         h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; }
 
         .hero-seguros {
-            background: linear-gradient(135deg, #07292E 0%, #B36209 58%, #F49020 100%);
+            background: linear-gradient(135deg, rgba(7, 41, 46, 0.92) 0%, rgba(179, 98, 9, 0.88) 58%, rgba(244, 144, 32, 0.86) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.28);
             position: relative;
             overflow: hidden;
         }
@@ -52,9 +94,10 @@
             pointer-events: none;
         }
 
+        /* Tarjetas semitransparentes para que se note el logo como marca de agua */
         .insurer-card {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
+            background: rgba(255, 255, 255, 0.56);
+            border: 1px solid rgba(255, 255, 255, 0.88);
             border-radius: 1.5rem;
             padding: 1.5rem;
             display: flex;
@@ -63,13 +106,15 @@
             text-align: center;
             transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
                         box-shadow 0.3s ease,
-                        border-color 0.3s ease;
-            box-shadow: 0 4px 18px -12px rgba(7, 41, 46, 0.12);
+                        border-color 0.3s ease,
+                        background-color 0.3s ease;
+            box-shadow: 0 10px 26px -16px rgba(7, 41, 46, 0.24);
         }
         .insurer-card:hover {
             transform: translateY(-6px);
+            background: rgba(255, 255, 255, 0.70);
             border-color: var(--c-accent, #F49020);
-            box-shadow: 0 22px 38px -18px rgba(7, 41, 46, 0.22);
+            box-shadow: 0 22px 38px -18px rgba(7, 41, 46, 0.30);
         }
 
         .logo-stage {
@@ -82,8 +127,8 @@
             padding: 0.9rem;
             margin-bottom: 1.1rem;
             overflow: hidden;
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
+            background: rgba(255, 255, 255, 0.82);
+            border: 1px solid rgba(226, 232, 240, 0.85);
         }
         .logo-stage img {
             max-width: 100%;
@@ -140,7 +185,7 @@
                     <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
                     <input id="buscarSeguro" type="search" oninput="filtrarSeguros()"
                            placeholder="Buscar aseguradora o red..."
-                           class="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-[#008E9F]">
+                           class="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-300 bg-white/75 text-sm focus:outline-none focus:border-[#008E9F]">
                 </div>
             </div>
 
@@ -156,9 +201,9 @@
                             <span class="font-extrabold tracking-widest text-lg">EPSS</span>
                         </div>
                     </div>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-red-700 bg-red-50 px-3 py-1 rounded-full mb-2">Convenio Activo</span>
-                    <h3 class="font-extrabold text-lg text-slate-800">EPSS</h3>
-                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">Consulta Externa · Emergencia · Hospitalización</p>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-red-700 bg-red-50/90 px-3 py-1 rounded-full mb-2">Convenio Activo</span>
+                    <h3 class="font-extrabold text-lg text-slate-900">EPSS</h3>
+                    <p class="text-xs text-slate-800 mt-1.5 mb-5 leading-relaxed">Consulta Externa · Emergencia · Hospitalización</p>
                     <a href="https://drive.google.com/" target="_blank" rel="noopener noreferrer" class="btn-requisitos">
                         <i class="fa-solid fa-file-pdf"></i> Ver Requisitos
                     </a>
@@ -174,9 +219,9 @@
                             <span class="font-extrabold tracking-wider text-lg">IGSS</span>
                         </div>
                     </div>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#006D7A] bg-cyan-50 px-3 py-1 rounded-full mb-2">Seguridad Social</span>
-                    <h3 class="font-extrabold text-lg text-slate-800">IGSS</h3>
-                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">Instituto Guatemalteco de Seguridad Social</p>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#006D7A] bg-cyan-50/90 px-3 py-1 rounded-full mb-2">Seguridad Social</span>
+                    <h3 class="font-extrabold text-lg text-slate-900">IGSS</h3>
+                    <p class="text-xs text-slate-800 mt-1.5 mb-5 leading-relaxed">Instituto Guatemalteco de Seguridad Social</p>
                     <a href="https://drive.google.com/" target="_blank" rel="noopener noreferrer" class="btn-requisitos">
                         <i class="fa-solid fa-file-pdf"></i> Ver Requisitos
                     </a>
@@ -184,7 +229,7 @@
 
                 <!-- 3. SEGUROS BANRURAL -->
                 <article class="insurer-card" data-nombre="seguros banrural" style="--c-accent:#34B78F;">
-                    <div class="logo-stage bg-emerald-50/70 border-emerald-100">
+                    <div class="logo-stage bg-emerald-50/80 border-emerald-100">
                         <img src="banrural.png" alt="Logo Seguros Banrural"
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="hidden flex-col items-center justify-center text-[#1F7A5E]">
@@ -192,9 +237,9 @@
                             <span class="font-extrabold text-sm">Seguros Banrural</span>
                         </div>
                     </div>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#1F7A5E] bg-emerald-50 px-3 py-1 rounded-full mb-2">Convenio Activo</span>
-                    <h3 class="font-extrabold text-lg text-slate-800">Seguros Banrural</h3>
-                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">Consulta Externa · Emergencia · Hospitalización</p>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#1F7A5E] bg-emerald-50/90 px-3 py-1 rounded-full mb-2">Convenio Activo</span>
+                    <h3 class="font-extrabold text-lg text-slate-900">Seguros Banrural</h3>
+                    <p class="text-xs text-slate-800 mt-1.5 mb-5 leading-relaxed">Consulta Externa · Emergencia · Hospitalización</p>
                     <a href="https://drive.google.com/" target="_blank" rel="noopener noreferrer" class="btn-requisitos">
                         <i class="fa-solid fa-file-pdf"></i> Ver Requisitos
                     </a>
@@ -210,9 +255,9 @@
                             <span class="font-extrabold text-sm">Seguros El Roble</span>
                         </div>
                     </div>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#006D7A] bg-cyan-50 px-3 py-1 rounded-full mb-2">Convenio Activo</span>
-                    <h3 class="font-extrabold text-lg text-slate-800">Seguros El Roble</h3>
-                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">Cobertura médica y hospitalaria con convenio</p>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#006D7A] bg-cyan-50/90 px-3 py-1 rounded-full mb-2">Convenio Activo</span>
+                    <h3 class="font-extrabold text-lg text-slate-900">Seguros El Roble</h3>
+                    <p class="text-xs text-slate-800 mt-1.5 mb-5 leading-relaxed">Cobertura médica y hospitalaria con convenio</p>
                     <a href="https://drive.google.com/" target="_blank" rel="noopener noreferrer" class="btn-requisitos">
                         <i class="fa-solid fa-file-pdf"></i> Ver Requisitos
                     </a>
@@ -228,9 +273,9 @@
                             <span class="font-extrabold text-sm">MAWDY</span>
                         </div>
                     </div>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#006D7A] bg-cyan-50 px-3 py-1 rounded-full mb-2">Convenio Activo</span>
-                    <h3 class="font-extrabold text-lg text-slate-800">MAWDY</h3>
-                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">Asistencia médica y cobertura con convenio</p>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#006D7A] bg-cyan-50/90 px-3 py-1 rounded-full mb-2">Convenio Activo</span>
+                    <h3 class="font-extrabold text-lg text-slate-900">MAWDY</h3>
+                    <p class="text-xs text-slate-800 mt-1.5 mb-5 leading-relaxed">Asistencia médica y cobertura con convenio</p>
                     <a href="https://drive.google.com/" target="_blank" rel="noopener noreferrer" class="btn-requisitos">
                         <i class="fa-solid fa-file-pdf"></i> Ver Requisitos
                     </a>
@@ -246,9 +291,9 @@
                             <span class="font-extrabold text-sm">MediProcesos</span>
                         </div>
                     </div>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#006D7A] bg-cyan-50 px-3 py-1 rounded-full mb-2">Red Administrada</span>
-                    <h3 class="font-extrabold text-lg text-slate-800">MediProcesos</h3>
-                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">Administración de beneficios y red médica</p>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#006D7A] bg-cyan-50/90 px-3 py-1 rounded-full mb-2">Red Administrada</span>
+                    <h3 class="font-extrabold text-lg text-slate-900">MediProcesos</h3>
+                    <p class="text-xs text-slate-800 mt-1.5 mb-5 leading-relaxed">Administración de beneficios y red médica</p>
                     <a href="https://drive.google.com/" target="_blank" rel="noopener noreferrer" class="btn-requisitos">
                         <i class="fa-solid fa-file-pdf"></i> Ver Requisitos
                     </a>
@@ -264,9 +309,9 @@
                             <span class="font-extrabold text-sm">Seguros Columna</span>
                         </div>
                     </div>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#1F7A5E] bg-emerald-50 px-3 py-1 rounded-full mb-2">Red Administrada</span>
-                    <h3 class="font-extrabold text-lg text-slate-800">Seguros Columna</h3>
-                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">Red MICOOPE · Consulta y hospitalización</p>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#1F7A5E] bg-emerald-50/90 px-3 py-1 rounded-full mb-2">Red Administrada</span>
+                    <h3 class="font-extrabold text-lg text-slate-900">Seguros Columna</h3>
+                    <p class="text-xs text-slate-800 mt-1.5 mb-5 leading-relaxed">Red MICOOPE · Consulta y hospitalización</p>
                     <a href="https://drive.google.com/" target="_blank" rel="noopener noreferrer" class="btn-requisitos">
                         <i class="fa-solid fa-file-pdf"></i> Ver Requisitos
                     </a>
@@ -282,9 +327,9 @@
                             <span class="font-extrabold text-sm">SISA Seguros</span>
                         </div>
                     </div>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-blue-700 bg-blue-50 px-3 py-1 rounded-full mb-2">Red Administrada</span>
-                    <h3 class="font-extrabold text-lg text-slate-800">SISA Seguros</h3>
-                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">Atención por convenio y autorización</p>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-blue-700 bg-blue-50/90 px-3 py-1 rounded-full mb-2">Red Administrada</span>
+                    <h3 class="font-extrabold text-lg text-slate-900">SISA Seguros</h3>
+                    <p class="text-xs text-slate-800 mt-1.5 mb-5 leading-relaxed">Atención por convenio y autorización</p>
                     <a href="https://drive.google.com/" target="_blank" rel="noopener noreferrer" class="btn-requisitos">
                         <i class="fa-solid fa-file-pdf"></i> Ver Requisitos
                     </a>
@@ -300,9 +345,9 @@
                             <span class="font-extrabold text-sm">ASSA Seguros</span>
                         </div>
                     </div>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#07292E] bg-slate-100 px-3 py-1 rounded-full mb-2">Red Administrada</span>
-                    <h3 class="font-extrabold text-lg text-slate-800">ASSA Seguros</h3>
-                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">Cobertura médica con validación previa</p>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#07292E] bg-slate-100/90 px-3 py-1 rounded-full mb-2">Red Administrada</span>
+                    <h3 class="font-extrabold text-lg text-slate-900">ASSA Seguros</h3>
+                    <p class="text-xs text-slate-800 mt-1.5 mb-5 leading-relaxed">Cobertura médica con validación previa</p>
                     <a href="https://drive.google.com/" target="_blank" rel="noopener noreferrer" class="btn-requisitos">
                         <i class="fa-solid fa-file-pdf"></i> Ver Requisitos
                     </a>
@@ -318,9 +363,9 @@
                             <span class="font-extrabold text-sm">Ficohsa Seguros</span>
                         </div>
                     </div>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#006D7A] bg-cyan-50 px-3 py-1 rounded-full mb-2">Red Administrada</span>
-                    <h3 class="font-extrabold text-lg text-slate-800">Ficohsa Seguros</h3>
-                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">Convenio institucional de salud</p>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#006D7A] bg-cyan-50/90 px-3 py-1 rounded-full mb-2">Red Administrada</span>
+                    <h3 class="font-extrabold text-lg text-slate-900">Ficohsa Seguros</h3>
+                    <p class="text-xs text-slate-800 mt-1.5 mb-5 leading-relaxed">Convenio institucional de salud</p>
                     <a href="https://drive.google.com/" target="_blank" rel="noopener noreferrer" class="btn-requisitos">
                         <i class="fa-solid fa-file-pdf"></i> Ver Requisitos
                     </a>
@@ -336,9 +381,9 @@
                             <span class="font-extrabold text-sm">Red CS+</span>
                         </div>
                     </div>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#006D7A] bg-cyan-50 px-3 py-1 rounded-full mb-2">Red Administrada</span>
-                    <h3 class="font-extrabold text-lg text-slate-800">Red CS+</h3>
-                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">Red de atención médica afiliada</p>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#006D7A] bg-cyan-50/90 px-3 py-1 rounded-full mb-2">Red Administrada</span>
+                    <h3 class="font-extrabold text-lg text-slate-900">Red CS+</h3>
+                    <p class="text-xs text-slate-800 mt-1.5 mb-5 leading-relaxed">Red de atención médica afiliada</p>
                     <a href="https://drive.google.com/" target="_blank" rel="noopener noreferrer" class="btn-requisitos">
                         <i class="fa-solid fa-file-pdf"></i> Ver Requisitos
                     </a>
@@ -354,9 +399,9 @@
                             <span class="font-extrabold text-sm">RPN</span>
                         </div>
                     </div>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#07292E] bg-slate-100 px-3 py-1 rounded-full mb-2">Red Administrada</span>
-                    <h3 class="font-extrabold text-lg text-slate-800">RPN</h3>
-                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">Red de Proveedores Negociados</p>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#07292E] bg-slate-100/90 px-3 py-1 rounded-full mb-2">Red Administrada</span>
+                    <h3 class="font-extrabold text-lg text-slate-900">RPN</h3>
+                    <p class="text-xs text-slate-800 mt-1.5 mb-5 leading-relaxed">Red de Proveedores Negociados</p>
                     <a href="https://drive.google.com/" target="_blank" rel="noopener noreferrer" class="btn-requisitos">
                         <i class="fa-solid fa-file-pdf"></i> Ver Requisitos
                     </a>
@@ -372,9 +417,9 @@
                             <span class="font-extrabold text-sm">RobleRed</span>
                         </div>
                     </div>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-orange-700 bg-orange-50 px-3 py-1 rounded-full mb-2">Red Administrada</span>
-                    <h3 class="font-extrabold text-lg text-slate-800">RobleRed</h3>
-                    <p class="text-xs text-slate-500 mt-1.5 mb-5 leading-relaxed">Red de proveedores de Seguros El Roble</p>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-orange-700 bg-orange-50/90 px-3 py-1 rounded-full mb-2">Red Administrada</span>
+                    <h3 class="font-extrabold text-lg text-slate-900">RobleRed</h3>
+                    <p class="text-xs text-slate-800 mt-1.5 mb-5 leading-relaxed">Red de proveedores de Seguros El Roble</p>
                     <a href="https://drive.google.com/" target="_blank" rel="noopener noreferrer" class="btn-requisitos">
                         <i class="fa-solid fa-file-pdf"></i> Ver Requisitos
                     </a>
